@@ -1,4 +1,4 @@
-import StackIcon from 'tech-stack-icons'
+import StackIcon from './StackIcon'
 import { STACK_ICON_NAMES } from '../lib/stackIcons'
 import { useIsLightTheme } from '../lib/useIsLightTheme'
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import StackIcon from 'tech-stack-icons'
+import StackIcon from '../StackIcon'
 import { skills } from '../../data'
 import { STACK_ICON_NAMES } from '../../lib/stackIcons'
 import { useIsLightTheme } from '../../lib/useIsLightTheme'

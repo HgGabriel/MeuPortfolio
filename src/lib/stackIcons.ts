@@ -1,7 +1,7 @@
-import type { IconName } from 'tech-stack-icons'
+import type { StackIconName } from './stackIconSvgs'
 
 /** Mapeia cada tag de tecnologia usada no projeto para o ícone correspondente. */
-export const STACK_ICON_NAMES: Partial<Record<string, IconName>> = {
+export const STACK_ICON_NAMES: Partial<Record<string, StackIconName>> = {
   React: 'react',
   'React Native': 'reactnative',
   'Node.js': 'nodejs',
