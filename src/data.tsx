@@ -2,12 +2,13 @@ import { Music, Dices, Footprints } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 /**
- * URL de imagem de placeholder (Picsum), estável por seed — os projetos ainda
- * não têm capturas de tela reais, então isso dá uma noção visual do layout
- * com fotos de verdade em vez do padrão de linhas diagonais.
+ * URL de imagem de placeholder (placehold.co), estável por seed. Os projetos
+ * ainda não têm capturas de tela reais; quando tiverem, é só trocar a chamada
+ * pelo caminho da imagem.
  */
 export function placeholderImage(seed: string, width = 800, height = 600): string {
-  return `https://picsum.photos/seed/${encodeURIComponent(seed)}/${width}/${height}`
+  const text = seed.replace(/[-_]+/g, ' ')
+  return `https://placehold.co/${width}x${height}/161619/e5322a?text=${encodeURIComponent(text)}`
 }
 
 export interface ProjectLinks {
