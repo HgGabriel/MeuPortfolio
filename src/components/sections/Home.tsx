@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { MapPin } from "lucide-react";
 import Watermark from "../Watermark";
 import CodeTerminal from "../CodeTerminal";
+import { cvUrl } from "../../data";
 
 interface HomeProps {
   onGoConnect: () => void;
@@ -44,9 +45,24 @@ export default function Home({ onGoConnect }: HomeProps) {
             >
               {t('home.contact')}
             </button>
-            <button className="cursor-pointer rounded-[40px] border-[1.5px] border-accent bg-transparent px-[34px] py-[15px] font-oswald text-sm font-semibold tracking-[1px] text-accent transition-colors duration-[180ms] hover:bg-accent hover:text-white">
-              {t('home.resume')}
-            </button>
+            {cvUrl ? (
+              <a
+                href={cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-[40px] border-[1.5px] border-accent bg-transparent px-[34px] py-[15px] font-oswald text-sm font-semibold tracking-[1px] text-accent transition-colors duration-[180ms] hover:bg-accent hover:text-white"
+              >
+                {t('home.resume')}
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                title={t('common.comingSoon')}
+                className="cursor-default rounded-[40px] border-[1.5px] border-accent/40 px-[34px] py-[15px] font-oswald text-sm font-semibold tracking-[1px] text-accent/50"
+              >
+                {t('home.resume')} · {t('common.comingSoon')}
+              </span>
+            )}
           </div>
         </Watermark>
 

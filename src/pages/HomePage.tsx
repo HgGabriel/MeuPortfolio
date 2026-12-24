@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useCallback, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Mail, Linkedin, Github, Instagram } from 'lucide-react'
+import { socialLinks } from '../data'
 import NumberRail from '../components/NumberRail'
 import Home from '../components/sections/Home'
 import StackCloud from '../components/sections/StackCloud'
@@ -180,17 +180,13 @@ export default function HomePage() {
         <Connect />
         <footer className="border-t border-line px-6 py-8 text-center font-oswald text-[13px] tracking-[0.5px] text-muted sm:p-10">
           <div className="mb-5 flex justify-center gap-7 lg:hidden">
-            {[
-              { label: 'Email', icon: Mail },
-              { label: 'LinkedIn', icon: Linkedin },
-              { label: 'GitHub', icon: Github },
-              { label: 'Instagram', icon: Instagram },
-            ].map(({ label, icon: Icon }) => (
+            {socialLinks.map(({ label, href, icon: Icon }) => (
               <a
                 key={label}
-                href="#"
+                href={href}
+                target={href.startsWith('mailto:') ? undefined : '_blank'}
+                rel="noopener noreferrer"
                 aria-label={label}
-                onClick={(e) => e.preventDefault()}
                 className="text-muted transition-colors duration-200 hover:text-accent"
               >
                 <Icon size={20} strokeWidth={1.6} />

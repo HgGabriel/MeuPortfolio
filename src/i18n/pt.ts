@@ -19,7 +19,7 @@ export const pt = {
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
   },
-  common: { backHome: '← VOLTAR AO INÍCIO' },
+  common: { backHome: '← VOLTAR AO INÍCIO', comingSoon: 'EM BREVE' },
   home: {
     location: 'São Paulo, Brasil',
     role: 'Desenvolvedor Full-Stack · React e .NET',
@@ -43,6 +43,7 @@ export const pt = {
     summary: 'EM RESUMO',
     coreStack: 'STACK PRINCIPAL',
     downloadCv: 'BAIXAR CV →',
+    cvSoon: 'CV EM BREVE',
   },
   projects: {
     title: 'Projetos',
@@ -85,6 +86,8 @@ export const pt = {
     emailPlaceholder: 'joao@exemplo.com',
     messagePlaceholder: 'Olá! Vamos nos conectar.',
     send: 'ENVIAR MENSAGEM',
+    mailSubject: 'Contato pelo portfólio: {{name}}',
+    someone: 'visitante',
   },
   footer: '© 2026 Hiago Gabriel · Feito com React, TypeScript e Tailwind',
   aboutPage: {

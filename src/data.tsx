@@ -1,5 +1,21 @@
-import { Music, Dices, Footprints } from 'lucide-react'
+import { Music, Dices, Footprints, Mail, Linkedin, Github, Instagram, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+
+/**
+ * Links de contato. Os que estiverem vazios não aparecem no site.
+ * Instagram ainda não foi definido.
+ */
+export const contactEmail = 'hiagogabrieloliveirapinto@gmail.com'
+
+export const socialLinks: { label: string; href: string; icon: LucideIcon }[] = [
+  { label: 'Email', href: `mailto:${contactEmail}`, icon: Mail },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hiago-gabriel-oliveira', icon: Linkedin },
+  { label: 'GitHub', href: 'https://github.com/HgGabriel', icon: Github },
+  { label: 'Instagram', href: '', icon: Instagram },
+].filter((l) => l.href)
+
+/** Caminho do PDF do currículo (ex.: `${import.meta.env.BASE_URL}curriculo.pdf`). Vazio = botão "em breve". */
+export const cvUrl = ''
 
 /**
  * URL de imagem de placeholder (placehold.co), estável por seed. Os projetos
@@ -343,7 +359,7 @@ export const experienceSnapshot: ExperienceSnapshot = {
   available: true,
   availability: 'Disponível para novos projetos',
   coreStack: ['React', 'TypeScript', '.NET', 'SQL'],
-  cvHref: '#',
+  cvHref: cvUrl,
 }
 
 export const education: Education[] = [

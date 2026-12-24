@@ -21,7 +21,7 @@ export const en: Dict = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
   },
-  common: { backHome: '← BACK TO HOME' },
+  common: { backHome: '← BACK TO HOME', comingSoon: 'COMING SOON' },
   home: {
     location: 'São Paulo, Brazil',
     role: 'Full-Stack Developer · React and .NET',
@@ -45,6 +45,7 @@ export const en: Dict = {
     summary: 'AT A GLANCE',
     coreStack: 'CORE STACK',
     downloadCv: 'DOWNLOAD CV →',
+    cvSoon: 'CV COMING SOON',
   },
   projects: {
     title: 'Projects',
@@ -87,6 +88,8 @@ export const en: Dict = {
     emailPlaceholder: 'jane@example.com',
     messagePlaceholder: "Hi! Let's connect.",
     send: 'SEND MESSAGE',
+    mailSubject: 'Portfolio contact: {{name}}',
+    someone: 'visitor',
   },
   footer: '© 2026 Hiago Gabriel · Built with React, TypeScript and Tailwind',
   aboutPage: {

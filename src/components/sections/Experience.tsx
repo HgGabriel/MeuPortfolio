@@ -125,12 +125,23 @@ export default function Experience() {
                 ))}
               </div>
 
-              <a
-                href={experienceSnapshot.cvHref}
-                className="inline-flex w-full items-center justify-center gap-[10px] rounded-[30px] border border-line px-6 py-[13px] font-oswald text-[13.5px] font-semibold tracking-[1px] text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
-              >
-                {t('experience.downloadCv')}
-              </a>
+              {experienceSnapshot.cvHref ? (
+                <a
+                  href={experienceSnapshot.cvHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-[10px] rounded-[30px] border border-line px-6 py-[13px] font-oswald text-[13.5px] font-semibold tracking-[1px] text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
+                >
+                  {t('experience.downloadCv')}
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex w-full cursor-default items-center justify-center gap-[10px] rounded-[30px] border border-line px-6 py-[13px] font-oswald text-[13.5px] font-semibold tracking-[1px] text-muted"
+                >
+                  {t('experience.cvSoon')}
+                </span>
+              )}
             </div>
           </Watermark>
         </div>
