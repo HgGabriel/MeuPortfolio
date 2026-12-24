@@ -51,6 +51,12 @@ export const tagCategories: Record<string, TagCategory> = {
   HTML: 'stack',
   CSS: 'stack',
   SQLite: 'stack',
+  'C#': 'stack',
+  '.NET': 'stack',
+  SQL: 'stack',
+  Kotlin: 'stack',
+  Azure: 'stack',
+  'Azure DevOps': 'stack',
   Web: 'plataforma',
   Mobile: 'plataforma',
   Desktop: 'plataforma',
@@ -315,83 +321,55 @@ export function getRecommendedProjects(slug: string, limit = 4): Project[] {
 
 export const experience: Experience[] = [
   {
-    period: 'Placeholder — Atual',
-    role: 'Placeholder',
-    org: 'Empresa Placeholder',
+    period: 'Mai 2024 — Atual',
+    role: 'Desenvolvedor Trainee',
+    org: 'Empresa de dados e tecnologia',
     logo: '',
-    stack: ['React', 'TypeScript', 'Node.js'],
+    stack: ['React', 'TypeScript', 'C#', '.NET', 'SQL', 'Azure DevOps'],
     activities: [
-      'Primeira atividade principal — o que você fez e o impacto gerado.',
-      'Segunda atividade — uma responsabilidade técnica ou entrega relevante.',
-      'Terceira atividade — colaboração, processo ou resultado mensurável.',
-    ],
-  },
-  {
-    period: 'Placeholder',
-    role: 'Placeholder',
-    org: 'Empresa Placeholder',
-    logo: '',
-    stack: ['JavaScript', 'CSS', 'Git'],
-    activities: [
-      'Primeira atividade principal — o que você fez e o impacto gerado.',
-      'Segunda atividade — uma responsabilidade técnica ou entrega relevante.',
-    ],
-  },
-  {
-    period: 'Placeholder',
-    role: 'Placeholder',
-    org: 'Empresa Placeholder',
-    logo: '',
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    activities: [
-      'Primeira atividade principal — o que você fez e o impacto gerado.',
-      'Segunda atividade — uma responsabilidade técnica ou entrega relevante.',
+      'Desenvolvo o front-end e o back-end de uma aplicação web com módulos de ferramentas e um dashboard, em React com TypeScript e .NET.',
+      'Estruturei e implementei o pipeline de CI/CD no Azure DevOps, com deploy automático em desenvolvimento e liberação manual para produção.',
+      'Cuido do deploy e da infraestrutura do serviço que desenvolvo.',
+      'Escrevo scripts SQL de manipulação e limpeza de dados.',
     ],
   },
 ]
 
 export const experienceSnapshot: ExperienceSnapshot = {
   stats: [
-    { value: '2+', label: 'anos de experiência' },
-    { value: '8', label: 'projetos entregues' },
+    { value: '2024', label: 'programando profissionalmente desde' },
+    { value: '2026', label: 'formado em DSM pela Fatec' },
   ],
   available: true,
   availability: 'Disponível para novos projetos',
-  coreStack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+  coreStack: ['React', 'TypeScript', '.NET', 'SQL'],
   cvHref: '#',
 }
 
 export const education: Education[] = [
   {
-    period: '2023 — 2027',
-    degree: 'Nome do curso (ex: Bacharelado em Ciência da Computação)',
-    institution: 'Nome da instituição',
-    desc: 'Breve descrição do curso, foco de estudo ou área de interesse durante a graduação.',
-    highlights: ['Destaque acadêmico, projeto de pesquisa ou atividade relevante.'],
+    period: '2026',
+    degree: 'Tecnólogo em Desenvolvimento de Software Multiplataforma',
+    institution: 'Fatec',
+    desc: 'Graduação tecnológica concluída em junho de 2026.',
   },
   {
-    period: '2024',
-    degree: 'Nome do curso ou certificação',
-    institution: 'Plataforma ou instituição',
-    desc: 'Breve descrição do que foi estudado e como isso se conecta com o seu trabalho.',
-  },
-  {
-    period: '2022',
-    degree: 'Nome do curso técnico ou bootcamp',
-    institution: 'Instituição',
-    desc: 'Breve descrição da formação e das principais tecnologias abordadas.',
+    period: 'Em andamento',
+    degree: 'Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)',
+    institution: 'Microsoft',
+    desc: 'Em preparação para a prova de certificação.',
   },
 ]
 
 export const skills = [
   'React',
   'TypeScript',
-  'Next.js',
-  'Node.js',
-  'PostgreSQL',
+  'C#',
+  '.NET',
+  'SQL',
+  'Azure DevOps',
+  'Kotlin',
   'Tailwind',
-  'React Native',
-  'Docker',
   'Git',
 ]
 
@@ -415,3 +393,4 @@ export const hobbies: Hobby[] = [
     body: 'Estou treinando para correr a minha primeira São Silvestre este ano. Um passo — e um quilômetro — de cada vez.',
   },
 ]
+

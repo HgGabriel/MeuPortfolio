@@ -23,4 +23,10 @@ export const STACK_ICON_NAMES: Partial<Record<string, StackIconName>> = {
   CSS: 'css3',
   SQLite: 'sqlite',
   Git: 'git',
+  'C#': 'csharp',
+  '.NET': 'net',
+  Kotlin: 'kotlin',
+  Azure: 'azure',
+  'Azure DevOps': 'azure',
+  SQL: 'sql',
 }

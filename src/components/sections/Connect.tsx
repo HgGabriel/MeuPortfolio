@@ -21,8 +21,7 @@ export default function Connect() {
           </div>
           <h3 className="mb-4 font-poppins text-2xl font-semibold text-fg sm:text-3xl">Vamos conversar</h3>
           <p className="m-0 max-w-[400px] text-base leading-[1.8] text-muted">
-            Tem um projeto interessante, uma oportunidade ou só quer trocar uma ideia? Vou adorar
-            receber sua mensagem.
+            Quer falar sobre um projeto, uma oportunidade ou só trocar ideia sobre .NET, React ou IA? Me escreve por aqui.
           </p>
         </Watermark>
         <Watermark direction="right" duration={700} delay={100} distance={28}>

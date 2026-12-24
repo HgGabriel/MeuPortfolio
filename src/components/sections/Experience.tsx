@@ -1,11 +1,12 @@
-import { experience, experienceSnapshot, placeholderImage } from '../../data'
+import { experience, experienceSnapshot } from '../../data'
+import { BriefcaseBusiness } from 'lucide-react'
 import StackTag from '../StackTag'
 import Watermark from '../Watermark'
 
 export default function Experience() {
   return (
     <section
-      data-sec="2"
+      data-sec="1"
       className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[100px] lg:pr-[90px] lg:pb-20 lg:pl-[120px]"
     >
       <div className="relative z-2 mx-auto w-full max-w-[1240px]">
@@ -15,7 +16,7 @@ export default function Experience() {
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
             <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
-              02
+              01
             </span>
             <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">Experiência</h2>
           </Watermark>
@@ -30,12 +31,12 @@ export default function Experience() {
 
                 <div className="flex items-start gap-4">
                   {/* Logo da empresa (ou monograma como fallback) */}
-                  <div className="size-12 shrink-0 overflow-hidden rounded-[10px] border border-line bg-card">
-                    <img
-                      src={e.logo || placeholderImage(`${e.org}-${e.period}`, 96, 96)}
-                      alt={`Logo ${e.org}`}
-                      className="size-full object-cover"
-                    />
+                  <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-card">
+                    {e.logo ? (
+                      <img src={e.logo} alt={`Logo ${e.org}`} className="size-full object-cover" />
+                    ) : (
+                      <BriefcaseBusiness aria-hidden="true" size={22} strokeWidth={1.6} className="text-accent" />
+                    )}
                   </div>
 
                   <div className="min-w-0">

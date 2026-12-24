@@ -31,8 +31,8 @@ export default function DetailsPage({ onGoHome }: DetailsPageProps) {
                 mais sobre mim
               </h1>
               <p className="max-w-[560px] text-[17px] leading-[1.8] text-muted">
-                Código é uma grande paixão, mas não a única. Três coisas dão
-                ritmo aos meus dias fora do teclado:
+                Fora do expediente, são essas três coisas
+                que ocupam meu tempo:
               </p>
             </div>
             <div className="relative flex items-center justify-center">

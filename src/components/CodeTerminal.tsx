@@ -31,14 +31,14 @@ const tokens: Token[] = [
   { text: ", ", className: "text-fg" },
   { text: '"TypeScript"', className: "text-emerald-600 dark:text-emerald-400" },
   { text: ", ", className: "text-fg" },
-  { text: '"Node"', className: "text-emerald-600 dark:text-emerald-400" },
+  { text: '".NET"', className: "text-emerald-600 dark:text-emerald-400" },
   { text: ", ", className: "text-fg" },
   { text: '"SQL"', className: "text-emerald-600 dark:text-emerald-400" },
   { text: "]", className: "text-fg" },
   { text: ",\n  ", className: "text-fg" },
   { text: "status", className: "text-accent font-semibold" },
   { text: ": ", className: "text-pink-500 dark:text-pink-400" },
-  { text: '"Bora construir algo incrível juntos!"', className: "text-emerald-600 dark:text-emerald-400 font-medium" },
+  { text: '"Estudando para a AI-200"', className: "text-emerald-600 dark:text-emerald-400 font-medium" },
   { text: "\n};", className: "text-fg" }
 ];
 

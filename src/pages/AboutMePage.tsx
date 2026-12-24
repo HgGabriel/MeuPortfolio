@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom'
 import { education, hobbies } from '../data'
 import Watermark from '../components/Watermark'
 
+/** Seção "O que me guia": ligar quando os três princípios estiverem escritos. */
+const SHOW_VALUES = false
+
 export default function AboutMePage() {
   return (
     <main className="pt-16">
@@ -28,8 +31,7 @@ export default function AboutMePage() {
                 mais sobre mim
               </h1>
               <p className="max-w-[560px] text-[17px] leading-[1.8] text-muted">
-                Código é uma grande paixão, mas não a única. Três coisas dão
-                ritmo aos meus dias fora do teclado:
+                Fora do expediente, são essas três coisas que ocupam meu tempo:
               </p>
             </div>
             <div className="relative flex items-center justify-center">
@@ -80,8 +82,7 @@ export default function AboutMePage() {
                 Rumo à minha primeira São Silvestre
               </div>
               <div className="mt-1 text-[15px] text-muted">
-                Treinando um quilômetro de cada vez para os 15 km mais famosos
-                do Brasil, em 31 de dezembro.
+                Treinando um quilômetro de cada vez para os 15 km mais famosos do Brasil, em 31 de dezembro.
               </div>
             </div>
           </div>
@@ -135,7 +136,8 @@ export default function AboutMePage() {
         </div>
       </section>
 
-      {/* COMO EU TRABALHO */}
+      {/* COMO EU TRABALHO — escondida até os princípios estarem escritos */}
+      {SHOW_VALUES && (
       <section
         id="valores"
         className="relative overflow-hidden px-6 pt-8 pb-16 sm:px-10 lg:pt-6 lg:pr-[90px] lg:pb-[90px] lg:pl-[120px]"
@@ -183,6 +185,7 @@ export default function AboutMePage() {
           </Link>
         </div>
       </section>
+      )}
     </main>
   )
 }

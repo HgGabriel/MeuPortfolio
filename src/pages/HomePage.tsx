@@ -165,9 +165,9 @@ export default function HomePage() {
       <NumberRail section={section} onNav={scrollToSection} />
       <main>
         <Home onGoConnect={() => scrollToSection(4)} />
-        <About />
         <Experience />
         <Projects />
+        <About />
         <Connect />
         <footer className="border-t border-line px-6 py-8 text-center font-oswald text-[13px] tracking-[0.5px] text-muted sm:p-10">
           <div className="mb-5 flex justify-center gap-7 lg:hidden">
@@ -188,7 +188,7 @@ export default function HomePage() {
               </a>
             ))}
           </div>
-          © 2026 Hiago Gabriel — Feito com café e código
+          © 2026 Hiago Gabriel · Feito com React, TypeScript e Tailwind
         </footer>
       </main>
     </div>

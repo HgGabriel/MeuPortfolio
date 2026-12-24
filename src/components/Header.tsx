@@ -14,9 +14,9 @@ interface HeaderProps {
 
 const NAV_ITEMS = [
   { label: 'Home', sec: 0 },
-  { label: 'About', sec: 1 },
-  { label: 'Experience', sec: 2 },
-  { label: 'Projects', sec: 3 },
+  { label: 'Experience', sec: 1 },
+  { label: 'Projects', sec: 2 },
+  { label: 'About', sec: 3 },
   { label: 'Connect', sec: 4 },
 ]
 
@@ -106,7 +106,7 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
                     <div
                       onClick={() => {
                         setOpenDropdown(null)
-                        goSection(1)
+                        goSection(3)
                       }}
                       className="cursor-pointer rounded-[9px] px-[13px] py-[11px] text-[13.5px] font-medium text-fg transition-colors duration-150 hover:bg-soft"
                     >

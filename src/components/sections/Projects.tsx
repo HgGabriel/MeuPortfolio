@@ -7,7 +7,7 @@ import TiltPreview from '../TiltPreview'
 export default function Projects() {
   return (
     <section
-      data-sec="3"
+      data-sec="2"
       className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[110px] lg:pr-[90px] lg:pb-[90px] lg:pl-[120px]"
     >
       <div className="relative z-2 mx-auto w-full max-w-[1240px]">
@@ -17,15 +17,15 @@ export default function Projects() {
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
             <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
-              03
+              02
             </span>
             <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">Projetos</h2>
           </Watermark>
           <Watermark direction="up" duration={600} delay={60} distance={20} className="relative z-2 mt-6 max-w-2xl">
             <p className="text-[15px] text-fg leading-relaxed font-medium">
-              Estes são os projetos que tenho mais orgulho no momento. Tenho outros também que podem ser vistos em{' '}
+              Estes são os projetos de que mais me orgulho hoje. Os outros estão no{' '}
               <Link to="/projetos" className="font-bold text-accent hover:underline transition-colors decoration-2 underline-offset-2">
-                meu portfólio completo
+                portfólio completo
               </Link>
               .
             </p>

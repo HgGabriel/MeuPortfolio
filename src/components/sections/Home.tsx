@@ -29,14 +29,11 @@ export default function Home({ onGoConnect }: HomeProps) {
             Gabriel
           </h1>
           <h2 className="mt-[14px] mb-0 font-oswald text-[22px] font-semibold tracking-[0.5px] text-fg sm:text-[24px] lg:text-[27px]">
-            Desenvolvedor Full-Stack
+            Desenvolvedor Full-Stack · React e .NET
           </h2>
           <div className="mt-[18px] mb-[26px] h-1 w-14 rounded-[2px] bg-accent" />
           <p className="mb-[30px] max-w-[460px] text-[15.5px] leading-[1.75] text-muted">
-            Sou um desenvolvedor full-stack que gosta de aprender e transformar
-            ideias em produtos digitais bem construídos. Busco criar soluções
-            que ofereçam experiências online excelentes — explore meu portfólio
-            e conheça meu trabalho.
+            Trabalho com React, TypeScript e .NET, do front ao deploy. Agora estou aprendendo mais sobre back-end e IA.
           </p>
           <div className="flex flex-wrap gap-[14px]">
             <button
