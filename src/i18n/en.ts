@@ -2,7 +2,11 @@ import type { Dict } from './pt'
 
 /** Textos da interface em inglês. Rascunho: revisar na etapa de inglês. */
 export const en: Dict = {
-  meta: { title: 'Hiago Gabriel · Full-Stack Developer' },
+  meta: {
+    title: 'Hiago Gabriel · Full-Stack Developer',
+    description:
+      'Portfolio of Hiago Gabriel, a full-stack developer working with React, TypeScript and .NET, from front end to deploy.',
+  },
   nav: {
     home: 'Home',
     experience: 'Experience',

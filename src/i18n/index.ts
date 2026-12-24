@@ -56,6 +56,9 @@ function syncDocument() {
   const lang = toLang(i18n.resolvedLanguage)
   document.documentElement.lang = HTML_LANG[lang]
   document.title = i18n.t('meta.title')
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', i18n.t('meta.description'))
 }
 i18n.on('languageChanged', syncDocument)
 syncDocument()

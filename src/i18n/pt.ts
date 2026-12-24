@@ -1,6 +1,10 @@
 /** Textos da interface em português (idioma padrão). Jargão técnico fica em inglês. */
 export const pt = {
-  meta: { title: 'Hiago Gabriel · Desenvolvedor Full-Stack' },
+  meta: {
+    title: 'Hiago Gabriel · Desenvolvedor Full-Stack',
+    description:
+      'Portfólio do Hiago Gabriel, desenvolvedor full-stack que trabalha com React, TypeScript e .NET, do front ao deploy.',
+  },
   nav: {
     home: 'Início',
     experience: 'Experiência',
