@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { Mail, Linkedin, Github, Instagram } from 'lucide-react'
 import NumberRail from '../components/NumberRail'
 import Home from '../components/sections/Home'
+import StackCloud from '../components/sections/StackCloud'
 import About from '../components/sections/About'
 import Experience from '../components/sections/Experience'
 import Projects from '../components/sections/Projects'
@@ -105,6 +106,8 @@ export default function HomePage() {
     let lastWheel = 0
 
     const onWheel = (e: WheelEvent) => {
+      // Com a janela da stack aberta, a rolagem é dela.
+      if (document.querySelector('dialog[open]')) return
       if (Math.abs(e.deltaY) < 4) return
       const gap = e.timeStamp - lastWheel
       lastWheel = e.timeStamp
@@ -132,8 +135,11 @@ export default function HomePage() {
 
     const onKey = (e: KeyboardEvent) => {
       if (animatingRef.current) return
+      if (document.querySelector('dialog[open]')) return
       const tag = (e.target as HTMLElement)?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA') return
+      // Espaço num botão ou link aciona o elemento, não troca de seção.
+      if (e.key === ' ' && (tag === 'BUTTON' || tag === 'A')) return
       let dir = 0
       if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) dir = 1
       else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) dir = -1
@@ -164,9 +170,10 @@ export default function HomePage() {
     <div ref={rootRef}>
       <NumberRail section={section} onNav={scrollToSection} />
       <main>
-        <Home onGoConnect={() => scrollToSection(4)} />
+        <Home onGoConnect={() => scrollToSection(5)} />
         <Experience />
         <Projects />
+        <StackCloud />
         <About />
         <Connect />
         <footer className="border-t border-line px-6 py-8 text-center font-oswald text-[13px] tracking-[0.5px] text-muted sm:p-10">

@@ -1,16 +1,10 @@
 import { Link } from 'react-router-dom'
-import StackIcon from '../StackIcon'
-import { skills } from '../../data'
-import { STACK_ICON_NAMES } from '../../lib/stackIcons'
-import { useIsLightTheme } from '../../lib/useIsLightTheme'
 import Watermark from '../Watermark'
 
 export default function About() {
-  const isLight = useIsLightTheme()
-
   return (
     <section
-      data-sec="3"
+      data-sec="4"
       className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[100px] lg:pr-[90px] lg:pb-20 lg:pl-[120px]"
     >
       <div className="relative z-2 mx-auto w-full max-w-[1240px]">
@@ -20,12 +14,12 @@ export default function About() {
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
             <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
-              03
+              04
             </span>
             <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">Sobre</h2>
           </Watermark>
         </div>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-[60px]">
+        <div className="max-w-[760px]">
           <Watermark direction="left" duration={700} delay={100} distance={28}>
             <p className="mb-5 text-[17px] leading-[1.8] text-fg">
               Cresci mexendo em computador, e foi isso que me puxou pra tecnologia. Fora do código, curto cinema e tô sempre com música tocando.
@@ -40,30 +34,6 @@ export default function About() {
               <span className="h-[2px] w-[26px] bg-accent" />
               MAIS SOBRE MIM →
             </Link>
-          </Watermark>
-          <Watermark direction="right" duration={700} delay={100} distance={28}>
-            <div className="mb-4 font-oswald text-sm font-medium tracking-[1px] text-muted">
-              STACK & FERRAMENTAS
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {skills.map((s, i) => {
-                const icon = STACK_ICON_NAMES[s]
-                return (
-                  <Watermark key={s} direction="up" duration={450} delay={200 + i * 45} distance={14}>
-                    <div className="flex flex-col items-center justify-center gap-[6px] rounded-[14px] border border-line bg-card px-2 py-3 text-center transition-all duration-200 hover:-translate-y-1 hover:border-accent">
-                      {icon && (
-                        <StackIcon
-                          name={icon}
-                          variant={isLight ? 'light' : 'dark'}
-                          className="size-[22px] shrink-0"
-                        />
-                      )}
-                      <span className="font-oswald text-[11px] tracking-[0.4px] text-fg">{s}</span>
-                    </div>
-                  </Watermark>
-                )
-              })}
-            </div>
           </Watermark>
         </div>
       </div>

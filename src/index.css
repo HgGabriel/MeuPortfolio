@@ -14,6 +14,7 @@
   --font-oswald: "Oswald", sans-serif;
   --animate-drop-in: dropIn 0.16s ease;
   --animate-glow: glow 4.5s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
 }
 
 :root {
@@ -74,6 +75,16 @@ textarea::placeholder {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
@@ -140,5 +151,47 @@ textarea::placeholder {
   }
   [data-sec] {
     scroll-snap-align: start;
+  }
+}
+
+/* Janela da stack no celular: entra e sai com animação curta, só sem "reduzir movimento". */
+@keyframes stackPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stackPopOut {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+@keyframes stackFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes stackFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.stack-dialog[open] {
+    animation: stackPopIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  dialog.stack-dialog[open]::backdrop {
+    animation: stackFade 0.24s ease-out;
+  }
+  dialog.stack-dialog[data-closing] {
+    animation: stackPopOut 0.18s ease-in forwards;
+  }
+  dialog.stack-dialog[data-closing]::backdrop {
+    animation: stackFadeOut 0.18s ease-in forwards;
   }
 }

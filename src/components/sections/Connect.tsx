@@ -3,7 +3,7 @@ import Watermark from '../Watermark'
 export default function Connect() {
   return (
     <section
-      data-sec="4"
+      data-sec="5"
       className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[100px] lg:pr-[90px] lg:pb-[90px] lg:pl-[120px]"
     >
       <div className="relative z-2 mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-[70px]">
@@ -14,7 +14,7 @@ export default function Connect() {
             </Watermark>
             <div className="relative z-2 flex items-baseline gap-4">
               <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
-                04
+                05
               </span>
               <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">Conectar</h2>
             </div>

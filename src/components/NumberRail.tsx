@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-const LABELS = ['00', '01', '02', '03', '04']
+const LABELS = ['00', '01', '02', '03', '04', '05']
 
 interface NumberRailProps {
   section: number

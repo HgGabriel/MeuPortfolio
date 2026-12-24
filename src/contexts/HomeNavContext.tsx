@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react'
 import type { RefObject } from 'react'
 
 export interface HomeNav {
-  /** Seção ativa da home (0–4); só é atualizada enquanto a rota "/" está montada. */
+  /** Seção ativa da home (0–5); só é atualizada enquanto a rota "/" está montada. */
   section: number
   setSection: (i: number) => void
   /** Registrado pela HomePage no mount; null fora da home. */
