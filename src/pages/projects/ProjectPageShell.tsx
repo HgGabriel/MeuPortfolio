@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
@@ -40,10 +41,10 @@ function RecommendedCard({ project, sharedTags }: { project: Project; sharedTags
         <div className="mb-2 font-poppins text-[18px] font-semibold text-fg">{project.name}</div>
         <p className="mb-4 text-[14px] leading-[1.6] text-muted">{description}</p>
         <span className="mt-auto flex flex-wrap gap-2">
-          {sharedTags.slice(0, 3).map((t) => (
+          {sharedTags.slice(0, 3).map((tg) => (
             <StackTag
-              key={t}
-              label={t}
+              key={tg}
+              label={tg}
               className="rounded-[20px] border border-line px-3 py-[4px] font-oswald text-[12px] tracking-[0.5px] text-muted"
             />
           ))}
@@ -60,6 +61,7 @@ function RecommendedCard({ project, sharedTags }: { project: Project; sharedTags
  * permanece no vermelho do portfólio.
  */
 export default function ProjectPageShell({ meta, children }: ProjectPageShellProps) {
+  const { t } = useTranslation()
   const accent = 'accent' in meta ? meta.accent : undefined
   const accentSoft = 'accentSoft' in meta ? meta.accentSoft : undefined
   const recommended = getRecommendedProjects(meta.slug, 4)
@@ -88,11 +90,11 @@ export default function ProjectPageShell({ meta, children }: ProjectPageShellPro
               to="/projetos"
               className="inline-flex items-center gap-[9px] font-oswald text-sm tracking-[1px] text-muted transition-colors hover:text-accent"
             >
-              ← TODOS OS PROJETOS
+              {t('projectPage.back')}
             </Link>
             <div className="flex gap-[22px]">
-              {externalLink('VER DEMO', meta.links.demo)}
-              {externalLink('CÓDIGO', meta.links.repo)}
+              {externalLink(t('projectPage.demo'), meta.links.demo)}
+              {externalLink(t('projectPage.code'), meta.links.repo)}
             </div>
           </div>
 
@@ -100,10 +102,10 @@ export default function ProjectPageShell({ meta, children }: ProjectPageShellPro
             <span className="text-accent">{meta.year}</span>
             <span className="text-muted uppercase">{meta.role}</span>
             <span className="flex flex-wrap gap-2">
-              {meta.tags.map((t) => (
+              {meta.tags.map((tg) => (
                 <StackTag
-                  key={t}
-                  label={t}
+                  key={tg}
+                  label={tg}
                   className="rounded-[20px] border border-line px-3 py-[4px] text-[12px] tracking-[0.5px] text-muted"
                 />
               ))}
@@ -126,7 +128,7 @@ export default function ProjectPageShell({ meta, children }: ProjectPageShellPro
           {recommended.length > 0 && (
             <div className="mt-16">
               <div className="mb-6 font-oswald text-xs tracking-[2px] text-muted">
-                OUTROS PROJETOS
+                {t('projectPage.others')}
               </div>
               <div className="flex flex-col gap-5">
                 {recommended.map((p) => (

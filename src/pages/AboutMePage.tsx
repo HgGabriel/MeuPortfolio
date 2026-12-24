@@ -1,11 +1,15 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { education, hobbies } from '../data'
+import { content } from '../data'
+import { useLang } from '../i18n'
 import Watermark from '../components/Watermark'
 
 /** Seção "O que me guia": ligar quando os três princípios estiverem escritos. */
 const SHOW_VALUES = false
 
 export default function AboutMePage() {
+  const { t } = useTranslation()
+  const { education, hobbies } = content[useLang()]
   return (
     <main className="pt-16">
       {/* FORA DA TELA */}
@@ -18,20 +22,20 @@ export default function AboutMePage() {
             to="/"
             className="mb-10 inline-flex items-center gap-[9px] font-oswald text-sm tracking-[1px] text-muted transition-colors hover:text-accent"
           >
-            ← VOLTAR AO INÍCIO
+            {t('common.backHome')}
           </Link>
           <div className="mb-3 font-oswald text-[15px] tracking-[2px] text-accent">
-            FORA DA TELA
+            {t('aboutPage.kicker')}
           </div>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:items-center mb-14">
             <div>
               <h1 className="mb-[18px] font-poppins text-[34px] leading-[1.05] font-extrabold tracking-[-1.5px] text-fg sm:text-[46px] lg:text-[58px]">
-                Um pouco
+                {t('aboutPage.title1')}
                 <br />
-                mais sobre mim
+                {t('aboutPage.title2')}
               </h1>
               <p className="max-w-[560px] text-[17px] leading-[1.8] text-muted">
-                Fora do expediente, são essas três coisas que ocupam meu tempo:
+                {t('aboutPage.intro')}
               </p>
             </div>
             <div className="relative flex items-center justify-center">
@@ -79,10 +83,10 @@ export default function AboutMePage() {
             </div>
             <div>
               <div className="font-poppins text-[19px] font-semibold text-fg">
-                Rumo à minha primeira São Silvestre
+                {t('aboutPage.silvestreTitle')}
               </div>
               <div className="mt-1 text-[15px] text-muted">
-                Treinando um quilômetro de cada vez para os 15 km mais famosos do Brasil, em 31 de dezembro.
+                {t('aboutPage.silvestreBody')}
               </div>
             </div>
           </div>
@@ -96,10 +100,10 @@ export default function AboutMePage() {
       >
         <div className="mx-auto w-full max-w-[1180px]">
           <div className="mb-3 font-oswald text-[15px] tracking-[2px] text-accent">
-            FORMAÇÃO
+            {t('aboutPage.educationKicker')}
           </div>
           <h2 className="mb-8 font-poppins text-[34px] font-extrabold tracking-[-1px] text-fg sm:text-[44px] lg:mb-11 lg:text-5xl">
-            Formação acadêmica
+            {t('aboutPage.educationTitle')}
           </h2>
           <div className="flex max-w-[760px] flex-col gap-[34px] border-l-2 border-line pl-[34px]">
             {education.map((e, i) => (
@@ -144,10 +148,10 @@ export default function AboutMePage() {
       >
         <div className="mx-auto w-full max-w-[1180px]">
           <div className="mb-3 font-oswald text-[15px] tracking-[2px] text-accent">
-            JEITO DE TRABALHAR
+            {t('aboutPage.valuesKicker')}
           </div>
           <h2 className="mb-8 font-poppins text-[34px] font-extrabold tracking-[-1px] text-fg sm:text-[44px] lg:mb-11 lg:text-5xl">
-            O que me guia
+            {t('aboutPage.valuesTitle')}
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
             {[
@@ -181,7 +185,7 @@ export default function AboutMePage() {
             to="/"
             className="mt-11 inline-flex items-center gap-[9px] font-oswald text-sm tracking-[1px] text-accent"
           >
-            ← VOLTAR AO INÍCIO
+            {t('common.backHome')}
           </Link>
         </div>
       </section>

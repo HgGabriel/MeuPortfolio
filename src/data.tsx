@@ -394,3 +394,69 @@ export const hobbies: Hobby[] = [
   },
 ]
 
+/**
+ * Conteúdo traduzido por idioma. As listas acima (experience, education,
+ * hobbies, experienceSnapshot) são a versão em português; o inglês fica aqui.
+ * Os projetos ainda são de exemplo e só existem em português por enquanto.
+ */
+const experienceEn: Experience[] = [
+  {
+    ...experience[0],
+    period: 'May 2024 — Present',
+    role: 'Trainee Developer',
+    org: 'Data and technology company',
+    activities: [
+      'I build the front end and back end of a web app with tool modules and a dashboard, using React with TypeScript and .NET.',
+      'I designed and set up the CI/CD pipeline in Azure DevOps, with automatic deploys to development and manual releases to production.',
+      'I take care of deploys and infrastructure for the service I work on.',
+      'I write SQL scripts for data manipulation and cleanup.',
+    ],
+  },
+]
+
+const educationEn: Education[] = [
+  {
+    period: '2026',
+    degree: 'Technologist degree (Tecnólogo) in Multiplatform Software Development',
+    institution: 'Fatec',
+    desc: 'Completed in June 2026.',
+  },
+  {
+    period: 'In progress',
+    degree: 'Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)',
+    institution: 'Microsoft',
+    desc: 'Preparing for the certification exam.',
+  },
+]
+
+const hobbiesEn: Hobby[] = [
+  {
+    ...hobbies[0],
+    title: 'Music',
+    body: 'I listen to a bit of everything, but hip hop runs the playlist: the soundtrack to coding, training and RPG nights.',
+  },
+  {
+    ...hobbies[1],
+    title: 'Tabletop RPG',
+    body: 'I play and run Dungeons & Dragons campaigns. I love building worlds, creating NPCs and telling stories with the group.',
+  },
+  {
+    ...hobbies[2],
+    title: 'Running',
+    body: "I'm training to run my first São Silvestre this year. One step, and one kilometer, at a time.",
+  },
+]
+
+const experienceSnapshotEn: ExperienceSnapshot = {
+  ...experienceSnapshot,
+  stats: [
+    { value: '2024', label: 'coding professionally since' },
+    { value: '2026', label: 'graduated from Fatec' },
+  ],
+  availability: 'Open to new projects',
+}
+
+export const content = {
+  pt: { experience, education, hobbies, experienceSnapshot },
+  en: { experience: experienceEn, education: educationEn, hobbies: hobbiesEn, experienceSnapshot: experienceSnapshotEn },
+}

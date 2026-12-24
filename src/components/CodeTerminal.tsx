@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { RotateCcw, Terminal } from "lucide-react";
 
 interface Token {
@@ -6,8 +7,9 @@ interface Token {
   className: string;
 }
 
-const tokens: Token[] = [
-  { text: "// Perfil profissional de Hiago\n", className: "text-muted/60 italic" },
+function buildTokens(tx: (key: string) => string): Token[] {
+  return [
+  { text: `${tx("terminal.comment")}\n`, className: "text-muted/60 italic" },
   { text: "const ", className: "text-purple-500 dark:text-purple-400 font-semibold" },
   { text: "developer ", className: "text-blue-500 dark:text-blue-400" },
   { text: "= ", className: "text-pink-500 dark:text-pink-400" },
@@ -18,11 +20,11 @@ const tokens: Token[] = [
   { text: ",\n  ", className: "text-fg" },
   { text: "role", className: "text-accent font-semibold" },
   { text: ": ", className: "text-pink-500 dark:text-pink-400" },
-  { text: '"Full-Stack Developer"', className: "text-emerald-600 dark:text-emerald-400 font-medium" },
+  { text: tx("terminal.role"), className: "text-emerald-600 dark:text-emerald-400 font-medium" },
   { text: ",\n  ", className: "text-fg" },
   { text: "location", className: "text-accent font-semibold" },
   { text: ": ", className: "text-pink-500 dark:text-pink-400" },
-  { text: '"São Paulo, BR"', className: "text-emerald-600 dark:text-emerald-400 font-medium" },
+  { text: tx("terminal.location"), className: "text-emerald-600 dark:text-emerald-400 font-medium" },
   { text: ",\n  ", className: "text-fg" },
   { text: "skills", className: "text-accent font-semibold" },
   { text: ": ", className: "text-pink-500 dark:text-pink-400" },
@@ -38,11 +40,10 @@ const tokens: Token[] = [
   { text: ",\n  ", className: "text-fg" },
   { text: "status", className: "text-accent font-semibold" },
   { text: ": ", className: "text-pink-500 dark:text-pink-400" },
-  { text: '"Estudando para a AI-200"', className: "text-emerald-600 dark:text-emerald-400 font-medium" },
+  { text: tx("terminal.status"), className: "text-emerald-600 dark:text-emerald-400 font-medium" },
   { text: "\n};", className: "text-fg" }
-];
-
-const totalLength = tokens.reduce((sum, t) => sum + t.text.length, 0);
+  ];
+}
 
 // Slice the tokens to the current character limit
 function getSlicedTokens(tokensList: Token[], count: number): Token[] {
@@ -94,6 +95,9 @@ function prefersReducedMotion(): boolean {
 
 export default function CodeTerminal() {
   const reducedMotion = useRef(prefersReducedMotion()).current;
+  const { t } = useTranslation();
+  const tokens = useMemo(() => buildTokens((k) => t(k)), [t]);
+  const totalLength = useMemo(() => tokens.reduce((sum, tk) => sum + tk.text.length, 0), [tokens]);
   const [charCount, setCharCount] = useState(reducedMotion ? totalLength : 0);
   const [isTyping, setIsTyping] = useState(false);
   const [outputLines, setOutputLines] = useState<string[]>([]);
@@ -147,10 +151,10 @@ export default function CodeTerminal() {
 
     const steps = [
       { text: "node developer.ts", delay: 200 },
-      { text: "Iniciando verificação de stack...", delay: 700 },
-      { text: "✔ Frontend: React & Vite [Ativo]", delay: 1200 },
-      { text: "✔ Backend: Node.js & PostgreSQL [Estável]", delay: 1700 },
-      { text: "✔ Mensagem: \"Bora construir algo incrível juntos!\"", delay: 2200 }
+      { text: t("terminal.checking"), delay: 700 },
+      { text: `✔ Frontend: React & TypeScript [${t("terminal.active")}]`, delay: 1200 },
+      { text: `✔ Backend: .NET & SQL [${t("terminal.active")}]`, delay: 1700 },
+      { text: `✔ Status: ${t("terminal.status")}`, delay: 2200 }
     ];
 
     steps.forEach((step) => {
@@ -159,7 +163,7 @@ export default function CodeTerminal() {
       }, step.delay);
       timeoutsRef.current.push(id);
     });
-  }, [clearScheduled]);
+  }, [clearScheduled, t]);
 
   // Auto-run the "execution" once typing has finished (unless motion is reduced)
   useEffect(() => {
@@ -203,7 +207,7 @@ export default function CodeTerminal() {
           <button
             onClick={handleReset}
             className="flex cursor-pointer items-center justify-center rounded p-1 text-muted transition-colors hover:bg-soft hover:text-fg"
-            title="Reiniciar digitação"
+            title={t("terminal.restart")}
           >
             <RotateCcw size={12} />
           </button>

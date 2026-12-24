@@ -1,9 +1,13 @@
-import { experience, experienceSnapshot } from '../../data'
+import { useTranslation } from 'react-i18next'
+import { content } from '../../data'
+import { useLang } from '../../i18n'
 import { BriefcaseBusiness } from 'lucide-react'
 import StackTag from '../StackTag'
 import Watermark from '../Watermark'
 
 export default function Experience() {
+  const { t } = useTranslation()
+  const { experience, experienceSnapshot } = content[useLang()]
   return (
     <section
       data-sec="1"
@@ -12,13 +16,13 @@ export default function Experience() {
       <div className="relative z-2 mx-auto w-full max-w-[1240px]">
         <div className="relative mb-9 lg:mb-12">
           <Watermark className="pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 font-poppins text-[46px] font-extrabold tracking-[-4px] text-wm select-none sm:text-[84px] lg:text-[118px]">
-            EXPERIENCE
+            {t('experience.watermark')}
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
             <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
               01
             </span>
-            <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">Experiência</h2>
+            <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">{t('experience.title')}</h2>
           </Watermark>
         </div>
 
@@ -82,7 +86,7 @@ export default function Experience() {
           >
             <div className="rounded-2xl border border-line bg-card/60 p-6 backdrop-blur-sm">
               <div className="mb-5 font-oswald text-sm font-medium tracking-[1.5px] text-muted">
-                EM RESUMO
+                {t('experience.summary')}
               </div>
 
               <div className="mb-6 grid grid-cols-2 gap-4">
@@ -109,7 +113,7 @@ export default function Experience() {
               </div>
 
               <div className="mb-3 font-oswald text-[12px] font-medium tracking-[1.5px] text-muted">
-                STACK PRINCIPAL
+                {t('experience.coreStack')}
               </div>
               <div className="mb-6 flex flex-wrap gap-2">
                 {experienceSnapshot.coreStack.map((s) => (
@@ -125,7 +129,7 @@ export default function Experience() {
                 href={experienceSnapshot.cvHref}
                 className="inline-flex w-full items-center justify-center gap-[10px] rounded-[30px] border border-line px-6 py-[13px] font-oswald text-[13.5px] font-semibold tracking-[1px] text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
               >
-                BAIXAR CV →
+                {t('experience.downloadCv')}
               </a>
             </div>
           </Watermark>

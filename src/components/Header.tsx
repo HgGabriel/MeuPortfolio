@@ -1,29 +1,29 @@
 import { useState, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Globe, Sun, Moon, Menu, X } from 'lucide-react'
-import type { Lang } from '../App'
+import { Sun, Moon, Menu, X } from 'lucide-react'
+import LanguageSelect from './LanguageSelect'
+import { useTranslation } from 'react-i18next'
 import { useHomeNav } from '../contexts/HomeNavContext'
 import { featuredProjects } from '../data'
 
 interface HeaderProps {
-  lang: Lang
   theme: 'dark' | 'light'
-  onToggleLang: () => void
   onToggleTheme: () => void
 }
 
 const NAV_ITEMS = [
-  { label: 'Home', sec: 0 },
-  { label: 'Experience', sec: 1 },
-  { label: 'Projects', sec: 2 },
-  { label: 'Stack', sec: 3 },
-  { label: 'About', sec: 4 },
-  { label: 'Connect', sec: 5 },
-]
+  { id: 'home', sec: 0 },
+  { id: 'experience', sec: 1 },
+  { id: 'projects', sec: 2 },
+  { id: 'stack', sec: 3 },
+  { id: 'about', sec: 4 },
+  { id: 'contact', sec: 5 },
+] as const
 
 type Dropdown = 'about' | 'projects'
 
-export default function Header({ lang, theme, onToggleLang, onToggleTheme }: HeaderProps) {
+export default function Header({ theme, onToggleTheme }: HeaderProps) {
+  const { t } = useTranslation()
   const [openDropdown, setOpenDropdown] = useState<Dropdown | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -84,10 +84,10 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
       {/* Nav — desktop only */}
       <nav className="hidden items-center gap-[30px] font-oswald text-[15px] tracking-[0.5px] lg:flex">
         {NAV_ITEMS.map((item) => {
-          if (item.label === 'About') {
+          if (item.id === 'about') {
             return (
               <div
-                key={item.label}
+                key={item.id}
                 onMouseEnter={() => handleDropdownEnter('about')}
                 onMouseLeave={handleDropdownLeave}
                 className="relative flex items-center gap-1"
@@ -99,7 +99,7 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
                   }}
                   className={navClass(item.sec)}
                 >
-                  About
+                  {t('nav.about')}
                 </span>
                 <span className="translate-y-px text-[10px] text-navc">▾</span>
                 {openDropdown === 'about' && (
@@ -111,14 +111,14 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
                       }}
                       className="cursor-pointer rounded-[9px] px-[13px] py-[11px] text-[13.5px] font-medium text-fg transition-colors duration-150 hover:bg-soft"
                     >
-                      Seção Sobre
+                      {t('header.aboutSection')}
                     </div>
                     <Link to="/sobre" onClick={() => setOpenDropdown(null)} className={dropdownItemClass}>
-                      <span>Mais sobre mim</span>
+                      <span>{t('header.moreAboutMe')}</span>
                       <span className="text-accent">→</span>
                     </Link>
                     <Link to="/projetos" onClick={() => setOpenDropdown(null)} className={dropdownItemClass}>
-                      <span>Todos os projetos</span>
+                      <span>{t('header.allProjects')}</span>
                       <span className="text-accent">→</span>
                     </Link>
                   </div>
@@ -127,10 +127,10 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
             )
           }
 
-          if (item.label === 'Projects') {
+          if (item.id === 'projects') {
             return (
               <div
-                key={item.label}
+                key={item.id}
                 onMouseEnter={() => handleDropdownEnter('projects')}
                 onMouseLeave={handleDropdownLeave}
                 className="relative flex items-center gap-1"
@@ -142,7 +142,7 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
                   }}
                   className={navClass(item.sec)}
                 >
-                  Projects
+                  {t('nav.projects')}
                 </span>
                 <span className="translate-y-px text-[10px] text-navc">▾</span>
                 {openDropdown === 'projects' && (
@@ -165,7 +165,7 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
                     </div>
                     <div className="mx-2 my-[6px] h-px bg-line" />
                     <Link to="/projetos" onClick={() => setOpenDropdown(null)} className={dropdownItemClass}>
-                      <span>Ver todos os projetos</span>
+                      <span>{t('header.seeAllProjects')}</span>
                       <span className="text-accent">→</span>
                     </Link>
                   </div>
@@ -175,8 +175,8 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
           }
 
           return (
-            <span key={item.label} onClick={() => goSection(item.sec)} className={navClass(item.sec)}>
-              {item.label}
+            <span key={item.id} onClick={() => goSection(item.sec)} className={navClass(item.sec)}>
+              {t(`nav.${item.id}`)}
             </span>
           )
         })}
@@ -184,24 +184,17 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
 
       {/* Language + theme + mobile toggle */}
       <div className="flex items-center gap-[14px] sm:gap-[18px]">
-        <div
-          onClick={onToggleLang}
-          title="Trocar idioma (visual)"
-          className="flex cursor-pointer items-center gap-[6px] font-oswald text-[13px] font-medium tracking-[0.5px] text-navc"
-        >
-          <Globe size={19} strokeWidth={1.6} />
-          <span>{lang}</span>
-        </div>
+        <LanguageSelect />
         <div
           onClick={onToggleTheme}
-          title="Trocar tema"
+          title={t('header.switchTheme')}
           className="flex size-[34px] cursor-pointer items-center justify-center rounded-[9px] text-fg transition-colors duration-150 hover:bg-soft"
         >
           {theme === 'dark' ? <Sun size={19} strokeWidth={1.7} /> : <Moon size={19} strokeWidth={1.7} />}
         </div>
         <button
           onClick={() => setMenuOpen((o) => !o)}
-          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-label={menuOpen ? t('header.closeMenu') : t('header.openMenu')}
           aria-expanded={menuOpen}
           className="flex size-[34px] cursor-pointer items-center justify-center rounded-[9px] text-fg transition-colors duration-150 hover:bg-soft lg:hidden"
         >
@@ -216,18 +209,18 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
             const active = onHome && section === item.sec
             return (
               <div
-                key={item.label}
+                key={item.id}
                 onClick={() => mobileNav(item.sec)}
                 className={`cursor-pointer rounded-[10px] px-3 py-[13px] text-[16px] tracking-[0.5px] transition-colors duration-150 hover:bg-soft ${
                   active ? 'font-semibold text-accent' : 'font-normal text-fg'
                 }`}
               >
-                {item.label}
+                {t(`nav.${item.id}`)}
               </div>
             )
           })}
           <div className="my-1 h-px bg-line" />
-          <div className="px-3 pt-1 pb-2 text-[12px] tracking-[1.5px] text-navc uppercase">Projetos</div>
+          <div className="px-3 pt-1 pb-2 text-[12px] tracking-[1.5px] text-navc uppercase">{t('nav.projects')}</div>
           <div className="grid grid-cols-2 gap-1">
             {featuredProjects.map((p) => (
               <Link
@@ -243,11 +236,11 @@ export default function Header({ lang, theme, onToggleLang, onToggleTheme }: Hea
           </div>
           <div className="my-1 h-px bg-line" />
           <Link to="/sobre" onClick={() => setMenuOpen(false)} className={mobileLinkClass}>
-            <span>Mais sobre mim</span>
+            <span>{t('header.moreAboutMe')}</span>
             <span className="text-accent">→</span>
           </Link>
           <Link to="/projetos" onClick={() => setMenuOpen(false)} className={mobileLinkClass}>
-            <span>Todos os projetos</span>
+            <span>{t('header.allProjects')}</span>
             <span className="text-accent">→</span>
           </Link>
         </div>

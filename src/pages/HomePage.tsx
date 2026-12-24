@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useCallback, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Mail, Linkedin, Github, Instagram } from 'lucide-react'
@@ -11,6 +12,7 @@ import Connect from '../components/sections/Connect'
 import { useHomeNav } from '../contexts/HomeNavContext'
 
 export default function HomePage() {
+  const { t } = useTranslation()
   const { section, setSection, scrollTo } = useHomeNav()
   const location = useLocation()
   const navigate = useNavigate()
@@ -195,7 +197,7 @@ export default function HomePage() {
               </a>
             ))}
           </div>
-          © 2026 Hiago Gabriel · Feito com React, TypeScript e Tailwind
+          {t('footer')}
         </footer>
       </main>
     </div>

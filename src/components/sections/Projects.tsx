@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { featuredProjects } from '../../data'
 import StackTag from '../StackTag'
@@ -5,6 +6,7 @@ import Watermark from '../Watermark'
 import TiltPreview from '../TiltPreview'
 
 export default function Projects() {
+  const { t } = useTranslation()
   return (
     <section
       data-sec="2"
@@ -13,19 +15,19 @@ export default function Projects() {
       <div className="relative z-2 mx-auto w-full max-w-[1240px]">
         <div className="relative mb-9 lg:mb-11">
           <Watermark className="pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 font-poppins text-[60px] font-extrabold tracking-[-4px] text-wm select-none sm:text-[110px] lg:text-[150px]">
-            PROJECTS
+            {t('projects.watermark')}
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
             <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
               02
             </span>
-            <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">Projetos</h2>
+            <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">{t('projects.title')}</h2>
           </Watermark>
           <Watermark direction="up" duration={600} delay={60} distance={20} className="relative z-2 mt-6 max-w-2xl">
             <p className="text-[15px] text-fg leading-relaxed font-medium">
-              Estes são os projetos de que mais me orgulho hoje. Os outros estão no{' '}
+              {t('projects.introBefore')}{' '}
               <Link to="/projetos" className="font-bold text-accent hover:underline transition-colors decoration-2 underline-offset-2">
-                portfólio completo
+                {t('projects.introLink')}
               </Link>
               .
             </p>
@@ -37,10 +39,10 @@ export default function Projects() {
               <TiltPreview slug={p.slug} shot={p.shot} accent={p.accent} />
               <h3 className="mt-5 mb-3 font-poppins text-[23px] font-semibold text-fg">{p.name}</h3>
               <div className="mb-[14px] flex flex-wrap gap-2">
-                {p.tags.map((t) => (
+                {p.tags.map((tg) => (
                   <StackTag
-                    key={t}
-                    label={t}
+                    key={tg}
+                    label={tg}
                     className="rounded-[20px] border border-line px-3 py-[5px] font-oswald text-[12.5px] tracking-[0.3px] text-muted"
                   />
                 ))}
@@ -51,7 +53,7 @@ export default function Projects() {
                 className="inline-flex items-center gap-[10px] font-oswald text-[13.5px] font-semibold tracking-[1px] text-accent"
               >
                 <span className="h-[2px] w-[26px] bg-accent" />
-                EXPLORAR
+                {t('projects.explore')}
               </Link>
             </Watermark>
           ))}
@@ -61,7 +63,7 @@ export default function Projects() {
             to="/projetos"
             className="inline-flex items-center gap-3 rounded-[30px] border-2 border-accent px-8 py-3 font-oswald text-[14.5px] font-bold tracking-[1.2px] text-accent transition-all duration-200 hover:gap-4 hover:bg-accent/10"
           >
-            VER TODOS OS MEUS PROJETOS →
+            {t('projects.seeAll')}
           </Link>
         </Watermark>
       </div>

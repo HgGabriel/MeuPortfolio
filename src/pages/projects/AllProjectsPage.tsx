@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { CSSProperties } from 'react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -15,6 +16,7 @@ const selectClass =
   'rounded-[40px] border border-line bg-card px-4 py-[9px] font-oswald text-[13px] tracking-[0.5px] text-muted outline-none transition-colors focus:border-accent'
 
 export default function AllProjectsPage() {
+  const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const [stack, setStack] = useState('')
   const [tag, setTag] = useState('')
@@ -76,15 +78,14 @@ export default function AllProjectsPage() {
             to="/"
             className="mb-10 inline-flex items-center gap-[9px] font-oswald text-sm tracking-[1px] text-muted transition-colors hover:text-accent"
           >
-            ← VOLTAR AO INÍCIO
+            {t('common.backHome')}
           </Link>
-          <div className="mb-3 font-oswald text-[15px] tracking-[2px] text-accent">PORTFÓLIO</div>
+          <div className="mb-3 font-oswald text-[15px] tracking-[2px] text-accent">{t('allProjects.kicker')}</div>
           <h1 className="mb-4 font-poppins text-[34px] font-extrabold tracking-[-1px] text-fg sm:text-[44px] lg:text-5xl">
-            Todos os meus projetos
+            {t('allProjects.title')}
           </h1>
           <p className="mb-8 max-w-[560px] text-[16px] leading-[1.8] text-muted">
-            Os oito em destaque têm uma página própria, com a história completa de cada um. Os
-            demais são experimentos e projetos menores que também valem uma olhada.
+            {t('allProjects.intro')}
           </p>
 
           {/* BUSCA E FILTROS */}
@@ -93,12 +94,12 @@ export default function AllProjectsPage() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar por nome..."
+              placeholder={t('allProjects.search')}
               className="mb-4 w-full rounded-[40px] border border-line bg-card px-[22px] py-[13px] font-poppins text-[15px] text-fg placeholder:text-muted focus:border-accent focus:outline-none"
             />
             <div className="flex flex-wrap items-center gap-3">
               <select value={stack} onChange={(e) => setStack(e.target.value)} className={selectClass}>
-                <option value="">Stack</option>
+                <option value="">{t('allProjects.stack')}</option>
                 {stackOptions.map((o) => (
                   <option key={o} value={o}>
                     {o}
@@ -106,7 +107,7 @@ export default function AllProjectsPage() {
                 ))}
               </select>
               <select value={tag} onChange={(e) => setTag(e.target.value)} className={selectClass}>
-                <option value="">Tag</option>
+                <option value="">{t('allProjects.tag')}</option>
                 {tagOptions.map((o) => (
                   <option key={o} value={o}>
                     {o}
@@ -114,7 +115,7 @@ export default function AllProjectsPage() {
                 ))}
               </select>
               <select value={year} onChange={(e) => setYear(e.target.value)} className={selectClass}>
-                <option value="">Ano</option>
+                <option value="">{t('allProjects.year')}</option>
                 {yearOptions.map((o) => (
                   <option key={o} value={o}>
                     {o}
@@ -122,7 +123,7 @@ export default function AllProjectsPage() {
                 ))}
               </select>
               <select value={platform} onChange={(e) => setPlatform(e.target.value)} className={selectClass}>
-                <option value="">Plataforma</option>
+                <option value="">{t('allProjects.platform')}</option>
                 {platformOptions.map((o) => (
                   <option key={o} value={o}>
                     {o}
@@ -135,7 +136,7 @@ export default function AllProjectsPage() {
                   onClick={clearFilters}
                   className="font-oswald text-[13px] tracking-[0.5px] text-accent transition-opacity hover:opacity-75"
                 >
-                  Limpar
+                  {t('allProjects.clear')}
                 </button>
               )}
             </div>
@@ -143,13 +144,13 @@ export default function AllProjectsPage() {
 
           {noResults && (
             <div className="flex flex-col items-center gap-4 rounded-[20px] border border-line bg-card px-6 py-16 text-center">
-              <p className="text-[15px] text-muted">Nenhum projeto encontrado com esses filtros.</p>
+              <p className="text-[15px] text-muted">{t('allProjects.empty')}</p>
               <button
                 type="button"
                 onClick={clearFilters}
                 className="font-oswald text-[13px] tracking-[0.5px] text-accent transition-opacity hover:opacity-75"
               >
-                Limpar filtros
+                {t('allProjects.clearFilters')}
               </button>
             </div>
           )}
@@ -157,7 +158,7 @@ export default function AllProjectsPage() {
           {/* EM DESTAQUE */}
           {filteredFeatured.length > 0 && (
             <>
-              <div className="mb-6 font-oswald text-[13px] tracking-[2px] text-muted">EM DESTAQUE</div>
+              <div className="mb-6 font-oswald text-[13px] tracking-[2px] text-muted">{t('allProjects.featured')}</div>
               <div className="mb-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-7">
                 {filteredFeatured.map((p, i) => (
                   <Watermark key={p.slug} direction="up" duration={600} delay={i * 60} distance={22}>
@@ -180,17 +181,17 @@ export default function AllProjectsPage() {
                       <h2 className="mb-2 font-poppins text-[22px] font-semibold text-fg">{p.name}</h2>
                       <p className="mb-4 text-[14.5px] leading-[1.7] text-muted">{p.tagline}</p>
                       <span className="mb-5 flex flex-wrap gap-2">
-                        {p.tags.slice(0, 3).map((t) => (
+                        {p.tags.slice(0, 3).map((tg) => (
                           <StackTag
-                            key={t}
-                            label={t}
+                            key={tg}
+                            label={tg}
                             className="rounded-[20px] border border-line px-3 py-[4px] font-oswald text-[12px] tracking-[0.5px] text-muted"
                           />
                         ))}
                       </span>
                       <div className="mt-auto inline-flex items-center gap-[10px] font-oswald text-[13px] font-semibold tracking-[1px] text-(--accent-project)">
                         <span className="h-[2px] w-[26px] bg-(--accent-project) transition-all duration-200 group-hover:w-[40px]" />
-                        VER PROJETO
+                        {t('allProjects.viewProject')}
                       </div>
                     </Link>
                   </Watermark>
@@ -203,7 +204,7 @@ export default function AllProjectsPage() {
           {filteredMinor.length > 0 && (
             <>
               <div className="mb-6 font-oswald text-[13px] tracking-[2px] text-muted">
-                OUTROS PROJETOS
+                {t('allProjects.others')}
               </div>
               <div className="flex flex-col gap-4">
                 {filteredMinor.map((p, i) => (
@@ -223,10 +224,10 @@ export default function AllProjectsPage() {
                       </div>
                       <div className="flex items-center gap-4">
                         <span className="hidden flex-wrap gap-2 sm:flex">
-                          {p.tags.map((t) => (
+                          {p.tags.map((tg) => (
                             <StackTag
-                              key={t}
-                              label={t}
+                              key={tg}
+                              label={tg}
                               className="rounded-[20px] border border-line px-3 py-[4px] font-oswald text-[12px] tracking-[0.5px] text-muted"
                             />
                           ))}

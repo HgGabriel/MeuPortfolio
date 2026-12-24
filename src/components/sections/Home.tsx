@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { MapPin } from "lucide-react";
 import Watermark from "../Watermark";
 import CodeTerminal from "../CodeTerminal";
@@ -7,6 +8,7 @@ interface HomeProps {
 }
 
 export default function Home({ onGoConnect }: HomeProps) {
+  const { t } = useTranslation()
   return (
     <section
       data-sec="0"
@@ -21,7 +23,7 @@ export default function Home({ onGoConnect }: HomeProps) {
         >
           <div className="mb-4 flex items-center gap-2 font-oswald text-[15px] tracking-[0.5px] text-muted">
             <MapPin size={16} strokeWidth={1.7} />
-            São Paulo, Brasil
+            {t('home.location')}
           </div>
           <h1 className="m-0 font-poppins text-[44px] leading-none font-extrabold tracking-[-1.5px] text-accent sm:text-[56px] lg:text-[66px]">
             Hiago
@@ -29,21 +31,21 @@ export default function Home({ onGoConnect }: HomeProps) {
             Gabriel
           </h1>
           <h2 className="mt-[14px] mb-0 font-oswald text-[22px] font-semibold tracking-[0.5px] text-fg sm:text-[24px] lg:text-[27px]">
-            Desenvolvedor Full-Stack · React e .NET
+            {t('home.role')}
           </h2>
           <div className="mt-[18px] mb-[26px] h-1 w-14 rounded-[2px] bg-accent" />
           <p className="mb-[30px] max-w-[460px] text-[15.5px] leading-[1.75] text-muted">
-            Trabalho com React, TypeScript e .NET, do front ao deploy. Agora estou aprendendo mais sobre back-end e IA.
+            {t('home.intro')}
           </p>
           <div className="flex flex-wrap gap-[14px]">
             <button
               onClick={onGoConnect}
               className="cursor-pointer rounded-[40px] border-none bg-accent px-[34px] py-[15px] font-oswald text-sm font-semibold tracking-[1px] text-white transition-all duration-[180ms] hover:-translate-y-[2px] hover:shadow-[0_12px_26px_rgba(229,50,42,0.35)]"
             >
-              CONTATO
+              {t('home.contact')}
             </button>
             <button className="cursor-pointer rounded-[40px] border-[1.5px] border-accent bg-transparent px-[34px] py-[15px] font-oswald text-sm font-semibold tracking-[1px] text-accent transition-colors duration-[180ms] hover:bg-accent hover:text-white">
-              CURRÍCULO
+              {t('home.resume')}
             </button>
           </div>
         </Watermark>

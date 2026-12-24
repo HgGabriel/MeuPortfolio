@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { ArrowRight, BriefcaseBusiness, FolderGit2, X } from 'lucide-react'
-import { allProjects, experience, skills } from '../../data'
+import { allProjects, content, skills } from '../../data'
+import { useLang } from '../../i18n'
 import { STACK_ICON_NAMES } from '../../lib/stackIcons'
 import { useIsLightTheme } from '../../lib/useIsLightTheme'
 import { useHomeNav } from '../../contexts/HomeNavContext'
@@ -15,9 +17,12 @@ import Watermark from '../Watermark'
  * item relacionado, para o painel nunca ficar vazio.
  */
 export default function StackCloud() {
+  const { t } = useTranslation()
+  const lang = useLang()
   const isLight = useIsLightTheme()
   const { scrollTo } = useHomeNav()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const { experience } = content[lang]
 
   const items = useMemo(
     () =>
@@ -28,7 +33,7 @@ export default function StackCloud() {
           projects: allProjects.filter((p) => p.tags.includes(name)),
         }))
         .filter((s) => s.jobs.length + s.projects.length > 0),
-    [],
+    [experience],
   )
 
   const [active, setActive] = useState(() => items[0]?.name ?? '')
@@ -66,10 +71,7 @@ export default function StackCloud() {
       <div className="min-w-0">
         <h3 className="m-0 font-poppins text-[21px] font-semibold text-fg">{current.name}</h3>
         <div className="text-[13px] text-muted">
-          {(() => {
-            const n = current.jobs.length + current.projects.length
-            return `Usado em ${n} ${n === 1 ? 'lugar' : 'lugares'}`
-          })()}
+          {t('stack.usedIn', { count: current.jobs.length + current.projects.length })}
         </div>
       </div>
     </div>
@@ -77,7 +79,7 @@ export default function StackCloud() {
     {current.jobs.length > 0 && (
       <div className="mb-5">
         <div className="mb-3 font-oswald text-[12px] font-medium tracking-[1.5px] text-muted">
-          EXPERIÊNCIA
+          {t('stack.experience')}
         </div>
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {current.jobs.map((e) => (
@@ -100,7 +102,7 @@ export default function StackCloud() {
           }}
                     className="inline-flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 font-oswald text-[13px] font-semibold tracking-[0.8px] text-accent"
                   >
-                    Ver na experiência <ArrowRight size={14} strokeWidth={2} />
+                    {t('stack.goToExperience')} <ArrowRight size={14} strokeWidth={2} />
                   </button>
                 </div>
               </div>
@@ -113,7 +115,7 @@ export default function StackCloud() {
     {current.projects.length > 0 && (
       <div>
         <div className="mb-3 font-oswald text-[12px] font-medium tracking-[1.5px] text-muted">
-          PROJETOS
+          {t('stack.projects')}
         </div>
         <ul className="m-0 flex max-h-[360px] list-none flex-col gap-3 overflow-y-auto p-0 pr-1">
           {current.projects.map((p) => (
@@ -130,7 +132,7 @@ export default function StackCloud() {
                     to={`/projetos/${p.slug}`}
                     className="inline-flex items-center gap-2 font-oswald text-[13px] font-semibold tracking-[0.8px] text-accent"
                   >
-                    Abrir projeto <ArrowRight size={14} strokeWidth={2} />
+                    {t('stack.openProject')} <ArrowRight size={14} strokeWidth={2} />
                   </Link>
                 </div>
               </div>
@@ -150,19 +152,19 @@ export default function StackCloud() {
       <div className="relative z-2 mx-auto w-full max-w-[1240px]">
         <div className="relative mb-6 lg:mb-8">
           <Watermark className="pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 font-poppins text-[64px] font-extrabold tracking-[-4px] text-wm select-none sm:text-[110px] lg:text-[150px]">
-            STACK
+            {t('stack.watermark')}
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
             <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
               03
             </span>
             <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">
-              Stack
+              {t('stack.title')}
             </h2>
           </Watermark>
         </div>
         <Watermark direction="up" duration={600} delay={60} distance={20} className="relative z-2 mb-10 max-w-xl">
-          <p className="m-0 text-[15px] leading-relaxed text-muted">Toque numa tecnologia para ver onde eu usei.</p>
+          <p className="m-0 text-[15px] leading-relaxed text-muted">{t('stack.hint')}</p>
         </Watermark>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-14">
@@ -179,7 +181,7 @@ export default function StackCloud() {
                       type="button"
                       onClick={() => select(s.name)}
                       aria-pressed={selected}
-                                            aria-label={`${s.name}: ${count} ${count === 1 ? 'item relacionado' : 'itens relacionados'}`}
+                                            aria-label={t('stack.itemLabel', { name: s.name, count })}
                       style={{ animationDelay: `${(i * 0.7) % 3}s`, animationDuration: `${5 + (i % 3)}s` }}
                       className={`relative flex size-[92px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[22px] border bg-card/80 backdrop-blur-sm transition-colors duration-200 hover:border-accent focus-visible:border-accent motion-safe:animate-float sm:size-[104px] ${
                         selected ? 'border-accent shadow-[0_0_0_3px_rgba(229,50,42,0.18)]' : 'border-line'
@@ -232,7 +234,7 @@ export default function StackCloud() {
             <button
               type="button"
               onClick={close}
-              aria-label="Fechar"
+              aria-label={t('stack.close')}
               className="absolute top-3 right-3 flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-muted transition-colors hover:border-accent hover:text-accent"
             >
               <X size={18} strokeWidth={1.8} />

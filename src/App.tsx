@@ -5,11 +5,8 @@ import Header from './components/Header'
 import SocialRail from './components/SocialRail'
 import { HomeNavContext } from './contexts/HomeNavContext'
 
-export type Lang = 'PT' | 'EN'
-
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
-  const [lang, setLang] = useState<Lang>('PT')
   // Home section state lives here so the Header can highlight/navigate
   // even though the scroll logic itself belongs to HomePage.
   const [section, setSection] = useState(0)
@@ -36,9 +33,7 @@ export default function App() {
       <HomeNavContext.Provider value={{ section, setSection, scrollTo }}>
         <GridPulseBackground />
         <Header
-          lang={lang}
           theme={theme}
-          onToggleLang={() => setLang((l) => (l === 'PT' ? 'EN' : 'PT'))}
           onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         />
         <SocialRail />
