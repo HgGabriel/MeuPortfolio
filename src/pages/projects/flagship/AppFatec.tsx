@@ -44,7 +44,7 @@ const copy = {
       },
       {
         title: 'O que mais entrou',
-        body: 'Notificações push, mensagens, plano de estudo, modo escuro e recursos de acessibilidade: alto contraste, ajuste do tamanho do texto e VLibras. A API tem testes de integração para os principais fluxos.',
+        body: 'Notificações push, mensagens, plano de estudo e recursos de acessibilidade: alto contraste, ajuste do tamanho do texto e VLibras. A API tem testes de integração para os principais fluxos.',
       },
     ],
   },
@@ -83,7 +83,7 @@ const copy = {
       },
       {
         title: 'What else went in',
-        body: 'Push notifications, messages, a study plan, dark mode and accessibility features: high contrast, adjustable text size and VLibras. The API has integration tests for the main flows.',
+        body: 'Push notifications, messages, a study plan and accessibility features: high contrast, adjustable text size and VLibras. The API has integration tests for the main flows.',
       },
     ],
   },

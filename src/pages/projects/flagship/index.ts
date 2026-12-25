@@ -12,7 +12,7 @@ export const flagshipPages: Record<string, LazyExoticComponent<ComponentType>> =
   'discord-ai-bot': lazy(() => import('./DiscordBot')),
   xgboost: lazy(() => import('./XGBoost')),
   ancine: lazy(() => import('./Ancine')),
-  'projeto-seis': lazy(() => import('./Projeto06')),
+  pokerun: lazy(() => import('./Pokerun')),
   'projeto-sete': lazy(() => import('./Projeto07')),
   'projeto-oito': lazy(() => import('./Projeto08')),
 }
