@@ -13,6 +13,6 @@ export const flagshipPages: Record<string, LazyExoticComponent<ComponentType>> =
   xgboost: lazy(() => import('./XGBoost')),
   ancine: lazy(() => import('./Ancine')),
   pokerun: lazy(() => import('./Pokerun')),
-  'projeto-sete': lazy(() => import('./Projeto07')),
+  'credit-api': lazy(() => import('./CreditApi')),
   'projeto-oito': lazy(() => import('./Projeto08')),
 }
