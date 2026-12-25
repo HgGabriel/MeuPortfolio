@@ -43,6 +43,14 @@
   --soft: rgba(23, 23, 26, 0.05);
 }
 
+/* Escala do site inteiro: os tamanhos estão em rem, então crescer a fonte da raiz
+   aumenta textos, espaçamentos e larguras juntos. Em telas comuns fica em 16px;
+   em monitores grandes (1080p, 2K, 4K) cresce com a largura e a altura da janela,
+   sem passar de 1,6x, para o conteúdo não ficar miúdo nem estourar a altura. */
+html {
+  font-size: clamp(1rem, min(1.08vw, 1.9vh), 1.6rem);
+}
+
 body {
   margin: 0;
   background: var(--bg);

@@ -189,7 +189,7 @@ export default function CodeTerminal() {
   const lines = getLinesFromTokens(sliced);
 
   return (
-    <div className="mx-auto flex h-[340px] w-full max-w-[500px] flex-col overflow-hidden rounded-2xl border border-line bg-card/45 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-accent/40 lg:mx-0 lg:max-w-none lg:h-[380px]">
+    <div className="mx-auto flex h-[21.25rem] w-full max-w-[31.25rem] flex-col overflow-hidden rounded-2xl border border-line bg-card/45 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-accent/40 lg:mx-0 lg:max-w-none lg:h-[23.75rem]">
       {/* Title Bar */}
       <div className="flex items-center justify-between border-b border-line bg-card/65 px-4 py-3 select-none">
         <div className="flex items-center gap-1.5">
@@ -198,7 +198,7 @@ export default function CodeTerminal() {
           <div className="size-3 rounded-full bg-[#27c93f]" />
         </div>
 
-        <div className="flex items-center gap-1.5 font-oswald text-xs font-medium tracking-[0.5px] text-muted">
+        <div className="flex items-center gap-1.5 font-oswald text-xs font-medium tracking-[0.0312rem] text-muted">
           <Terminal size={12} className="text-accent" />
           <span>developer.ts</span>
         </div>
@@ -217,7 +217,7 @@ export default function CodeTerminal() {
       {/* Editor Body */}
       <div
         ref={scrollRef}
-        className="terminal-scroll flex-1 overflow-y-auto p-4 font-mono text-[12.5px] leading-[1.65] select-text sm:text-[13px] sm:leading-[1.7]"
+        className="terminal-scroll flex-1 overflow-y-auto p-4 font-mono text-[0.7812rem] leading-[1.65] select-text sm:text-[0.8125rem] sm:leading-[1.7]"
       >
         {/* Code Content */}
         <div className="min-w-fit">
@@ -225,7 +225,7 @@ export default function CodeTerminal() {
             const isLastLine = lineIdx === lines.length - 1;
             return (
               <div key={lineIdx} className="flex">
-                <span className="w-6 select-none pr-3.5 text-right font-mono text-[11.5px] text-muted/30">
+                <span className="w-6 select-none pr-3.5 text-right font-mono text-[0.7188rem] text-muted/30">
                   {lineIdx + 1}
                 </span>
                 <span className="flex flex-wrap items-center whitespace-pre text-left">
@@ -235,7 +235,7 @@ export default function CodeTerminal() {
                     </span>
                   ))}
                   {isLastLine && isTyping && (
-                    <span className="ml-[1px] inline-block h-3.5 w-1.5 animate-pulse align-middle bg-accent" />
+                    <span className="ml-[0.0625rem] inline-block h-3.5 w-1.5 animate-pulse align-middle bg-accent" />
                   )}
                 </span>
               </div>

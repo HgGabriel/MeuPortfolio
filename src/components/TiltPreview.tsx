@@ -23,7 +23,7 @@ const PARALLAX = 12
 /** Easing de retorno ao soltar o mouse (hoverEasing do CodePen original). */
 const RETURN_EASING = 'cubic-bezier(0.23, 1, 0.32, 1)'
 
-const cardBaseClass = 'relative aspect-[16/10] overflow-hidden rounded-[14px] border border-line bg-card'
+const cardBaseClass = 'relative aspect-[16/10] overflow-hidden rounded-[0.875rem] border border-line bg-card'
 const imageClass = 'pointer-events-none absolute -inset-[6%] size-[112%] object-cover'
 
 /**
@@ -55,7 +55,7 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
   // Com rota, a moldura inteira abre o projeto (não só o botão Explorar).
   const wrapLink = (node: React.ReactNode) =>
     to ? (
-      <Link to={to} aria-label={linkLabel} className="block rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+      <Link to={to} aria-label={linkLabel} className="block rounded-[0.875rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
         {node}
       </Link>
     ) : (
@@ -135,7 +135,7 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
       <div
         ref={glowRef}
         aria-hidden
-        className="pointer-events-none absolute inset-[4%] -z-1 rounded-[24px]"
+        className="pointer-events-none absolute inset-[4%] -z-1 rounded-[1.5rem]"
         style={{ background: accent, filter: 'blur(36px)', opacity: 0, willChange: 'transform, opacity' }}
       />
       <div style={{ perspective: '800px', transformStyle: 'preserve-3d' }}>

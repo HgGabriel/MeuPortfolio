@@ -56,10 +56,10 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
   }
 
   const dropdownItemClass =
-    'flex cursor-pointer items-center justify-between rounded-[9px] px-[13px] py-[11px] text-[13.5px] font-medium text-fg transition-colors duration-150 hover:bg-soft'
+    'flex cursor-pointer items-center justify-between rounded-[0.5625rem] px-[0.8125rem] py-[0.6875rem] text-[0.8438rem] font-medium text-fg transition-colors duration-150 hover:bg-soft'
 
   const mobileLinkClass =
-    'flex cursor-pointer items-center justify-between rounded-[10px] px-3 py-[13px] text-[15px] tracking-[0.5px] text-muted transition-colors duration-150 hover:bg-soft'
+    'flex cursor-pointer items-center justify-between rounded-[0.625rem] px-3 py-[0.8125rem] text-[0.9375rem] tracking-[0.0312rem] text-muted transition-colors duration-150 hover:bg-soft'
 
   // Mobile menu: navigate then close the panel.
   const mobileNav = (sec: number) => {
@@ -68,21 +68,21 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-60 flex h-16 items-center justify-between border-b border-line bg-bg px-5 backdrop-blur-[8px] transition-colors duration-[450ms] sm:px-8 lg:px-[34px]">
+    <header className="fixed inset-x-0 top-0 z-60 flex h-16 items-center justify-between border-b border-line bg-bg px-5 backdrop-blur-[8px] transition-colors duration-[450ms] sm:px-8 lg:px-[2.125rem]">
       {/* Logo */}
       <div
         onClick={() => {
           setMenuOpen(false)
           goSection(0)
         }}
-        className="flex cursor-pointer items-center gap-[2px] font-poppins text-[26px] leading-none font-extrabold tracking-[-1px]"
+        className="flex cursor-pointer items-center gap-[0.125rem] font-poppins text-[1.625rem] leading-none font-extrabold tracking-[-0.0625rem]"
       >
         <span className="text-accent">h</span>
         <span className="text-fg">g</span>
       </div>
 
       {/* Nav — desktop only */}
-      <nav className="hidden items-center gap-[30px] font-oswald text-[15px] tracking-[0.5px] lg:flex">
+      <nav className="hidden items-center gap-[1.875rem] font-oswald text-[0.9375rem] tracking-[0.0312rem] lg:flex">
         {NAV_ITEMS.map((item) => {
           if (item.id === 'about') {
             return (
@@ -101,15 +101,15 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
                 >
                   {t('nav.about')}
                 </span>
-                <span className="translate-y-px text-[10px] text-navc">▾</span>
+                <span className="translate-y-px text-[0.625rem] text-navc">▾</span>
                 {openDropdown === 'about' && (
-                  <div className="absolute -left-[14px] top-[30px] min-w-[236px] animate-drop-in rounded-[14px] border border-line bg-card p-2 font-poppins shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+                  <div className="absolute -left-[0.875rem] top-[1.875rem] min-w-[14.75rem] animate-drop-in rounded-[0.875rem] border border-line bg-card p-2 font-poppins shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
                     <div
                       onClick={() => {
                         setOpenDropdown(null)
                         goSection(4)
                       }}
-                      className="cursor-pointer rounded-[9px] px-[13px] py-[11px] text-[13.5px] font-medium text-fg transition-colors duration-150 hover:bg-soft"
+                      className="cursor-pointer rounded-[0.5625rem] px-[0.8125rem] py-[0.6875rem] text-[0.8438rem] font-medium text-fg transition-colors duration-150 hover:bg-soft"
                     >
                       {t('header.aboutSection')}
                     </div>
@@ -144,26 +144,26 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
                 >
                   {t('nav.projects')}
                 </span>
-                <span className="translate-y-px text-[10px] text-navc">▾</span>
+                <span className="translate-y-px text-[0.625rem] text-navc">▾</span>
                 {openDropdown === 'projects' && (
-                  <div className="absolute -left-[14px] top-[30px] w-[320px] animate-drop-in rounded-[14px] border border-line bg-card p-2 font-poppins shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+                  <div className="absolute -left-[0.875rem] top-[1.875rem] w-[20rem] animate-drop-in rounded-[0.875rem] border border-line bg-card p-2 font-poppins shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
                     <div className="grid grid-cols-2 gap-1">
                       {featuredProjects.map((p) => (
                         <Link
                           key={p.slug}
                           to={`/projetos/${p.slug}`}
                           onClick={() => setOpenDropdown(null)}
-                          className="flex cursor-pointer items-center gap-[9px] rounded-[9px] px-[11px] py-[10px] text-[13px] font-medium text-fg transition-colors duration-150 hover:bg-soft"
+                          className="flex cursor-pointer items-center gap-[0.5625rem] rounded-[0.5625rem] px-[0.6875rem] py-[0.625rem] text-[0.8125rem] font-medium text-fg transition-colors duration-150 hover:bg-soft"
                         >
                           <span
-                            className="size-[9px] shrink-0 rounded-full"
+                            className="size-[0.5625rem] shrink-0 rounded-full"
                             style={{ backgroundColor: p.accent }}
                           />
                           <span className="truncate">{p.name}</span>
                         </Link>
                       ))}
                     </div>
-                    <div className="mx-2 my-[6px] h-px bg-line" />
+                    <div className="mx-2 my-[0.375rem] h-px bg-line" />
                     <Link to="/projetos" onClick={() => setOpenDropdown(null)} className={dropdownItemClass}>
                       <span>{t('header.seeAllProjects')}</span>
                       <span className="text-accent">→</span>
@@ -183,12 +183,12 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
       </nav>
 
       {/* Language + theme + mobile toggle */}
-      <div className="flex items-center gap-[14px] sm:gap-[18px]">
+      <div className="flex items-center gap-[0.875rem] sm:gap-[1.125rem]">
         <LanguageSelect />
         <div
           onClick={onToggleTheme}
           title={t('header.switchTheme')}
-          className="flex size-[34px] cursor-pointer items-center justify-center rounded-[9px] text-fg transition-colors duration-150 hover:bg-soft"
+          className="flex size-[2.125rem] cursor-pointer items-center justify-center rounded-[0.5625rem] text-fg transition-colors duration-150 hover:bg-soft"
         >
           {theme === 'dark' ? <Sun size={19} strokeWidth={1.7} /> : <Moon size={19} strokeWidth={1.7} />}
         </div>
@@ -196,7 +196,7 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
           onClick={() => setMenuOpen((o) => !o)}
           aria-label={menuOpen ? t('header.closeMenu') : t('header.openMenu')}
           aria-expanded={menuOpen}
-          className="flex size-[34px] cursor-pointer items-center justify-center rounded-[9px] text-fg transition-colors duration-150 hover:bg-soft lg:hidden"
+          className="flex size-[2.125rem] cursor-pointer items-center justify-center rounded-[0.5625rem] text-fg transition-colors duration-150 hover:bg-soft lg:hidden"
         >
           {menuOpen ? <X size={22} strokeWidth={1.8} /> : <Menu size={22} strokeWidth={1.8} />}
         </button>
@@ -211,7 +211,7 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
               <div
                 key={item.id}
                 onClick={() => mobileNav(item.sec)}
-                className={`cursor-pointer rounded-[10px] px-3 py-[13px] text-[16px] tracking-[0.5px] transition-colors duration-150 hover:bg-soft ${
+                className={`cursor-pointer rounded-[0.625rem] px-3 py-[0.8125rem] text-[1rem] tracking-[0.0312rem] transition-colors duration-150 hover:bg-soft ${
                   active ? 'font-semibold text-accent' : 'font-normal text-fg'
                 }`}
               >
@@ -220,16 +220,16 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
             )
           })}
           <div className="my-1 h-px bg-line" />
-          <div className="px-3 pt-1 pb-2 text-[12px] tracking-[1.5px] text-navc uppercase">{t('nav.projects')}</div>
+          <div className="px-3 pt-1 pb-2 text-[0.75rem] tracking-[0.0938rem] text-navc uppercase">{t('nav.projects')}</div>
           <div className="grid grid-cols-2 gap-1">
             {featuredProjects.map((p) => (
               <Link
                 key={p.slug}
                 to={`/projetos/${p.slug}`}
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-[9px] rounded-[10px] px-3 py-[11px] text-[14px] text-fg transition-colors duration-150 hover:bg-soft"
+                className="flex items-center gap-[0.5625rem] rounded-[0.625rem] px-3 py-[0.6875rem] text-[0.875rem] text-fg transition-colors duration-150 hover:bg-soft"
               >
-                <span className="size-[9px] shrink-0 rounded-full" style={{ backgroundColor: p.accent }} />
+                <span className="size-[0.5625rem] shrink-0 rounded-full" style={{ backgroundColor: p.accent }} />
                 <span className="truncate">{p.name}</span>
               </Link>
             ))}

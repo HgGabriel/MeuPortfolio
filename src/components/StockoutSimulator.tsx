@@ -123,8 +123,8 @@ export default function StockoutSimulator({ src, labels }: { src: string; labels
     return explain(model, row)
   }, [model, values])
 
-  if (failed) return <p className="text-[14px] text-muted">{labels.failed}</p>
-  if (!model || !result) return <p className="text-[14px] text-muted">{labels.loading}</p>
+  if (failed) return <p className="text-[0.875rem] text-muted">{labels.failed}</p>
+  if (!model || !result) return <p className="text-[0.875rem] text-muted">{labels.loading}</p>
 
   const high = result.p >= model.threshold
   // a barra de risco usa a escala do limiar: o limiar fica sempre no meio
@@ -146,11 +146,11 @@ export default function StockoutSimulator({ src, labels }: { src: string; labels
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 rounded-[20px] border border-line bg-card p-5 sm:p-7 lg:grid-cols-[1fr_1fr] lg:gap-10">
+    <div className="grid grid-cols-1 gap-6 rounded-[1.25rem] border border-line bg-card p-5 sm:p-7 lg:grid-cols-[1fr_1fr] lg:gap-10">
       {/* Entradas */}
       <div className="flex flex-col gap-5">
         <div>
-          <div className="mb-2 text-[13px] text-muted">{labels.pickExample}</div>
+          <div className="mb-2 text-[0.8125rem] text-muted">{labels.pickExample}</div>
           <div className="flex flex-wrap gap-2">
             {(['risk', 'edge', 'safe'] as const).map((k) => (
               <button
@@ -158,7 +158,7 @@ export default function StockoutSimulator({ src, labels }: { src: string; labels
                 type="button"
                 onClick={() => pick(k)}
                 aria-pressed={example === k}
-                className={`cursor-pointer rounded-full border px-4 py-1.5 text-[13px] ${
+                className={`cursor-pointer rounded-full border px-4 py-1.5 text-[0.8125rem] ${
                   example === k ? 'border-(--accent-project) text-fg' : 'border-line text-muted'
                 }`}
               >
@@ -171,7 +171,7 @@ export default function StockoutSimulator({ src, labels }: { src: string; labels
           const qs = model.steps[f]
           const v = values[f] ?? qs[0]
           return (
-            <label key={f} className="flex flex-col gap-1 text-[13px] text-muted">
+            <label key={f} className="flex flex-col gap-1 text-[0.8125rem] text-muted">
               <span className="flex justify-between gap-3">
                 <span>{labels.features[f] ?? f}</span>
                 <strong className="text-fg">{fmt(v, f)}</strong>
@@ -199,12 +199,12 @@ export default function StockoutSimulator({ src, labels }: { src: string; labels
       {/* Resultado */}
       <div className="flex flex-col gap-6">
         <div aria-live="polite">
-          <div className="mb-1 text-[13px] text-muted">{labels.risk}</div>
+          <div className="mb-1 text-[0.8125rem] text-muted">{labels.risk}</div>
           <div className="flex items-baseline gap-3">
-            <span className="font-poppins text-[44px] leading-none font-extrabold tracking-[-1.5px] text-fg">
+            <span className="font-poppins text-[2.75rem] leading-none font-extrabold tracking-[-0.0938rem] text-fg">
               {(result.p * 100).toFixed(1)}%
             </span>
-            <span className={`text-[15px] font-semibold ${high ? 'text-(--accent-project)' : 'text-muted'}`}>
+            <span className={`text-[0.9375rem] font-semibold ${high ? 'text-(--accent-project)' : 'text-muted'}`}>
               {high ? labels.high : labels.low}
             </span>
           </div>
@@ -215,16 +215,16 @@ export default function StockoutSimulator({ src, labels }: { src: string; labels
             />
             <div className="absolute -inset-y-1 left-1/2 w-0.5 bg-fg" />
           </div>
-          <div className="mt-2 text-[12px] text-muted">
+          <div className="mt-2 text-[0.75rem] text-muted">
             {labels.thresholdNote.replace('{t}', `${(model.threshold * 100).toFixed(1)}%`)}
           </div>
         </div>
 
         <div>
-          <div className="mb-3 text-[13px] text-muted">{labels.weights}</div>
+          <div className="mb-3 text-[0.8125rem] text-muted">{labels.weights}</div>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {top.map(({ f, c }) => (
-              <li key={f} className="grid grid-cols-[130px_1fr] items-center gap-3 text-[13px] sm:grid-cols-[160px_1fr]">
+              <li key={f} className="grid grid-cols-[130px_1fr] items-center gap-3 text-[0.8125rem] sm:grid-cols-[160px_1fr]">
                 <span className="truncate text-fg">{labels.features[f] ?? f}</span>
                 <span className="relative h-2 rounded-full bg-soft" title={c > 0 ? labels.raises : labels.lowers}>
                   <span
@@ -235,12 +235,12 @@ export default function StockoutSimulator({ src, labels }: { src: string; labels
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex justify-between text-[11.5px] text-muted">
+          <div className="mt-2 flex justify-between text-[0.7188rem] text-muted">
             <span>← {labels.lowers}</span>
             <span>{labels.raises} →</span>
           </div>
         </div>
-        <p className="m-0 text-[12.5px] leading-[1.6] text-muted">{labels.note}</p>
+        <p className="m-0 text-[0.7812rem] leading-[1.6] text-muted">{labels.note}</p>
       </div>
     </div>
   )

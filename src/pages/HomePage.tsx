@@ -178,7 +178,7 @@ export default function HomePage() {
         <StackCloud />
         <About />
         <Connect />
-        <footer className="border-t border-line px-6 py-8 text-center font-oswald text-[13px] tracking-[0.5px] text-muted sm:p-10">
+        <footer className="border-t border-line px-6 py-8 text-center font-oswald text-[0.8125rem] tracking-[0.0312rem] text-muted sm:p-10">
           <div className="mb-5 flex justify-center gap-7 lg:hidden">
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <a

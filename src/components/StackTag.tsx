@@ -21,8 +21,8 @@ export default function StackTag({ label, className }: StackTagProps) {
   const isLight = useIsLightTheme()
 
   return (
-    <span className={`inline-flex items-center gap-[6px] ${className}`}>
-      {icon && <StackIcon name={icon} variant={isLight ? 'light' : 'dark'} className="size-[13px] shrink-0" />}
+    <span className={`inline-flex items-center gap-[0.375rem] ${className}`}>
+      {icon && <StackIcon name={icon} variant={isLight ? 'light' : 'dark'} className="size-[0.8125rem] shrink-0" />}
       {!icon && Concept && <Concept aria-hidden="true" size={13} strokeWidth={1.8} className="shrink-0" />}
       {label}
     </span>

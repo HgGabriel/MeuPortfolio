@@ -86,24 +86,24 @@ export default function AppFatec() {
       <div className="relative mb-16">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-10 right-0 select-none font-poppins text-[120px] leading-none font-extrabold tracking-[-8px] text-(--accent-project-soft) sm:text-[180px] lg:text-[240px]"
+          className="pointer-events-none absolute -top-10 right-0 select-none font-poppins text-[7.5rem] leading-none font-extrabold tracking-[-0.5rem] text-(--accent-project-soft) sm:text-[11.25rem] lg:text-[15rem]"
         >
           01
         </div>
         <Watermark direction="up" duration={650} distance={24} className="relative">
-          <h1 className="mb-5 max-w-[700px] font-poppins text-[40px] leading-[1.02] font-extrabold tracking-[-2px] text-fg sm:text-[56px] lg:text-[68px]">
+          <h1 className="mb-5 max-w-[43.75rem] font-poppins text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.125rem] text-fg sm:text-[3.5rem] lg:text-[4.25rem]">
             {meta.name}
           </h1>
-          <p className="max-w-[520px] text-[18px] leading-[1.75] text-muted">{c.tagline}</p>
+          <p className="max-w-[32.5rem] text-[1.125rem] leading-[1.75] text-muted">{c.tagline}</p>
         </Watermark>
       </div>
 
       <Watermark direction="up" duration={650} delay={120} distance={24}>
         <figure className="m-0 mb-16">
-          <div className="aspect-[16/9] overflow-hidden rounded-[14px] border border-line bg-(--accent-project-soft)">
+          <div className="aspect-[16/9] overflow-hidden rounded-[0.875rem] border border-line bg-(--accent-project-soft)">
             <img src={projectImage(meta.slug)} alt={meta.shot} className="size-full object-cover" />
           </div>
-          <figcaption className="mt-3 text-[13px] text-muted">{c.mockNote}</figcaption>
+          <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.mockNote}</figcaption>
         </figure>
       </Watermark>
 
@@ -115,12 +115,12 @@ export default function AppFatec() {
             <Watermark key={num} direction="up" duration={600} delay={i * 60} distance={20}>
               <div className="grid grid-cols-1 gap-4 border-t border-line py-10 lg:grid-cols-[220px_1fr] lg:gap-12">
                 <div className="flex items-baseline gap-4">
-                  <span className="font-poppins text-[28px] leading-none font-extrabold tracking-[-1px] text-(--accent-project)">
+                  <span className="font-poppins text-[1.75rem] leading-none font-extrabold tracking-[-0.0625rem] text-(--accent-project)">
                     {num}
                   </span>
-                  <h2 className="m-0 font-oswald text-[20px] font-semibold tracking-[0.5px] text-fg">{s.title}</h2>
+                  <h2 className="m-0 font-oswald text-[1.25rem] font-semibold tracking-[0.0312rem] text-fg">{s.title}</h2>
                 </div>
-                <p className="m-0 max-w-[640px] text-[16px] leading-[1.85] text-muted">{s.body}</p>
+                <p className="m-0 max-w-[40rem] text-[1rem] leading-[1.85] text-muted">{s.body}</p>
               </div>
             </Watermark>
           )
@@ -129,7 +129,7 @@ export default function AppFatec() {
 
       {/* Em uso: vídeo no navegador e GIF no celular */}
       <div className="mt-6 border-t border-line pt-12">
-        <div className="mb-6 font-oswald text-[13px] tracking-[2px] text-(--accent-project) uppercase">{c.inUse}</div>
+        <div className="mb-6 font-oswald text-[0.8125rem] tracking-[0.125rem] text-(--accent-project) uppercase">{c.inUse}</div>
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_250px]">
           <Watermark direction="up" duration={650} distance={24}>
             <figure className="m-0">
@@ -140,11 +140,11 @@ export default function AppFatec() {
                 ratio="1366 / 768"
                 chapters={CHAPTER_TIMES.map((at, i) => ({ at, label: c.chapters[i] }))}
               />
-              <figcaption className="mt-3 text-[13px] text-muted">{c.video.caption}</figcaption>
+              <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.video.caption}</figcaption>
             </figure>
           </Watermark>
           <Watermark direction="up" duration={650} delay={100} distance={24}>
-            <figure className="m-0 mx-auto w-full max-w-[250px]">
+            <figure className="m-0 mx-auto w-full max-w-[15.625rem]">
               <VideoPlayer
                 src={`${base}projects/appfatec/appfatec-celular.mp4`}
                 poster={`${base}projects/appfatec/appfatec-celular-poster.webp`}
@@ -152,7 +152,7 @@ export default function AppFatec() {
                 ratio="600 / 1178"
                 phone
               />
-              <figcaption className="mt-3 text-center text-[13px] text-muted">{c.phone.caption}</figcaption>
+              <figcaption className="mt-3 text-center text-[0.8125rem] text-muted">{c.phone.caption}</figcaption>
             </figure>
           </Watermark>
         </div>

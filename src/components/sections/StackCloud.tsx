@@ -66,11 +66,11 @@ export default function StackCloud() {
     <>
     <div className="mb-5 flex items-center gap-3">
       {iconFor(current.name) && (
-        <StackIcon name={iconFor(current.name)!} variant={variant} className="size-[30px] shrink-0 text-fg" />
+        <StackIcon name={iconFor(current.name)!} variant={variant} className="size-[1.875rem] shrink-0 text-fg" />
       )}
       <div className="min-w-0">
-        <h3 className="m-0 font-poppins text-[21px] font-semibold text-fg">{current.name}</h3>
-        <div className="text-[13px] text-muted">
+        <h3 className="m-0 font-poppins text-[1.3125rem] font-semibold text-fg">{current.name}</h3>
+        <div className="text-[0.8125rem] text-muted">
           {t('stack.usedIn', { count: current.jobs.length + current.projects.length })}
         </div>
       </div>
@@ -78,21 +78,21 @@ export default function StackCloud() {
 
     {current.jobs.length > 0 && (
       <div className="mb-5">
-        <div className="mb-3 font-oswald text-[12px] font-medium tracking-[1.5px] text-muted">
+        <div className="mb-3 font-oswald text-[0.75rem] font-medium tracking-[0.0938rem] text-muted">
           {t('stack.experience')}
         </div>
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {current.jobs.map((e) => (
             <li key={`${e.org}-${e.period}`} className="rounded-xl border border-line bg-soft p-4">
               <div className="flex items-start gap-3">
-                <BriefcaseBusiness size={18} strokeWidth={1.6} className="mt-[3px] shrink-0 text-accent" />
+                <BriefcaseBusiness size={18} strokeWidth={1.6} className="mt-[0.1875rem] shrink-0 text-accent" />
                 <div className="min-w-0 flex-1">
-                  <div className="font-poppins text-[15px] font-medium text-fg">{e.role}</div>
-                  <div className="text-[13px] text-muted">
+                  <div className="font-poppins text-[0.9375rem] font-medium text-fg">{e.role}</div>
+                  <div className="text-[0.8125rem] text-muted">
                     {e.org} · {e.period}
                   </div>
                   {e.activities[0] && (
-                    <p className="mt-2 mb-3 line-clamp-2 text-[13.5px] leading-[1.6] text-muted">{e.activities[0].body}</p>
+                    <p className="mt-2 mb-3 line-clamp-2 text-[0.8438rem] leading-[1.6] text-muted">{e.activities[0].body}</p>
                   )}
                   <button
                     type="button"
@@ -100,7 +100,7 @@ export default function StackCloud() {
             close()
             scrollTo.current?.(1)
           }}
-                    className="inline-flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 font-oswald text-[13px] font-semibold tracking-[0.8px] text-accent"
+                    className="inline-flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 font-oswald text-[0.8125rem] font-semibold tracking-[0.05rem] text-accent"
                   >
                     {t('stack.goToExperience')} <ArrowRight size={14} strokeWidth={2} />
                   </button>
@@ -114,23 +114,23 @@ export default function StackCloud() {
 
     {current.projects.length > 0 && (
       <div>
-        <div className="mb-3 font-oswald text-[12px] font-medium tracking-[1.5px] text-muted">
+        <div className="mb-3 font-oswald text-[0.75rem] font-medium tracking-[0.0938rem] text-muted">
           {t('stack.projects')}
         </div>
-        <ul className="m-0 flex max-h-[360px] list-none flex-col gap-3 overflow-y-auto p-0 pr-1">
+        <ul className="m-0 flex max-h-[22.5rem] list-none flex-col gap-3 overflow-y-auto p-0 pr-1">
           {current.projects.map((raw) => localizeProject(raw, lang)).map((p) => (
             <li key={p.slug} className="rounded-xl border border-line bg-soft p-4">
               <div className="flex items-start gap-3">
-                <FolderGit2 size={18} strokeWidth={1.6} className="mt-[3px] shrink-0 text-accent" />
+                <FolderGit2 size={18} strokeWidth={1.6} className="mt-[0.1875rem] shrink-0 text-accent" />
                 <div className="min-w-0 flex-1">
-                  <div className="font-poppins text-[15px] font-medium text-fg">{p.name}</div>
-                  <div className="text-[13px] text-muted">
+                  <div className="font-poppins text-[0.9375rem] font-medium text-fg">{p.name}</div>
+                  <div className="text-[0.8125rem] text-muted">
                     {p.year} · {p.role}
                   </div>
-                  <p className="mt-2 mb-3 line-clamp-2 text-[13.5px] leading-[1.6] text-muted">{p.desc}</p>
+                  <p className="mt-2 mb-3 line-clamp-2 text-[0.8438rem] leading-[1.6] text-muted">{p.desc}</p>
                   <Link
                     to={`/projetos/${p.slug}`}
-                    className="inline-flex items-center gap-2 font-oswald text-[13px] font-semibold tracking-[0.8px] text-accent"
+                    className="inline-flex items-center gap-2 font-oswald text-[0.8125rem] font-semibold tracking-[0.05rem] text-accent"
                   >
                     {t('stack.openProject')} <ArrowRight size={14} strokeWidth={2} />
                   </Link>
@@ -147,24 +147,24 @@ export default function StackCloud() {
   return (
     <section
       data-sec="3"
-      className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[100px] lg:pr-[90px] lg:pb-20 lg:pl-[120px]"
+      className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[6.25rem] lg:pr-[5.625rem] lg:pb-20 lg:pl-[7.5rem]"
     >
-      <div className="relative z-2 mx-auto w-full max-w-[1240px]">
+      <div className="relative z-2 mx-auto w-full max-w-[77.5rem]">
         <div className="relative mb-6 lg:mb-8">
-          <Watermark className="pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 font-poppins text-[64px] font-extrabold tracking-[-4px] text-wm select-none sm:text-[110px] lg:text-[150px]">
+          <Watermark className="pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 font-poppins text-[4rem] font-extrabold tracking-[-0.25rem] text-wm select-none sm:text-[6.875rem] lg:text-[9.375rem]">
             {t('stack.watermark')}
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
-            <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
+            <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-0.125rem] text-soft sm:text-5xl lg:text-6xl">
               03
             </span>
-            <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">
+            <h2 className="m-0 font-oswald text-[1.875rem] font-bold text-accent sm:text-[2.25rem] lg:text-[2.625rem]">
               {t('stack.title')}
             </h2>
           </Watermark>
         </div>
         <Watermark direction="up" duration={600} delay={60} distance={20} className="relative z-2 mb-10 max-w-xl">
-          <p className="m-0 text-[15px] leading-relaxed text-muted">{t('stack.hint')}</p>
+          <p className="m-0 text-[0.9375rem] leading-relaxed text-muted">{t('stack.hint')}</p>
         </Watermark>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-14">
@@ -183,15 +183,15 @@ export default function StackCloud() {
                       aria-pressed={selected}
                                             aria-label={t('stack.itemLabel', { name: s.name, count })}
                       style={{ animationDelay: `${(i * 0.7) % 3}s`, animationDuration: `${5 + (i % 3)}s` }}
-                      className={`relative flex size-[92px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[22px] border bg-card/80 backdrop-blur-sm transition-colors duration-200 hover:border-accent focus-visible:border-accent motion-safe:animate-float sm:size-[104px] ${
+                      className={`relative flex size-[5.75rem] cursor-pointer flex-col items-center justify-center gap-2 rounded-[1.375rem] border bg-card/80 backdrop-blur-sm transition-colors duration-200 hover:border-accent focus-visible:border-accent motion-safe:animate-float sm:size-[6.5rem] ${
                         selected ? 'border-accent shadow-[0_0_0_3px_rgba(229,50,42,0.18)]' : 'border-line'
                       }`}
                     >
-                      {icon && <StackIcon name={icon} variant={variant} className="size-[32px] shrink-0 text-fg sm:size-[38px]" />}
-                      <span className="font-oswald text-[12.5px] tracking-[0.4px] text-fg">{s.name}</span>
+                      {icon && <StackIcon name={icon} variant={variant} className="size-[2rem] shrink-0 text-fg sm:size-[2.375rem]" />}
+                      <span className="font-oswald text-[0.7812rem] tracking-[0.025rem] text-fg">{s.name}</span>
                       <span
                         aria-hidden="true"
-                        className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-accent font-oswald text-[11px] font-semibold text-white"
+                        className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full bg-accent font-oswald text-[0.6875rem] font-semibold text-white"
                       >
                         {count}
                       </span>
@@ -207,7 +207,7 @@ export default function StackCloud() {
             <div
               id="stack-panel"
               aria-live="polite"
-              className="hidden rounded-2xl border border-line bg-card/70 p-6 backdrop-blur-sm lg:sticky lg:top-[120px] lg:block"
+              className="hidden rounded-2xl border border-line bg-card/70 p-6 backdrop-blur-sm lg:sticky lg:top-[7.5rem] lg:block"
             >
               {preview()}
             </div>

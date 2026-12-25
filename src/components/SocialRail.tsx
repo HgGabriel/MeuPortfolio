@@ -12,7 +12,7 @@ export default function SocialRail() {
           target={href.startsWith('mailto:') ? undefined : '_blank'}
           rel="noopener noreferrer"
           aria-label={label}
-          className="text-muted transition-all duration-200 hover:-translate-x-[2px] hover:text-accent"
+          className="text-muted transition-all duration-200 hover:-translate-x-[0.125rem] hover:text-accent"
         >
           <Icon size={18} strokeWidth={1.6} />
         </a>

@@ -9,7 +9,7 @@ interface NumberRailProps {
 
 export default function NumberRail({ section, onNav }: NumberRailProps) {
   return (
-    <div className="pointer-events-none fixed inset-y-0 left-[30px] xl:left-[50px] 2xl:left-[calc(50%-750px)] z-40 hidden flex-col items-center justify-center lg:flex">
+    <div className="pointer-events-none fixed inset-y-0 left-[1.875rem] xl:left-[3.125rem] 2xl:left-[calc(50%-750px)] z-40 hidden flex-col items-center justify-center lg:flex">
       {LABELS.map((label, i) => {
         const active = section === i
         const isPast = i < section
@@ -28,19 +28,19 @@ export default function NumberRail({ section, onNav }: NumberRailProps) {
           <Fragment key={label}>
             <span
               onClick={() => onNav(i)}
-              className={`pointer-events-auto cursor-pointer font-poppins text-[15px] tracking-[1px] transition-all duration-[250ms] hover:text-accent ${stateClasses}`}
+              className={`pointer-events-auto cursor-pointer font-poppins text-[0.9375rem] tracking-[0.0625rem] transition-all duration-[250ms] hover:text-accent ${stateClasses}`}
             >
               {label}
             </span>
             {i < LABELS.length - 1 && (
               <div
                 className={`flex items-center justify-center transition-all duration-300 ease-in-out ${
-                  section === i ? 'h-[94px]' : 'h-[22px]'
+                  section === i ? 'h-[5.875rem]' : 'h-[1.375rem]'
                 }`}
               >
                 <div
-                  className={`w-[1px] bg-muted/40 transition-all duration-300 ease-in-out ${
-                    section === i ? 'h-[78px] opacity-100' : 'h-0 opacity-0'
+                  className={`w-[0.0625rem] bg-muted/40 transition-all duration-300 ease-in-out ${
+                    section === i ? 'h-[4.875rem] opacity-100' : 'h-0 opacity-0'
                   }`}
                 />
               </div>

@@ -145,7 +145,7 @@ export default function VideoPlayer({ src, poster, label, ratio, chapters = [], 
         tabIndex={0}
         onKeyDown={onKeyDown}
         className={`group relative overflow-hidden border border-line bg-card outline-none focus-visible:ring-2 focus-visible:ring-(--accent-project) ${
-          phone ? 'rounded-[26px]' : 'rounded-[14px]'
+          phone ? 'rounded-[1.625rem]' : 'rounded-[0.875rem]'
         } ${full ? 'flex items-center justify-center rounded-none border-0 bg-black' : ''}`}
       >
         <video
@@ -198,16 +198,16 @@ export default function VideoPlayer({ src, poster, label, ratio, chapters = [], 
             onPointerCancel={onPointerUp}
             className="relative h-4 cursor-pointer touch-none"
           >
-            <div className="absolute inset-x-0 top-1/2 h-[4px] -translate-y-1/2 rounded-full bg-white/30" />
+            <div className="absolute inset-x-0 top-1/2 h-[0.25rem] -translate-y-1/2 rounded-full bg-white/30" />
             <div
-              className="absolute top-1/2 left-0 h-[4px] -translate-y-1/2 rounded-full bg-(--accent-project)"
+              className="absolute top-1/2 left-0 h-[0.25rem] -translate-y-1/2 rounded-full bg-(--accent-project)"
               style={{ width: `${pct}%` }}
             />
             {duration > 0 &&
               chapters.slice(1).map((c) => (
                 <div
                   key={c.at}
-                  className="absolute top-1/2 h-[8px] w-[2px] -translate-y-1/2 bg-white/80"
+                  className="absolute top-1/2 h-[0.5rem] w-[0.125rem] -translate-y-1/2 bg-white/80"
                   style={{ left: `${(c.at / duration) * 100}%` }}
                 />
               ))}
@@ -217,7 +217,7 @@ export default function VideoPlayer({ src, poster, label, ratio, chapters = [], 
             />
           </div>
 
-          <div className="flex items-center gap-3 font-oswald text-[12.5px] tracking-[0.5px]">
+          <div className="flex items-center gap-3 font-oswald text-[0.7812rem] tracking-[0.0312rem]">
             <button
               type="button"
               onClick={toggle}
@@ -237,7 +237,7 @@ export default function VideoPlayer({ src, poster, label, ratio, chapters = [], 
               type="button"
               onClick={cycleSpeed}
               aria-label={`${t('player.speed')}: ${speed}x`}
-              className="cursor-pointer rounded-[6px] border border-white/40 bg-transparent px-[6px] py-[1px] text-[12px] text-white tabular-nums"
+              className="cursor-pointer rounded-[0.375rem] border border-white/40 bg-transparent px-[0.375rem] py-[0.0625rem] text-[0.75rem] text-white tabular-nums"
             >
               {speed}x
             </button>

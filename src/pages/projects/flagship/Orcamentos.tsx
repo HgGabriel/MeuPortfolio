@@ -94,18 +94,18 @@ export default function Orcamentos() {
   return (
     <ProjectPageShell meta={meta}>
       <Watermark direction="up" duration={650} distance={24}>
-        <h1 className="mb-4 font-poppins text-[38px] leading-[1.05] font-extrabold tracking-[-1.5px] text-fg sm:text-[50px]">
+        <h1 className="mb-4 font-poppins text-[2.375rem] leading-[1.05] font-extrabold tracking-[-0.0938rem] text-fg sm:text-[3.125rem]">
           {meta.name}
         </h1>
-        <p className="mb-12 max-w-[560px] text-[17px] leading-[1.8] text-muted">{c.tagline}</p>
+        <p className="mb-12 max-w-[35rem] text-[1.0625rem] leading-[1.8] text-muted">{c.tagline}</p>
       </Watermark>
 
       <Watermark direction="up" duration={650} delay={120} distance={24}>
         <figure className="m-0 mb-16">
-          <div className="aspect-[16/9] overflow-hidden rounded-[14px] border border-line bg-(--accent-project-soft)">
+          <div className="aspect-[16/9] overflow-hidden rounded-[0.875rem] border border-line bg-(--accent-project-soft)">
             <img src={projectImage(meta.slug)} alt={meta.shot} className="size-full object-cover" />
           </div>
-          <figcaption className="mt-3 text-[13px] text-muted">{c.coverNote}</figcaption>
+          <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.coverNote}</figcaption>
         </figure>
       </Watermark>
 
@@ -115,7 +115,7 @@ export default function Orcamentos() {
           <div className="flex flex-col gap-5">
             {SHOTS.map((file, i) => (
               <Watermark key={file} direction="left" duration={650} delay={i * 90} distance={24}>
-                <div className="aspect-[1366/768] overflow-hidden rounded-[14px] border border-line bg-(--accent-project-soft)">
+                <div className="aspect-[1366/768] overflow-hidden rounded-[0.875rem] border border-line bg-(--accent-project-soft)">
                   <img src={`${base}${file}`} alt={c.shots[i]} loading="lazy" className="size-full object-cover" />
                 </div>
               </Watermark>
@@ -127,9 +127,9 @@ export default function Orcamentos() {
         <div className="flex flex-col gap-14">
           {c.sections.map((s, i) => (
             <Watermark key={s.label} direction="up" duration={600} delay={i * 60} distance={22}>
-              <div className="mb-3 font-oswald text-[12.5px] tracking-[2px] text-(--accent-project)">{s.label}</div>
-              <h2 className="mb-4 font-poppins text-[26px] font-semibold tracking-[-0.5px] text-fg">{s.title}</h2>
-              <p className="m-0 text-[16px] leading-[1.85] text-muted">{s.body}</p>
+              <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{s.label}</div>
+              <h2 className="mb-4 font-poppins text-[1.625rem] font-semibold tracking-[-0.0312rem] text-fg">{s.title}</h2>
+              <p className="m-0 text-[1rem] leading-[1.85] text-muted">{s.body}</p>
             </Watermark>
           ))}
         </div>
@@ -137,7 +137,7 @@ export default function Orcamentos() {
 
       {/* Em uso: vídeo gravado na demo */}
       <div className="mt-16 border-t border-line pt-12">
-        <div className="mb-6 font-oswald text-[13px] tracking-[2px] text-(--accent-project) uppercase">{c.inUse}</div>
+        <div className="mb-6 font-oswald text-[0.8125rem] tracking-[0.125rem] text-(--accent-project) uppercase">{c.inUse}</div>
         <Watermark direction="up" duration={650} distance={24}>
           <figure className="m-0">
             <VideoPlayer
@@ -147,7 +147,7 @@ export default function Orcamentos() {
               ratio="1366 / 768"
               chapters={CHAPTER_TIMES.map((at, i) => ({ at, label: c.chapters[i] }))}
             />
-            <figcaption className="mt-3 text-[13px] text-muted">{c.video.caption}</figcaption>
+            <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.video.caption}</figcaption>
           </figure>
         </Watermark>
       </div>

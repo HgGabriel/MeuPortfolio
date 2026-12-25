@@ -12,21 +12,21 @@ export default function Projects() {
   return (
     <section
       data-sec="2"
-      className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[110px] lg:pr-[90px] lg:pb-[90px] lg:pl-[120px]"
+      className="relative flex min-h-dvh items-center overflow-hidden px-6 pt-28 pb-16 sm:px-10 lg:pt-[6.875rem] lg:pr-[5.625rem] lg:pb-[5.625rem] lg:pl-[7.5rem]"
     >
-      <div className="relative z-2 mx-auto w-full max-w-[1240px]">
+      <div className="relative z-2 mx-auto w-full max-w-[77.5rem]">
         <div className="relative mb-9 lg:mb-11">
-          <Watermark className="pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 font-poppins text-[60px] font-extrabold tracking-[-4px] text-wm select-none sm:text-[110px] lg:text-[150px]">
+          <Watermark className="pointer-events-none absolute top-1/2 right-0 z-0 -translate-y-1/2 font-poppins text-[3.75rem] font-extrabold tracking-[-0.25rem] text-wm select-none sm:text-[6.875rem] lg:text-[9.375rem]">
             {t('projects.watermark')}
           </Watermark>
           <Watermark direction="up" duration={600} distance={20} className="relative z-2 flex items-baseline gap-4">
-            <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-2px] text-soft sm:text-5xl lg:text-6xl">
+            <span className="font-poppins text-4xl leading-none font-extrabold tracking-[-0.125rem] text-soft sm:text-5xl lg:text-6xl">
               02
             </span>
-            <h2 className="m-0 font-oswald text-[30px] font-bold text-accent sm:text-[36px] lg:text-[42px]">{t('projects.title')}</h2>
+            <h2 className="m-0 font-oswald text-[1.875rem] font-bold text-accent sm:text-[2.25rem] lg:text-[2.625rem]">{t('projects.title')}</h2>
           </Watermark>
           <Watermark direction="up" duration={600} delay={60} distance={20} className="relative z-2 mt-6 max-w-2xl">
-            <p className="text-[15px] text-fg leading-relaxed font-medium">
+            <p className="text-[0.9375rem] text-fg leading-relaxed font-medium">
               {t('projects.introBefore')}{' '}
               <Link to="/projetos" className="font-bold text-accent hover:underline transition-colors decoration-2 underline-offset-2">
                 {t('projects.introLink')}
@@ -45,22 +45,22 @@ export default function Projects() {
                 to={`/projetos/${p.slug}`}
                 linkLabel={`${t('projects.explore')}: ${p.name}`}
               />
-              <h3 className="mt-5 mb-3 font-poppins text-[23px] font-semibold text-fg">{p.name}</h3>
-              <div className="mb-[14px] flex flex-wrap gap-2">
+              <h3 className="mt-5 mb-3 font-poppins text-[1.4375rem] font-semibold text-fg">{p.name}</h3>
+              <div className="mb-[0.875rem] flex flex-wrap gap-2">
                 {p.tags.map((tg) => (
                   <StackTag
                     key={tg}
                     label={tg}
-                    className="rounded-[20px] border border-line px-3 py-[5px] font-oswald text-[12.5px] tracking-[0.3px] text-muted"
+                    className="rounded-[1.25rem] border border-line px-3 py-[0.3125rem] font-oswald text-[0.7812rem] tracking-[0.0187rem] text-muted"
                   />
                 ))}
               </div>
-              <p className="mb-4 text-[15px] leading-[1.7] text-muted">{p.desc}</p>
+              <p className="mb-4 text-[0.9375rem] leading-[1.7] text-muted">{p.desc}</p>
               <Link
                 to={`/projetos/${p.slug}`}
-                className="inline-flex items-center gap-[10px] font-oswald text-[13.5px] font-semibold tracking-[1px] text-accent"
+                className="inline-flex items-center gap-[0.625rem] font-oswald text-[0.8438rem] font-semibold tracking-[0.0625rem] text-accent"
               >
-                <span className="h-[2px] w-[26px] bg-accent" />
+                <span className="h-[0.125rem] w-[1.625rem] bg-accent" />
                 {t('projects.explore')}
               </Link>
             </Watermark>
@@ -69,7 +69,7 @@ export default function Projects() {
         <Watermark direction="up" duration={600} delay={120} distance={20} className="mt-12 flex justify-center">
           <Link
             to="/projetos"
-            className="inline-flex items-center gap-3 rounded-[30px] border-2 border-accent px-8 py-3 font-oswald text-[14.5px] font-bold tracking-[1.2px] text-accent transition-all duration-200 hover:gap-4 hover:bg-accent/10"
+            className="inline-flex items-center gap-3 rounded-[1.875rem] border-2 border-accent px-8 py-3 font-oswald text-[0.9062rem] font-bold tracking-[0.075rem] text-accent transition-all duration-200 hover:gap-4 hover:bg-accent/10"
           >
             {t('projects.seeAll')}
           </Link>
