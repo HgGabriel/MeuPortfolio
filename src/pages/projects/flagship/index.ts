@@ -8,7 +8,7 @@ import type { ComponentType, LazyExoticComponent } from 'react'
  */
 export const flagshipPages: Record<string, LazyExoticComponent<ComponentType>> = {
   appfatec: lazy(() => import('./AppFatec')),
-  'projeto-dois': lazy(() => import('./Projeto02')),
+  orcamentos: lazy(() => import('./Orcamentos')),
   'projeto-tres': lazy(() => import('./Projeto03')),
   'projeto-quatro': lazy(() => import('./Projeto04')),
   'projeto-cinco': lazy(() => import('./Projeto05')),

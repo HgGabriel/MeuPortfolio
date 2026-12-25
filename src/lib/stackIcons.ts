@@ -29,4 +29,5 @@ export const STACK_ICON_NAMES: Partial<Record<string, StackIconName>> = {
   Azure: 'azure',
   'Azure DevOps': 'azure',
   SQL: 'sql',
+  'Material UI': 'materialui',
 }
