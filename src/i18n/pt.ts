@@ -44,10 +44,6 @@ export const pt = {
   experience: {
     title: 'Experiência',
     watermark: 'EXPERIÊNCIA',
-    summary: 'EM RESUMO',
-    coreStack: 'STACK PRINCIPAL',
-    downloadCv: 'BAIXAR CV →',
-    cvSoon: 'CV EM BREVE',
   },
   projects: {
     title: 'Projetos',

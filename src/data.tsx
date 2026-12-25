@@ -110,6 +110,12 @@ export interface MinorProject extends ProjectBase {
   highlights: string[]
 }
 
+export interface Activity {
+  title: string
+  body: string
+  tags: string[]
+}
+
 export interface Experience {
   period: string
   role: string
@@ -118,17 +124,8 @@ export interface Experience {
   logo?: string
   /** Tecnologias usadas na experiência. */
   stack: string[]
-  /** Atividades principais, uma por bullet. */
-  activities: string[]
-}
-
-/** Cartão-resumo fixo ao lado da timeline de experiências. */
-export interface ExperienceSnapshot {
-  stats: { value: string; label: string }[]
-  available: boolean
-  availability: string
-  coreStack: string[]
-  cvHref: string
+  /** Atividades principais: um cartão para cada, com título, o que foi feito e as tecnologias. */
+  activities: Activity[]
 }
 
 export interface Education {
@@ -343,24 +340,29 @@ export const experience: Experience[] = [
     logo: '',
     stack: ['React', 'TypeScript', 'C#', '.NET', 'SQL', 'Azure DevOps'],
     activities: [
-      'Desenvolvo o front-end e o back-end de uma aplicação web com módulos de ferramentas e um dashboard, em React com TypeScript e .NET.',
-      'Estruturei e implementei o pipeline de CI/CD no Azure DevOps, com deploy automático em desenvolvimento e liberação manual para produção.',
-      'Cuido do deploy e da infraestrutura do serviço que desenvolvo.',
-      'Escrevo scripts SQL de manipulação e limpeza de dados.',
+      {
+        title: 'Aplicação web do front ao back',
+        body: 'Desenvolvo as telas e a API de uma aplicação com módulos de ferramentas e um dashboard. No front uso React com TypeScript, e no back, .NET com C#.',
+        tags: ['React', 'TypeScript', '.NET', 'C#'],
+      },
+      {
+        title: 'Pipeline de CI/CD',
+        body: 'Estruturei e implementei a lógica do pipeline no Azure DevOps. Cada mudança vai sozinha para o ambiente de desenvolvimento, e a ida para produção é liberada manualmente.',
+        tags: ['Azure DevOps', 'CI/CD'],
+      },
+      {
+        title: 'Deploy e infraestrutura',
+        body: 'Sou o responsável pelo deploy e pela infraestrutura do serviço que desenvolvo, do ambiente de desenvolvimento até produção.',
+        tags: ['Azure DevOps', 'Deploy'],
+      },
+      {
+        title: 'Tratamento de dados com SQL',
+        body: 'Escrevo scripts SQL para manipular e limpar os dados que a aplicação usa.',
+        tags: ['SQL'],
+      },
     ],
   },
 ]
-
-export const experienceSnapshot: ExperienceSnapshot = {
-  stats: [
-    { value: '2024', label: 'programando profissionalmente desde' },
-    { value: '2026', label: 'formado em DSM pela Fatec' },
-  ],
-  available: true,
-  availability: 'Disponível para novos projetos',
-  coreStack: ['React', 'TypeScript', '.NET', 'SQL'],
-  cvHref: cvUrl,
-}
 
 export const education: Education[] = [
   {
@@ -412,7 +414,7 @@ export const hobbies: Hobby[] = [
 
 /**
  * Conteúdo traduzido por idioma. As listas acima (experience, education,
- * hobbies, experienceSnapshot) são a versão em português; o inglês fica aqui.
+ * hobbies) são a versão em português; o inglês fica aqui.
  * Os projetos ainda são de exemplo e só existem em português por enquanto.
  */
 const experienceEn: Experience[] = [
@@ -422,10 +424,26 @@ const experienceEn: Experience[] = [
     role: 'Trainee Developer',
     org: 'Data and technology company',
     activities: [
-      'I build the front end and back end of a web app with tool modules and a dashboard, using React with TypeScript and .NET.',
-      'I designed and set up the CI/CD pipeline in Azure DevOps, with automatic deploys to development and manual releases to production.',
-      'I take care of deploys and infrastructure for the service I work on.',
-      'I write SQL scripts for data manipulation and cleanup.',
+      {
+        title: 'Web app, front to back',
+        body: 'I build the screens and the API of an app with tool modules and a dashboard. The front end uses React with TypeScript, and the back end uses .NET with C#.',
+        tags: ['React', 'TypeScript', '.NET', 'C#'],
+      },
+      {
+        title: 'CI/CD pipeline',
+        body: 'I designed and implemented the pipeline logic in Azure DevOps. Every change goes to the development environment automatically, and releases to production are approved manually.',
+        tags: ['Azure DevOps', 'CI/CD'],
+      },
+      {
+        title: 'Deploys and infrastructure',
+        body: "I'm responsible for deploys and infrastructure for the service I build, from the development environment to production.",
+        tags: ['Azure DevOps', 'Deploy'],
+      },
+      {
+        title: 'Data work with SQL',
+        body: 'I write SQL scripts to manipulate and clean the data the app uses.',
+        tags: ['SQL'],
+      },
     ],
   },
 ]
@@ -463,16 +481,7 @@ const hobbiesEn: Hobby[] = [
   },
 ]
 
-const experienceSnapshotEn: ExperienceSnapshot = {
-  ...experienceSnapshot,
-  stats: [
-    { value: '2024', label: 'coding professionally since' },
-    { value: '2026', label: 'graduated from Fatec' },
-  ],
-  availability: 'Open to new projects',
-}
-
 export const content = {
-  pt: { experience, education, hobbies, experienceSnapshot },
-  en: { experience: experienceEn, education: educationEn, hobbies: hobbiesEn, experienceSnapshot: experienceSnapshotEn },
+  pt: { experience, education, hobbies },
+  en: { experience: experienceEn, education: educationEn, hobbies: hobbiesEn },
 }

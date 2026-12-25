@@ -46,10 +46,6 @@ export const en: Dict = {
   experience: {
     title: 'Experience',
     watermark: 'EXPERIENCE',
-    summary: 'AT A GLANCE',
-    coreStack: 'CORE STACK',
-    downloadCv: 'DOWNLOAD CV →',
-    cvSoon: 'CV COMING SOON',
   },
   projects: {
     title: 'Projects',

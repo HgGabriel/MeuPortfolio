@@ -92,7 +92,7 @@ export default function StackCloud() {
                     {e.org} · {e.period}
                   </div>
                   {e.activities[0] && (
-                    <p className="mt-2 mb-3 line-clamp-2 text-[13.5px] leading-[1.6] text-muted">{e.activities[0]}</p>
+                    <p className="mt-2 mb-3 line-clamp-2 text-[13.5px] leading-[1.6] text-muted">{e.activities[0].body}</p>
                   )}
                   <button
                     type="button"
