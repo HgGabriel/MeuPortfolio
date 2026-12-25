@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { placeholderImage } from '../data'
+import { projectImage } from '../data'
 
 interface TiltPreviewProps {
   /** Slug do projeto — usado como seed estável da imagem de placeholder. */
@@ -45,7 +45,7 @@ export default function TiltPreview({ slug, shot, accent, className = '' }: Tilt
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
 
-  const imageUrl = placeholderImage(slug)
+  const imageUrl = projectImage(slug)
 
   if (!enabled) {
     // Fallback estático: mesma imagem, sem tilt/parallax (touch, reduced-motion).

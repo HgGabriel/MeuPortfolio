@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import type { CSSProperties } from 'react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { featuredProjects, minorProjects, placeholderImage, tagCategories } from '../../data'
+import { featuredProjects, minorProjects, projectImage, tagCategories } from '../../data'
+import { useLocalizedProject } from '../../hooks/useLocalizedProject'
 import StackTag from '../../components/StackTag'
 import Watermark from '../../components/Watermark'
 
@@ -17,6 +18,7 @@ const selectClass =
 
 export default function AllProjectsPage() {
   const { t } = useTranslation()
+  const loc = useLocalizedProject()
   const [query, setQuery] = useState('')
   const [stack, setStack] = useState('')
   const [tag, setTag] = useState('')
@@ -160,7 +162,7 @@ export default function AllProjectsPage() {
             <>
               <div className="mb-6 font-oswald text-[13px] tracking-[2px] text-muted">{t('allProjects.featured')}</div>
               <div className="mb-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-7">
-                {filteredFeatured.map((p, i) => (
+                {filteredFeatured.map(loc).map((p, i) => (
                   <Watermark key={p.slug} direction="up" duration={600} delay={i * 60} distance={22}>
                     <Link
                       to={`/projetos/${p.slug}`}
@@ -169,7 +171,7 @@ export default function AllProjectsPage() {
                     >
                       <div className="mb-5 aspect-[16/9] overflow-hidden rounded-[12px] border border-line bg-(--accent-project-soft)">
                         <img
-                          src={placeholderImage(p.slug)}
+                          src={projectImage(p.slug)}
                           alt={p.shot}
                           className="size-full object-cover"
                         />
@@ -207,7 +209,7 @@ export default function AllProjectsPage() {
                 {t('allProjects.others')}
               </div>
               <div className="flex flex-col gap-4">
-                {filteredMinor.map((p, i) => (
+                {filteredMinor.map(loc).map((p, i) => (
                   <Watermark key={p.slug} direction="up" duration={550} delay={i * 50} distance={18}>
                     <Link
                       to={`/projetos/${p.slug}`}

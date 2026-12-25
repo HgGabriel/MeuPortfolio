@@ -7,7 +7,7 @@ import type { ComponentType, LazyExoticComponent } from 'react'
  * e o nome do arquivo da página.
  */
 export const flagshipPages: Record<string, LazyExoticComponent<ComponentType>> = {
-  'projeto-um': lazy(() => import('./Projeto01')),
+  appfatec: lazy(() => import('./AppFatec')),
   'projeto-dois': lazy(() => import('./Projeto02')),
   'projeto-tres': lazy(() => import('./Projeto03')),
   'projeto-quatro': lazy(() => import('./Projeto04')),

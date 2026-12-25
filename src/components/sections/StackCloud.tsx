@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, BriefcaseBusiness, FolderGit2, X } from 'lucide-react'
-import { allProjects, content, skills } from '../../data'
+import { allProjects, content, localizeProject, skills } from '../../data'
 import { useLang } from '../../i18n'
 import { STACK_ICON_NAMES } from '../../lib/stackIcons'
 import { useIsLightTheme } from '../../lib/useIsLightTheme'
@@ -118,7 +118,7 @@ export default function StackCloud() {
           {t('stack.projects')}
         </div>
         <ul className="m-0 flex max-h-[360px] list-none flex-col gap-3 overflow-y-auto p-0 pr-1">
-          {current.projects.map((p) => (
+          {current.projects.map((raw) => localizeProject(raw, lang)).map((p) => (
             <li key={p.slug} className="rounded-xl border border-line bg-soft p-4">
               <div className="flex items-start gap-3">
                 <FolderGit2 size={18} strokeWidth={1.6} className="mt-[3px] shrink-0 text-accent" />

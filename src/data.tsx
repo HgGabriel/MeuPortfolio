@@ -27,9 +27,29 @@ export function placeholderImage(seed: string, width = 800, height = 600): strin
   return `https://placehold.co/${width}x${height}/161619/e5322a?text=${encodeURIComponent(text)}`
 }
 
+/** Capa do projeto: a imagem dele em public/, ou o placeholder enquanto não tiver. */
+export function projectImage(slug: string): string {
+  const image = allProjects.find((p) => p.slug === slug)?.image
+  return image ? `${import.meta.env.BASE_URL}${image}` : placeholderImage(slug)
+}
+
+/** Aplica a tradução do projeto, se houver, mantendo o português no que faltar. */
+export function localizeProject<T extends ProjectBase>(project: T, lang: string): T {
+  if (lang === 'pt' || !project.en) return project
+  return { ...project, ...project.en }
+}
+
 export interface ProjectLinks {
   demo?: string
   repo?: string
+}
+
+/** Textos traduzidos de um projeto. O que faltar cai no português. */
+export interface ProjectTranslation {
+  role?: string
+  desc?: string
+  shot?: string
+  tagline?: string
 }
 
 export interface ProjectBase {
@@ -41,6 +61,9 @@ export interface ProjectBase {
   desc: string
   shot: string
   links: ProjectLinks
+  /** Imagem de capa em public/ (ex: 'projects/app/capa.webp'). Vazio = placeholder. */
+  image?: string
+  en?: ProjectTranslation
 }
 
 export type TagCategory = 'stack' | 'plataforma' | 'proposito' | 'competencia'
@@ -145,17 +168,23 @@ export interface Hobby {
 
 export const featuredProjects: FeaturedProject[] = [
   {
-    slug: 'projeto-um',
-    name: 'Projeto Um',
-    tagline: 'Uma frase de impacto sobre o que este projeto resolve.',
+    slug: 'appfatec',
+    name: 'AppFatec',
+    tagline: 'Notas, faltas e atividades da Fatec num app pensado para o celular.',
     year: '2026',
     role: 'Full-Stack',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'Web', 'SaaS', 'Autenticação'],
-    desc: 'Resumo curto do projeto para o card da home. Uma ou duas frases no máximo.',
-    shot: 'screenshot principal',
-    links: { demo: '#', repo: '#' },
-    accent: '#e09112',
-    accentSoft: 'rgba(224, 145, 18, 0.12)',
+    tags: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'MongoDB', 'Mobile', 'API', 'Autenticação'],
+    desc: 'App para alunos da Fatec consultarem notas, faltas e atividades, com API própria e um assistente com IA.',
+    shot: 'AppFatec no navegador, na tela Início, e no celular, na tela Notas',
+    links: {},
+    image: 'projects/appfatec/appfatec-capa.webp',
+    accent: '#dc2626',
+    accentSoft: 'rgba(220, 38, 38, 0.12)',
+    en: {
+      tagline: 'Fatec grades, absences and assignments in an app built for the phone.',
+      desc: 'An app for Fatec students to check grades, absences and assignments, with its own API and an AI assistant.',
+      shot: 'AppFatec in the browser on the Home screen and on a phone on the Grades screen',
+    },
   },
   {
     slug: 'projeto-dois',

@@ -130,6 +130,14 @@ export const pt = {
     others: 'OUTROS PROJETOS',
     highlights: 'DESTAQUES',
   },
+  player: {
+    play: 'Reproduzir',
+    pause: 'Pausar',
+    seek: 'Posição do vídeo',
+    speed: 'Velocidade',
+    fullscreen: 'Tela cheia',
+    exitFullscreen: 'Sair da tela cheia',
+  },
 }
 
 export type Dict = typeof pt

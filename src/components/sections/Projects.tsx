@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { featuredProjects } from '../../data'
+import { useLocalizedProject } from '../../hooks/useLocalizedProject'
 import StackTag from '../StackTag'
 import Watermark from '../Watermark'
 import TiltPreview from '../TiltPreview'
 
 export default function Projects() {
   const { t } = useTranslation()
+  const loc = useLocalizedProject()
   return (
     <section
       data-sec="2"
@@ -34,7 +36,7 @@ export default function Projects() {
           </Watermark>
         </div>
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:gap-x-11">
-          {featuredProjects.map((p, i) => (
+          {featuredProjects.map(loc).map((p, i) => (
             <Watermark key={p.slug} direction="up" duration={650} delay={i * 90} distance={28} className="flex flex-col">
               <TiltPreview slug={p.slug} shot={p.shot} accent={p.accent} />
               <h3 className="mt-5 mb-3 font-poppins text-[23px] font-semibold text-fg">{p.name}</h3>

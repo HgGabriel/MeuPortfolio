@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { getRecommendedProjects, placeholderImage } from '../../data'
+import { getRecommendedProjects, projectImage } from '../../data'
+import { useLocalizedProject } from '../../hooks/useLocalizedProject'
 import type { FeaturedProject, MinorProject, Project } from '../../data'
 import StackTag from '../../components/StackTag'
 
@@ -31,7 +32,7 @@ function RecommendedCard({ project, sharedTags }: { project: Project; sharedTags
           accent ? 'bg-(--accent-project-soft)' : 'bg-line/15'
         }`}
       >
-        <img src={placeholderImage(project.slug)} alt={project.shot} className="size-full object-cover" />
+        <img src={projectImage(project.slug)} alt={project.shot} className="size-full object-cover" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="mb-2 flex items-baseline justify-between gap-3 font-oswald text-[12.5px] tracking-[1.5px]">
@@ -60,11 +61,13 @@ function RecommendedCard({ project, sharedTags }: { project: Project; sharedTags
  * do projeto via --accent-project / --accent-project-soft; o chrome da moldura
  * permanece no vermelho do portfólio.
  */
-export default function ProjectPageShell({ meta, children }: ProjectPageShellProps) {
+export default function ProjectPageShell({ meta: rawMeta, children }: ProjectPageShellProps) {
   const { t } = useTranslation()
+  const loc = useLocalizedProject()
+  const meta = loc(rawMeta)
   const accent = 'accent' in meta ? meta.accent : undefined
   const accentSoft = 'accentSoft' in meta ? meta.accentSoft : undefined
-  const recommended = getRecommendedProjects(meta.slug, 4)
+  const recommended = getRecommendedProjects(meta.slug, 4).map(loc)
 
   const externalLink = (label: string, href?: string) =>
     href ? (

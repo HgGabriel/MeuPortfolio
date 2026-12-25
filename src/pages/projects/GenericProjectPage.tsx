@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { placeholderImage } from '../../data'
+import { projectImage } from '../../data'
 import type { MinorProject } from '../../data'
 import ProjectPageShell from './ProjectPageShell'
 import Watermark from '../../components/Watermark'
@@ -22,7 +22,7 @@ export default function GenericProjectPage({ project }: GenericProjectPageProps)
 
       <Watermark direction="up" duration={650} delay={120} distance={24}>
         <div className="mb-10 aspect-[16/9] overflow-hidden rounded-[14px] border border-line bg-card">
-          <img src={placeholderImage(project.slug)} alt={project.shot} className="size-full object-cover" />
+          <img src={projectImage(project.slug)} alt={project.shot} className="size-full object-cover" />
         </div>
       </Watermark>
 

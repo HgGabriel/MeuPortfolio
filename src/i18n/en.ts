@@ -132,4 +132,12 @@ export const en: Dict = {
     others: 'OTHER PROJECTS',
     highlights: 'HIGHLIGHTS',
   },
+  player: {
+    play: 'Play',
+    pause: 'Pause',
+    seek: 'Video position',
+    speed: 'Speed',
+    fullscreen: 'Full screen',
+    exitFullscreen: 'Exit full screen',
+  },
 }
