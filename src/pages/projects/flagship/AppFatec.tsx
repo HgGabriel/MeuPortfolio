@@ -21,6 +21,13 @@ const copy = {
     phone: {
       label: 'Desbloqueio com biometria no celular, abrindo a tela de Notas',
       caption: 'Desbloqueio com biometria no celular.',
+      title: 'Feito para o celular',
+      body: 'O mesmo app roda no navegador e no celular, mas foi no celular que ele ganhou recursos próprios.',
+      points: [
+        { label: 'Biometria', text: 'o app abre com a biometria do aparelho.' },
+        { label: 'Sem internet', text: 'o cache do TanStack Query deixa os dados disponíveis mesmo offline.' },
+        { label: 'Notificações push', text: 'os avisos chegam direto no aparelho.' },
+      ],
     },
     sections: [
       {
@@ -53,6 +60,13 @@ const copy = {
     phone: {
       label: 'Unlocking with biometrics on a phone, opening the Grades screen',
       caption: 'Unlocking with biometrics on a phone.',
+      title: 'Built for the phone',
+      body: 'The same app runs in the browser and on the phone, but the phone is where it got features of its own.',
+      points: [
+        { label: 'Biometrics', text: 'the app unlocks with the device biometrics.' },
+        { label: 'Offline', text: 'the TanStack Query cache keeps the data available offline.' },
+        { label: 'Push notifications', text: 'notices arrive straight on the device.' },
+      ],
     },
     sections: [
       {
@@ -127,24 +141,25 @@ export default function AppFatec() {
         })}
       </div>
 
-      {/* Em uso: vídeo no navegador e GIF no celular */}
+      {/* Em uso: o vídeo do navegador e, separado dele, o do celular com um texto ao lado.
+          Larguras escolhidas para os dois vídeos terem a mesma altura (~32rem). */}
       <div className="mt-6 border-t border-line pt-12">
         <div className="mb-6 font-oswald text-[0.8125rem] tracking-[0.125rem] text-(--accent-project) uppercase">{c.inUse}</div>
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_250px]">
+        <Watermark direction="up" duration={650} distance={24}>
+          <figure className="m-0 mx-auto w-full max-w-[57rem]">
+            <VideoPlayer
+              src={`${base}projects/appfatec/appfatec-uso.mp4`}
+              poster={`${base}projects/appfatec/appfatec-uso-poster.webp`}
+              label={c.video.label}
+              ratio="1366 / 768"
+              chapters={CHAPTER_TIMES.map((at, i) => ({ at, label: c.chapters[i] }))}
+            />
+            <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.video.caption}</figcaption>
+          </figure>
+        </Watermark>
+        <div className="mx-auto mt-16 grid w-full max-w-[57rem] grid-cols-1 items-center gap-10 md:grid-cols-[16.25rem_1fr] md:gap-14">
           <Watermark direction="up" duration={650} distance={24}>
-            <figure className="m-0">
-              <VideoPlayer
-                src={`${base}projects/appfatec/appfatec-uso.mp4`}
-                poster={`${base}projects/appfatec/appfatec-uso-poster.webp`}
-                label={c.video.label}
-                ratio="1366 / 768"
-                chapters={CHAPTER_TIMES.map((at, i) => ({ at, label: c.chapters[i] }))}
-              />
-              <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.video.caption}</figcaption>
-            </figure>
-          </Watermark>
-          <Watermark direction="up" duration={650} delay={100} distance={24}>
-            <figure className="m-0 mx-auto w-full max-w-[15.625rem]">
+            <figure className="m-0 mx-auto w-full max-w-[16.25rem]">
               <VideoPlayer
                 src={`${base}projects/appfatec/appfatec-celular.mp4`}
                 poster={`${base}projects/appfatec/appfatec-celular-poster.webp`}
@@ -154,6 +169,19 @@ export default function AppFatec() {
               />
               <figcaption className="mt-3 text-center text-[0.8125rem] text-muted">{c.phone.caption}</figcaption>
             </figure>
+          </Watermark>
+          <Watermark direction="up" duration={650} delay={100} distance={24}>
+            <div>
+              <h2 className="mb-4 font-poppins text-[1.75rem] font-semibold tracking-[-0.03125rem] text-fg">{c.phone.title}</h2>
+              <p className="mb-6 text-[1rem] leading-[1.8] text-muted">{c.phone.body}</p>
+              <ul className="m-0 flex list-none flex-col gap-4 p-0">
+                {c.phone.points.map((pt) => (
+                  <li key={pt.label} className="border-l-2 border-(--accent-project) pl-4 text-[0.9375rem] leading-[1.7] text-muted">
+                    <strong className="font-semibold text-fg">{pt.label}:</strong> {pt.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Watermark>
         </div>
       </div>

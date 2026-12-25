@@ -9,7 +9,7 @@ interface NumberRailProps {
 
 export default function NumberRail({ section, onNav }: NumberRailProps) {
   return (
-    <div className="pointer-events-none fixed inset-y-0 left-[1.875rem] xl:left-[3.125rem] 2xl:left-[calc(50%-750px)] z-40 hidden flex-col items-center justify-center lg:flex">
+    <div className="pointer-events-none fixed inset-y-0 left-[1.875rem] xl:left-[3.125rem] 2xl:left-[max(3.125rem,calc(50%-46.875rem))] z-40 hidden flex-col items-center justify-center lg:flex">
       {LABELS.map((label, i) => {
         const active = section === i
         const isPast = i < section
