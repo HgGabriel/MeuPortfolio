@@ -38,7 +38,13 @@ export default function Projects() {
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:gap-x-11">
           {featuredProjects.map(loc).map((p, i) => (
             <Watermark key={p.slug} direction="up" duration={650} delay={i * 90} distance={28} className="flex flex-col">
-              <TiltPreview slug={p.slug} shot={p.shot} accent={p.accent} />
+              <TiltPreview
+                slug={p.slug}
+                shot={p.shot}
+                accent={p.accent}
+                to={`/projetos/${p.slug}`}
+                linkLabel={`${t('projects.explore')}: ${p.name}`}
+              />
               <h3 className="mt-5 mb-3 font-poppins text-[23px] font-semibold text-fg">{p.name}</h3>
               <div className="mb-[14px] flex flex-wrap gap-2">
                 {p.tags.map((tg) => (

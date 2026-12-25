@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { projectImage } from '../data'
 
 interface TiltPreviewProps {
@@ -6,8 +7,12 @@ interface TiltPreviewProps {
   slug: string
   /** Texto alternativo (acessibilidade) para a imagem. */
   shot: string
-  /** Cor de destaque do projeto — usada no glare e no glow do hover. */
+  /** Cor de destaque do projeto — usada no brilho que aparece atrás da moldura no hover. */
   accent: string
+  /** Rota da página do projeto: a imagem inteira vira link para ela. */
+  to?: string
+  /** Nome acessível do link (ex.: "Abrir o projeto X"). */
+  linkLabel?: string
   className?: string
 }
 
@@ -28,12 +33,12 @@ const imageClass = 'pointer-events-none absolute -inset-[6%] size-[112%] object-
  * o tilt vive num nó próprio e não briga por `transform`. Em touch/mobile ou com
  * `prefers-reduced-motion`, cai numa moldura estática sem listeners.
  */
-export default function TiltPreview({ slug, shot, accent, className = '' }: TiltPreviewProps) {
+export default function TiltPreview({ slug, shot, accent, to, linkLabel, className = '' }: TiltPreviewProps) {
   const [enabled, setEnabled] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const layerRef = useRef<HTMLImageElement>(null)
-  const glareRef = useRef<HTMLDivElement>(null)
+  const glowRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number>(0)
 
   useEffect(() => {
@@ -47,12 +52,22 @@ export default function TiltPreview({ slug, shot, accent, className = '' }: Tilt
 
   const imageUrl = projectImage(slug)
 
+  // Com rota, a moldura inteira abre o projeto (não só o botão Explorar).
+  const wrapLink = (node: React.ReactNode) =>
+    to ? (
+      <Link to={to} aria-label={linkLabel} className="block rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+        {node}
+      </Link>
+    ) : (
+      node
+    )
+
   if (!enabled) {
     // Fallback estático: mesma imagem, sem tilt/parallax (touch, reduced-motion).
-    return (
+    return wrapLink(
       <div className={`${cardBaseClass} ${className}`}>
         <img src={imageUrl} alt={shot} className="absolute inset-0 size-full object-cover" />
-      </div>
+      </div>,
     )
   }
 
@@ -71,8 +86,9 @@ export default function TiltPreview({ slug, shot, accent, className = '' }: Tilt
       if (layerRef.current) {
         layerRef.current.style.transform = `translate(${-px * PARALLAX}px, ${-py * PARALLAX}px)`
       }
-      if (glareRef.current) {
-        glareRef.current.style.background = `radial-gradient(circle at ${(px + 0.5) * 100}% ${(py + 0.5) * 100}%, ${accent}, transparent 60%)`
+      if (glowRef.current) {
+        // O brilho fica atrás da moldura e anda um pouco com o cursor.
+        glowRef.current.style.transform = `translate(${px * PARALLAX * 1.5}px, ${py * PARALLAX * 1.5}px)`
       }
     })
   }
@@ -82,12 +98,9 @@ export default function TiltPreview({ slug, shot, accent, className = '' }: Tilt
     for (const el of [cardRef.current, layerRef.current]) {
       if (el) el.style.transition = 'none'
     }
-    if (glareRef.current) {
-      glareRef.current.style.transition = 'opacity 0.6s ease'
-      glareRef.current.style.opacity = '0.18'
-    }
-    if (cardRef.current) {
-      cardRef.current.style.boxShadow = `0 18px 40px -18px ${accent}, 0 0 0 1px ${accent}33`
+    if (glowRef.current) {
+      glowRef.current.style.transition = 'opacity 0.5s ease'
+      glowRef.current.style.opacity = '0.55'
     }
   }
 
@@ -95,35 +108,43 @@ export default function TiltPreview({ slug, shot, accent, className = '' }: Tilt
     cancelAnimationFrame(rafRef.current)
     const returnTransition = `transform 0.45s ${RETURN_EASING}`
     if (cardRef.current) {
-      cardRef.current.style.transition = `${returnTransition}, box-shadow 0.45s ${RETURN_EASING}`
+      cardRef.current.style.transition = returnTransition
       cardRef.current.style.transform = 'rotateY(0deg) rotateX(0deg)'
-      cardRef.current.style.boxShadow = 'none'
     }
     if (layerRef.current) {
       layerRef.current.style.transition = returnTransition
       layerRef.current.style.transform = 'translate(0px, 0px)'
     }
-    if (glareRef.current) {
-      glareRef.current.style.opacity = '0'
+    if (glowRef.current) {
+      glowRef.current.style.transition = `opacity 0.45s ease, ${returnTransition}`
+      glowRef.current.style.opacity = '0'
+      glowRef.current.style.transform = 'translate(0px, 0px)'
     }
   }
 
-  return (
+  return wrapLink(
     <div
       ref={wrapRef}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={className}
-      style={{ perspective: '800px', transformStyle: 'preserve-3d' }}
+      className={`relative isolate ${className}`}
     >
-      <div ref={cardRef} className={cardBaseClass} style={{ willChange: 'transform' }}>
-        {/* Camada de parallax: imagem maior que a moldura para não revelar
-            bordas ao transladar. */}
-        <img ref={layerRef} src={imageUrl} alt={shot} className={imageClass} style={{ willChange: 'transform' }} />
-        {/* Glare: brilho radial na cor do projeto, seguindo o cursor. */}
-        <div ref={glareRef} aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: 0 }} />
+      {/* Brilho na cor do projeto, atrás da moldura: fica fora do contexto 3D
+          para a moldura inclinada nunca passar por trás dele. */}
+      <div
+        ref={glowRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-[4%] -z-1 rounded-[24px]"
+        style={{ background: accent, filter: 'blur(36px)', opacity: 0, willChange: 'transform, opacity' }}
+      />
+      <div style={{ perspective: '800px', transformStyle: 'preserve-3d' }}>
+        <div ref={cardRef} className={cardBaseClass} style={{ willChange: 'transform' }}>
+          {/* Camada de parallax: imagem maior que a moldura para não revelar
+              bordas ao transladar. */}
+          <img ref={layerRef} src={imageUrl} alt={shot} className={imageClass} style={{ willChange: 'transform' }} />
+        </div>
       </div>
-    </div>
+    </div>,
   )
 }
