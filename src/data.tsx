@@ -33,6 +33,18 @@ export function projectImage(slug: string): string {
   return image ? `${import.meta.env.BASE_URL}${image}` : placeholderImage(slug)
 }
 
+/** Thumbnail do card: a própria do projeto, ou a capa enquanto não tiver. */
+export function projectThumb(slug: string): string {
+  const thumb = featuredProjects.find((p) => p.slug === slug)?.thumb
+  return thumb ? `${import.meta.env.BASE_URL}${thumb}` : projectImage(slug)
+}
+
+/** Vídeo do hover do card, se o projeto tiver. */
+export function projectHoverVideo(slug: string): string | undefined {
+  const v = featuredProjects.find((p) => p.slug === slug)?.hoverVideo
+  return v ? `${import.meta.env.BASE_URL}${v}` : undefined
+}
+
 /** Aplica a tradução do projeto, se houver, mantendo o português no que faltar. */
 export function localizeProject<T extends ProjectBase>(project: T, lang: string): T {
   if (lang === 'pt' || !project.en) return project
@@ -123,6 +135,10 @@ export const tagCategories: Record<string, TagCategory> = {
  */
 export interface FeaturedProject extends ProjectBase {
   tagline: string
+  /** Thumbnail 16:10 do card da home (tela do projeto + símbolo). Sem ela, usa a capa. */
+  thumb?: string
+  /** Vídeo curto e sem som que toca no card depois de alguns segundos com o mouse em cima. */
+  hoverVideo?: string
   /** Cor de destaque da página do projeto (deve ler bem nos temas claro e escuro). */
   accent: string
   /** Versão translúcida do accent para chips, fundos e glows. */
@@ -180,6 +196,8 @@ export const featuredProjects: FeaturedProject[] = [
     shot: 'AppFatec no navegador, na tela Início, e no celular, na tela Notas',
     links: {},
     image: 'projects/appfatec/appfatec-capa.webp',
+    thumb: 'projects/appfatec/appfatec-thumb.webp',
+    hoverVideo: 'projects/appfatec/appfatec-hover.mp4',
     accent: '#dc2626',
     accentSoft: 'rgba(220, 38, 38, 0.12)',
     en: {
@@ -199,6 +217,8 @@ export const featuredProjects: FeaturedProject[] = [
     shot: 'Dashboard do sistema de orçamentos no navegador e a folha de um orçamento em PDF',
     links: { demo: 'https://ads-rep-newui.vercel.app' },
     image: 'projects/orcamentos/orcamentos-capa.webp',
+    thumb: 'projects/orcamentos/orcamentos-thumb.webp',
+    hoverVideo: 'projects/orcamentos/orcamentos-hover.mp4',
     accent: '#2563eb',
     accentSoft: 'rgba(37, 99, 235, 0.12)',
     en: {
@@ -218,6 +238,8 @@ export const featuredProjects: FeaturedProject[] = [
     shot: 'Chat simulado de um servidor do Discord conversando com o bot',
     links: { repo: 'https://github.com/HgGabriel/discord-ai-bot' },
     image: 'projects/discord-bot/bot-capa.webp',
+    thumb: 'projects/discord-bot/bot-thumb.webp',
+    hoverVideo: 'projects/discord-bot/bot-hover.mp4',
     accent: '#7c6cf2',
     accentSoft: 'rgba(124, 108, 242, 0.12)',
     en: {
@@ -237,6 +259,8 @@ export const featuredProjects: FeaturedProject[] = [
     shot: 'Dashboard do modelo XGBoost com curva ROC, importância das variáveis e a curva de erro do treino',
     links: { demo: 'https://xgboost-dashboard.vercel.app', repo: 'https://github.com/HgGabriel/xgboost-dashboard' },
     image: 'projects/xgboost/xgboost-capa.webp',
+    thumb: 'projects/xgboost/xgboost-thumb.webp',
+    hoverVideo: 'projects/xgboost/xgboost-hover.mp4',
     accent: '#10b981',
     accentSoft: 'rgba(16, 185, 129, 0.12)',
     en: {

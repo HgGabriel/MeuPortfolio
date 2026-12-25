@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { projectImage } from '../data'
+import { projectHoverVideo, projectThumb } from '../data'
 
 interface TiltPreviewProps {
-  /** Slug do projeto — usado como seed estável da imagem de placeholder. */
+  /** Slug do projeto: escolhe a thumbnail, o vídeo do hover e o placeholder. */
   slug: string
   /** Texto alternativo (acessibilidade) para a imagem. */
   shot: string
-  /** Cor de destaque do projeto — usada no brilho que aparece atrás da moldura no hover. */
+  /** Cor de destaque do projeto: brilho atrás da moldura e barra de carregamento. */
   accent: string
   /** Rota da página do projeto: a imagem inteira vira link para ela. */
   to?: string
@@ -22,24 +22,36 @@ const MAX_TILT = 10
 const PARALLAX = 12
 /** Easing de retorno ao soltar o mouse (hoverEasing do CodePen original). */
 const RETURN_EASING = 'cubic-bezier(0.23, 1, 0.32, 1)'
+/** Tempo com o mouse em cima até o vídeo começar, em ms. */
+const HOLD_MS = 1400
 
 const cardBaseClass = 'relative aspect-[16/10] overflow-hidden rounded-[0.875rem] border border-line bg-card'
-const imageClass = 'pointer-events-none absolute -inset-[6%] size-[112%] object-cover'
+/** A mídia é maior que a moldura (centralizada) para o parallax não revelar as bordas.
+    O max-w-none tira o limite de 100% que o reset do Tailwind põe em img e video:
+    sem ele a imagem ficava com 100% de largura, puxada 6% para a esquerda. */
+const mediaClass = 'pointer-events-none absolute -inset-[6%] size-[112%] max-w-none object-cover'
 
 /**
- * Moldura do preview de projeto com efeito 3D + parallax seguindo o mouse.
+ * Moldura do card de projeto: inclinação 3D e parallax seguindo o mouse,
+ * brilho na cor do projeto atrás dela e, depois de alguns segundos com o mouse
+ * em cima, uma barrinha carrega no pé da moldura e o vídeo do projeto começa a
+ * tocar sem som e sem controles, em loop, como um GIF.
  *
  * Fica aninhada dentro do `Watermark` (que é dono do transform de reveal), então
- * o tilt vive num nó próprio e não briga por `transform`. Em touch/mobile ou com
- * `prefers-reduced-motion`, cai numa moldura estática sem listeners.
+ * o tilt vive num nó próprio. Em touch/mobile ou com `prefers-reduced-motion`,
+ * cai numa moldura estática sem listeners e sem vídeo.
  */
 export default function TiltPreview({ slug, shot, accent, to, linkLabel, className = '' }: TiltPreviewProps) {
   const [enabled, setEnabled] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
-  const layerRef = useRef<HTMLImageElement>(null)
+  const layerRef = useRef<HTMLDivElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const rafRef = useRef<number>(0)
+  const holdRef = useRef<number>(0)
 
   useEffect(() => {
     setEnabled(
@@ -48,14 +60,25 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
     )
   }, [])
 
-  useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(rafRef.current)
+      window.clearTimeout(holdRef.current)
+    },
+    [],
+  )
 
-  const imageUrl = projectImage(slug)
+  const thumbUrl = projectThumb(slug)
+  const videoUrl = projectHoverVideo(slug)
 
   // Com rota, a moldura inteira abre o projeto (não só o botão Explorar).
   const wrapLink = (node: React.ReactNode) =>
     to ? (
-      <Link to={to} aria-label={linkLabel} className="block rounded-[0.875rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+      <Link
+        to={to}
+        aria-label={linkLabel}
+        className="block rounded-[0.875rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
         {node}
       </Link>
     ) : (
@@ -63,10 +86,10 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
     )
 
   if (!enabled) {
-    // Fallback estático: mesma imagem, sem tilt/parallax (touch, reduced-motion).
+    // Fallback estático: mesma imagem, sem tilt/parallax/vídeo (touch, reduced-motion).
     return wrapLink(
       <div className={`${cardBaseClass} ${className}`}>
-        <img src={imageUrl} alt={shot} className="absolute inset-0 size-full object-cover" />
+        <img src={thumbUrl} alt={shot} className="absolute inset-0 size-full object-cover" />
       </div>,
     )
   }
@@ -102,10 +125,26 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
       glowRef.current.style.transition = 'opacity 0.5s ease'
       glowRef.current.style.opacity = '0.55'
     }
+    if (!videoUrl) return
+    setLoading(true)
+    window.clearTimeout(holdRef.current)
+    holdRef.current = window.setTimeout(() => {
+      const v = videoRef.current
+      if (!v) return
+      v.currentTime = 0
+      v.play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false))
+        .finally(() => setLoading(false))
+    }, HOLD_MS)
   }
 
   const handleMouseLeave = () => {
     cancelAnimationFrame(rafRef.current)
+    window.clearTimeout(holdRef.current)
+    setLoading(false)
+    setPlaying(false)
+    videoRef.current?.pause()
     const returnTransition = `transform 0.45s ${RETURN_EASING}`
     if (cardRef.current) {
       cardRef.current.style.transition = returnTransition
@@ -140,9 +179,37 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
       />
       <div style={{ perspective: '800px', transformStyle: 'preserve-3d' }}>
         <div ref={cardRef} className={cardBaseClass} style={{ willChange: 'transform' }}>
-          {/* Camada de parallax: imagem maior que a moldura para não revelar
-              bordas ao transladar. */}
-          <img ref={layerRef} src={imageUrl} alt={shot} className={imageClass} style={{ willChange: 'transform' }} />
+          {/* Camada de parallax: thumbnail e vídeo se movem juntos. */}
+          <div ref={layerRef} className="absolute inset-0" style={{ willChange: 'transform' }}>
+            <img src={thumbUrl} alt={shot} className={mediaClass} />
+            {videoUrl && (
+              <video
+                ref={videoRef}
+                src={videoUrl}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden
+                tabIndex={-1}
+                className={`${mediaClass} transition-opacity duration-500 ${playing ? 'opacity-100' : 'opacity-0'}`}
+              />
+            )}
+          </div>
+          {/* Barrinha de carregamento no pé da moldura, como no YouTube. */}
+          {videoUrl && (
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[0.1875rem]">
+              <div
+                className="h-full"
+                style={{
+                  background: accent,
+                  width: loading || playing ? '100%' : '0%',
+                  opacity: playing ? 0 : 1,
+                  transition: loading ? `width ${HOLD_MS}ms linear` : 'width 0.2s ease, opacity 0.4s ease',
+                }}
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>,
