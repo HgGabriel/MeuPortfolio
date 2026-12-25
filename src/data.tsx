@@ -194,7 +194,7 @@ export const featuredProjects: FeaturedProject[] = [
     tags: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'MongoDB', 'Mobile', 'API', 'Autenticação'],
     desc: 'App para alunos da Fatec consultarem notas, faltas e atividades, com API própria e um assistente com IA.',
     shot: 'AppFatec no navegador, na tela Início, e no celular, na tela Notas',
-    links: {},
+    links: { demo: 'https://appfatec-demo.vercel.app' },
     image: 'projects/appfatec/appfatec-capa.webp',
     thumb: 'projects/appfatec/appfatec-thumb.webp',
     hoverVideo: 'projects/appfatec/appfatec-hover.mp4',
