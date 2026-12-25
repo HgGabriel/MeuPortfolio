@@ -129,6 +129,7 @@ export const en: Dict = {
     back: '← ALL PROJECTS',
     demo: 'LIVE DEMO',
     code: 'CODE',
+    design: 'FIGMA DESIGN',
     others: 'OTHER PROJECTS',
     highlights: 'HIGHLIGHTS',
   },

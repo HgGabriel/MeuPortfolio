@@ -54,6 +54,8 @@ export function localizeProject<T extends ProjectBase>(project: T, lang: string)
 export interface ProjectLinks {
   demo?: string
   repo?: string
+  /** Arquivo do design no Figma, quando o projeto tem um. */
+  figma?: string
 }
 
 /** Textos traduzidos de um projeto. O que faltar cai no português. */
@@ -332,17 +334,28 @@ export const featuredProjects: FeaturedProject[] = [
     },
   },
   {
-    slug: 'projeto-oito',
-    name: 'Projeto Oito',
-    tagline: 'Uma frase de impacto sobre o que este projeto resolve.',
-    year: '2024',
-    role: 'Full-Stack',
-    tags: ['Node.js', 'React', 'MongoDB', 'Web', 'Dashboard', 'Testes'],
-    desc: 'Resumo curto do projeto para o card da home. Uma ou duas frases no máximo.',
-    shot: 'screenshot principal',
-    links: { demo: '#', repo: '#' },
-    accent: '#2563eb',
-    accentSoft: 'rgba(37, 99, 235, 0.12)',
+    slug: 'produtos-naturais',
+    name: 'Loja de Produtos Naturais',
+    tagline: 'Loja virtual de cosméticos, alimentos e suplementos naturais, em que cada categoria veste a loja com as próprias cores.',
+    year: '2025',
+    role: 'Front-End',
+    tags: ['React', 'TypeScript', 'Vite', 'Web', 'E-commerce', 'Acessibilidade', 'UI/UX'],
+    desc: 'Loja em React e TypeScript com tema de cores por categoria, busca, favoritos, carrinho salvo no navegador e tradução para Libras com o VLibras.',
+    shot: 'Três telas da loja, uma para cada categoria, cada uma com o próprio tema de cores',
+    links: {
+      demo: 'https://ldw-produtos-naturais.vercel.app',
+      repo: 'https://github.com/HgGabriel/LDW-ProdutosNaturais',
+      figma: 'https://www.figma.com/community/file/1491615932112325991',
+    },
+    image: 'projects/produtos-naturais/produtos-naturais-capa.webp',
+    thumb: 'projects/produtos-naturais/produtos-naturais-thumb.webp',
+    accent: '#65a30d',
+    accentSoft: 'rgba(101, 163, 13, 0.12)',
+    en: {
+      tagline: 'An online store for natural cosmetics, food and supplements, where each category dresses the store in its own colors.',
+      desc: 'A React and TypeScript store with a color theme per category, search, favorites, a cart saved in the browser and Brazilian Sign Language translation with VLibras.',
+      shot: 'Three store screens, one per category, each with its own color theme',
+    },
   },
 ]
 

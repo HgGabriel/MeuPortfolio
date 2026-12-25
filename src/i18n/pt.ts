@@ -127,6 +127,7 @@ export const pt = {
     back: '← TODOS OS PROJETOS',
     demo: 'VER DEMO',
     code: 'CÓDIGO',
+    design: 'DESIGN NO FIGMA',
     others: 'OUTROS PROJETOS',
     highlights: 'DESTAQUES',
   },

@@ -98,6 +98,7 @@ export default function ProjectPageShell({ meta: rawMeta, children }: ProjectPag
             <div className="flex gap-[1.375rem]">
               {externalLink(t('projectPage.demo'), meta.links.demo)}
               {externalLink(t('projectPage.code'), meta.links.repo)}
+              {externalLink(t('projectPage.design'), meta.links.figma)}
             </div>
           </div>
 
