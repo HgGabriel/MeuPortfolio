@@ -1,4 +1,4 @@
-import{a as d,j as e,W as r,p as l,f as c}from"./index-DuFUSoab.js";import{P as m}from"./ProjectRoute-DAmNBSdg.js";import"./NotFoundPage-HukiqOFh.js";const s=c.find(t=>t.slug==="credit-api"),p=[{status:"APPROVED",request:`POST /api/credits
+import{a as d,j as e,W as r,p as l,f as c}from"./index-CnNg1C99.js";import{P as m}from"./ProjectRoute-BknAiDxv.js";import"./NotFoundPage-VTb_HvjA.js";const s=c.find(t=>t.slug==="credit-api"),p=[{status:"APPROVED",request:`POST /api/credits
 {
   "creditValue": 12000,
   "numberOfInstallments": 12,
