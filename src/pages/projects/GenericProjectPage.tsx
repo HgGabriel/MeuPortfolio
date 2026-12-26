@@ -1,16 +1,18 @@
 import { useTranslation } from 'react-i18next'
-import { projectImage } from '../../data'
+import { localizeProject, projectImage } from '../../data'
 import type { MinorProject } from '../../data'
 import ProjectPageShell from './ProjectPageShell'
 import Watermark from '../../components/Watermark'
+import { useLang } from '../../i18n'
 
 interface GenericProjectPageProps {
   project: MinorProject
 }
 
 /** Template data-driven usado pelos projetos menores (sem página exclusiva). */
-export default function GenericProjectPage({ project }: GenericProjectPageProps) {
+export default function GenericProjectPage({ project: base }: GenericProjectPageProps) {
   const { t } = useTranslation()
+  const project = localizeProject(base, useLang())
   return (
     <ProjectPageShell meta={project}>
       <Watermark direction="up" duration={650} distance={24}>
