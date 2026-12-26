@@ -83,7 +83,7 @@ export default function GridPulseBackground() {
       // the About section's top (not a raw fraction of the viewport) so the grid
       // stays fully visible for the whole Home section: on touch the user lingers
       // mid-Home instead of snap-jumping past it, and a viewport-fraction cutoff
-      // would kill the grid while Home content (the terminal) is still on screen.
+      // would kill the grid while Home content (the hero) is still on screen.
       const aboutEl = document.querySelector<HTMLElement>('[data-sec="1"]');
       let progressIn = Math.min(window.scrollY / threshold, 1);
       if (aboutEl) {

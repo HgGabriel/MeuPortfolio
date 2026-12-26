@@ -172,7 +172,7 @@ export default function HomePage() {
     <div ref={rootRef}>
       <NumberRail section={section} onNav={scrollToSection} />
       <main>
-        <Home onGoConnect={() => scrollToSection(5)} />
+        <Home onGoConnect={() => scrollToSection(5)} onGoProjects={() => scrollToSection(2)} />
         <Experience />
         <Projects />
         <StackCloud />
