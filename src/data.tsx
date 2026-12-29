@@ -15,7 +15,7 @@ export const socialLinks: { label: string; href: string; icon: LucideIcon }[] = 
 ].filter((l) => l.href)
 
 /** PDF do currículo, em public/. Vazio = botão "em breve". */
-export const cvUrl = `${import.meta.env.BASE_URL}curriculo-hiago-gabriel.pdf`
+export const cvUrl = `${import.meta.env.BASE_URL}cv-hiago-gabriel.pdf`
 
 /**
  * URL de imagem de placeholder (placehold.co), estável por seed. Os projetos
