@@ -1,4 +1,4 @@
-import { featuredProjects, projectImage } from '../../../data'
+import { featuredProjects, projectImage, ProjectName } from '../../../data'
 import { useLang } from '../../../i18n'
 import ProjectPageShell from '../ProjectPageShell'
 import Watermark from '../../../components/Watermark'
@@ -100,24 +100,24 @@ export default function AppFatec() {
       <div className="relative mb-16">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-10 right-0 select-none font-poppins text-[7.5rem] leading-none font-extrabold tracking-[-0.5rem] text-(--accent-project-soft) sm:text-[11.25rem] lg:text-[15rem]"
+          className="pointer-events-none absolute -top-10 right-0 select-none font-sans text-[7.5rem] leading-none font-extrabold tracking-display text-(--accent-project-soft) sm:text-[11.25rem] lg:text-[15rem]"
         >
           01
         </div>
         <Watermark direction="up" duration={650} distance={24} className="relative">
-          <h1 className="mb-5 max-w-[43.75rem] font-poppins text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.125rem] text-fg sm:text-[3.5rem] lg:text-[4.25rem]">
-            {meta.name}
+          <h1 className="mb-5 max-w-[43.75rem] font-oswald text-display-page font-bold tracking-display text-fg">
+            <ProjectName p={meta} />
           </h1>
-          <p className="max-w-[32.5rem] text-[1.125rem] leading-[1.75] text-muted">{c.tagline}</p>
+          <p className="max-w-[32.5rem] text-lead leading-[1.75] text-muted">{c.tagline}</p>
         </Watermark>
       </div>
 
-      <Watermark direction="up" duration={650} delay={120} distance={24}>
+      <Watermark direction="up" duration={650} delay={120} distance={24} still>
         <figure className="m-0 mb-16">
-          <div className="aspect-[16/9] overflow-hidden rounded-[0.875rem] border border-line bg-(--accent-project-soft)">
+          <div className="aspect-[16/9] overflow-hidden rounded-lg border border-line bg-(--accent-project-soft)">
             <img src={projectImage(meta.slug)} alt={meta.shot} className="size-full object-cover" />
           </div>
-          <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.mockNote}</figcaption>
+          <figcaption className="mt-3 text-small text-muted">{c.mockNote}</figcaption>
         </figure>
       </Watermark>
 
@@ -129,12 +129,12 @@ export default function AppFatec() {
             <Watermark key={num} direction="up" duration={600} delay={i * 60} distance={20}>
               <div className="grid grid-cols-1 gap-4 border-t border-line py-10 lg:grid-cols-[220px_1fr] lg:gap-12">
                 <div className="flex items-baseline gap-4">
-                  <span className="font-poppins text-[1.75rem] leading-none font-extrabold tracking-[-0.0625rem] text-(--accent-project)">
+                  <span className="font-sans text-title leading-none font-extrabold text-(--accent-project)">
                     {num}
                   </span>
-                  <h2 className="m-0 font-oswald text-[1.25rem] font-semibold tracking-[0.0312rem] text-fg">{s.title}</h2>
+                  <h2 className="m-0 font-oswald text-title font-semibold tracking-label text-fg">{s.title}</h2>
                 </div>
-                <p className="m-0 max-w-[40rem] text-[1rem] leading-[1.85] text-muted">{s.body}</p>
+                <p className="m-0 max-w-[40rem] text-lead leading-[1.85] text-muted">{s.body}</p>
               </div>
             </Watermark>
           )
@@ -144,8 +144,8 @@ export default function AppFatec() {
       {/* Em uso: o vídeo do navegador e, separado dele, o do celular com um texto ao lado.
           Larguras escolhidas para os dois vídeos terem a mesma altura (~32rem). */}
       <div className="mt-6 border-t border-line pt-12">
-        <div className="mb-6 font-oswald text-[0.8125rem] tracking-[0.125rem] text-(--accent-project) uppercase">{c.inUse}</div>
-        <Watermark direction="up" duration={650} distance={24}>
+        <div className="mb-6 font-oswald text-label tracking-label text-(--accent-project) uppercase">{c.inUse}</div>
+        <Watermark direction="up" duration={650} distance={24} still>
           <figure className="m-0 mx-auto w-full max-w-[57rem]">
             <VideoPlayer
               src={`${base}projects/appfatec/appfatec-uso.mp4`}
@@ -154,11 +154,11 @@ export default function AppFatec() {
               ratio="1366 / 768"
               chapters={CHAPTER_TIMES.map((at, i) => ({ at, label: c.chapters[i] }))}
             />
-            <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.video.caption}</figcaption>
+            <figcaption className="mt-3 text-small text-muted">{c.video.caption}</figcaption>
           </figure>
         </Watermark>
         <div className="mx-auto mt-16 grid w-full max-w-[57rem] grid-cols-1 items-center gap-10 md:grid-cols-[16.25rem_1fr] md:gap-14">
-          <Watermark direction="up" duration={650} distance={24}>
+          <Watermark direction="up" duration={650} distance={24} still>
             <figure className="m-0 mx-auto w-full max-w-[16.25rem]">
               <VideoPlayer
                 src={`${base}projects/appfatec/appfatec-celular.mp4`}
@@ -167,16 +167,16 @@ export default function AppFatec() {
                 ratio="600 / 1178"
                 phone
               />
-              <figcaption className="mt-3 text-center text-[0.8125rem] text-muted">{c.phone.caption}</figcaption>
+              <figcaption className="mt-3 text-center text-small text-muted">{c.phone.caption}</figcaption>
             </figure>
           </Watermark>
           <Watermark direction="up" duration={650} delay={100} distance={24}>
             <div>
-              <h2 className="mb-4 font-poppins text-[1.75rem] font-semibold tracking-[-0.03125rem] text-fg">{c.phone.title}</h2>
-              <p className="mb-6 text-[1rem] leading-[1.8] text-muted">{c.phone.body}</p>
+              <h2 className="mb-4 font-sans text-title font-semibold text-fg">{c.phone.title}</h2>
+              <p className="mb-6 text-lead leading-[1.8] text-muted">{c.phone.body}</p>
               <ul className="m-0 flex list-none flex-col gap-4 p-0">
                 {c.phone.points.map((pt) => (
-                  <li key={pt.label} className="border-l-2 border-(--accent-project) pl-4 text-[0.9375rem] leading-[1.7] text-muted">
+                  <li key={pt.label} className="border-l-2 border-(--accent-project) pl-4 text-body leading-[1.7] text-muted">
                     <strong className="font-semibold text-fg">{pt.label}:</strong> {pt.text}
                   </li>
                 ))}

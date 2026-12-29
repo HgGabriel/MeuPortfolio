@@ -10,11 +10,35 @@
   --color-navc: var(--nav);
   --color-soft: var(--soft);
   --color-accent: #e5322a;
-  --font-poppins: "Poppins", sans-serif;
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-fill: var(--accent-fill);
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-oswald: "Oswald", sans-serif;
+  /* Sistema de design (ver "Portfolio design system"): 8 tamanhos, 3 espaçamentos de letra, 4 cantos. */
+  --text-display-hero: clamp(3rem, 1.6rem + 4.5vw, 4.5rem);
+  --text-display-hero--line-height: 0.95;
+  --text-display-page: clamp(2.25rem, 1.5rem + 2.5vw, 3rem);
+  --text-display-page--line-height: 1.05;
+  --text-display-section: clamp(2rem, 1.5rem + 1.6vw, 2.5rem);
+  --text-display-section--line-height: 1.1;
+  --text-title: clamp(1.25rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-title--line-height: 1.3;
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.7;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --tracking-display: -0.01em;
+  --tracking-label: 0.06em;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --shadow-float: var(--float-shadow);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-drop-in: dropIn 0.16s ease;
-  --animate-glow: glow 4.5s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
 }
 
 :root {
@@ -24,23 +48,39 @@
   --accent-project-soft: rgba(229, 50, 42, 0.12);
   --bg: #0e0e0f;
   --fg: #f3f3f3;
-  --muted: rgba(243, 243, 243, 0.56);
+  --muted: rgba(243, 243, 243, 0.58);
+  /* Texto vermelho abaixo de 24px e anel de foco: mais claro que o vermelho da marca, para passar de 4,5:1. */
+  --accent-ink: #ff5a4f;
+  --focus: #ff5a4f;
+  /* Fundo dos botões cheios: um tom abaixo do vermelho, para o texto branco passar de 4,5:1. */
+  --accent-fill: #d92e26;
   --card: #161619;
   --border: rgba(255, 255, 255, 0.09);
+  --scroll-thumb: rgba(229, 50, 42, 0.38);
+  --scroll-thumb-hover: rgba(229, 50, 42, 0.75);
   --wm: rgba(255, 255, 255, 0.09);
   --nav: rgba(243, 243, 243, 0.5);
   --soft: rgba(255, 255, 255, 0.06);
+  /* Cortina que cobre o grid entre o início e o contato: um cinza mais claro que o fundo. */
+  --curtain: #1f1f24;
+  --float-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
 
 :root.light {
   --bg: #f5f6f8;
   --fg: #17171a;
-  --muted: rgba(23, 23, 26, 0.56);
+  --muted: rgba(23, 23, 26, 0.66);
+  --accent-ink: #c0241c;
+  --focus: #c0241c;
   --card: #ffffff;
   --border: rgba(0, 0, 0, 0.08);
+  --scroll-thumb: rgba(229, 50, 42, 0.32);
+  --scroll-thumb-hover: rgba(229, 50, 42, 0.7);
   --wm: rgba(23, 23, 26, 0.09);
   --nav: rgba(23, 23, 26, 0.5);
   --soft: rgba(23, 23, 26, 0.05);
+  --curtain: #e8e9ed;
+  --float-shadow: 0 18px 50px rgba(23, 23, 26, 0.12);
 }
 
 /* Escala do site inteiro: os tamanhos estão em rem, então crescer a fonte da raiz
@@ -55,7 +95,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   transition: background 0.45s ease, color 0.45s ease;
   overflow-x: hidden;
 }
@@ -67,7 +107,19 @@ body {
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: #e5322a !important;
+  border-color: var(--focus) !important;
+}
+
+/* Um anel de foco igual em todos os controles, só no teclado. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 input::placeholder,
@@ -86,26 +138,6 @@ textarea::placeholder {
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes glow {
-  0%,
-  100% {
-    box-shadow: 0 0 50px rgba(229, 50, 42, 0.22);
-  }
-  50% {
-    box-shadow: 0 0 90px rgba(229, 50, 42, 0.42);
-  }
-}
-
 .watermark-transition {
   transition-property: opacity, transform;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -117,21 +149,6 @@ textarea::placeholder {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
-  }
-}
-
-/* Touch-only section snapping. On desktop the section paradigm is driven by the
-   JS wheel-snap in HomePage; touch never fires wheel events, so without this
-   mobile is pure free-scroll and the section structure isn't legible. `proximity`
-   (not `mandatory`) lets sections taller than the viewport stay freely
-   scrollable — they only settle to the top when the user stops near a boundary.
-   Scoped to coarse pointers so it never fights the desktop wheel-snap. */
-@media (hover: none) and (pointer: coarse) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-  [data-sec] {
-    scroll-snap-align: start;
   }
 }
 
@@ -175,4 +192,152 @@ textarea::placeholder {
   dialog.stack-dialog[data-closing]::backdrop {
     animation: stackFadeOut 0.18s ease-in forwards;
   }
+}
+
+/* Fade da troca de idioma (ver setLang em src/i18n): rápido, para não confundir. */
+#root {
+  transition: opacity 120ms ease;
+}
+#root.lang-fading {
+  opacity: 0;
+}
+
+/* Cursor da frase redigitada no topo (RetypeText). */
+.retype-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 0.06em;
+  vertical-align: -0.12em;
+  background: var(--color-accent);
+  animation: retype-blink 0.8s steps(1) infinite;
+}
+@keyframes retype-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Company logo variants: one file per theme when needed */
+:root:not(.light) .dark-hidden { display: none; }
+:root.light .light-hidden { display: none; }
+
+/* Scrollbar: thin and quiet, a muted red thumb on a clear track.
+   Firefox and Chrome 121+ use the standard properties (Chrome then
+   ignores the ::-webkit rules); Safari uses the ::-webkit rules. */
+:root { scrollbar-color: var(--scroll-thumb) transparent; }
+* { scrollbar-width: thin; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: padding-box; }
+
+/* Botões do sistema de design: só três tipos (principal, secundário e link de texto). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-oswald);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn-primary {
+  border: 1px solid var(--accent-fill);
+  background: var(--accent-fill);
+  color: #fff;
+}
+.btn-primary:hover {
+  border-color: #e5322a;
+  background: #e5322a;
+}
+.btn-secondary {
+  border: 1px solid var(--muted);
+  background: transparent;
+  color: var(--fg);
+}
+.btn-secondary:hover {
+  border-color: #e5322a;
+  background: rgba(229, 50, 42, 0.1);
+}
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-oswald);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--accent-ink);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.btn-text svg {
+  transition: transform 150ms var(--ease-out-expo);
+}
+.btn-text:hover svg {
+  transform: translateX(3px);
+}
+.btn[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn-text svg {
+    transition: none;
+  }
+}
+
+/* One section per screen: at least as tall as the window below the fixed header (4rem),
+   whatever the monitor. The spare space goes 2 parts above and 3 below, where the
+   background tiles need it. Taller content simply makes the section longer. */
+.screen-section {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 4rem);
+  padding-block: 6rem 9rem;
+}
+.screen-section::before,
+.screen-section::after {
+  content: "";
+  flex: 2 0 0;
+}
+.screen-section::after {
+  flex-grow: 3;
+}
+/* Tall enough for the longest of them: padding is only a minimum here, so it steps
+   back and lets the section fit. */
+@media (min-width: 1024px) and (min-height: 724px) {
+  .screen-section {
+    padding-block: 3rem 4rem;
+  }
+}
+.last-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 4rem);
+}
+.last-screen > .screen-section {
+  flex-grow: 1;
+  min-height: 0;
 }

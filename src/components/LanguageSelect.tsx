@@ -63,10 +63,10 @@ export default function LanguageSelect() {
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${t('header.switchLang')}: ${LANG_OPTIONS[lang].name}`}
-        className="flex cursor-pointer items-center gap-[0.375rem] rounded-[0.5625rem] border-none bg-transparent px-1 py-1 font-oswald text-[0.8125rem] font-medium tracking-[0.0312rem] text-navc transition-colors hover:text-fg"
+        aria-label={`${LANG_OPTIONS[lang].short}, ${t('header.switchLang')}: ${LANG_OPTIONS[lang].name}`}
+        className="flex cursor-pointer items-center gap-[0.375rem] rounded-md border-none bg-transparent px-1 py-1 font-oswald text-label font-medium tracking-label text-navc transition-colors hover:text-fg"
       >
-        <LangFlag lang={lang} className="h-[0.875rem] w-[1.3125rem] shrink-0 rounded-[0.125rem]" />
+        <LangFlag lang={lang} className="h-[0.875rem] w-[1.3125rem] shrink-0 rounded-sm" />
         <span>{LANG_OPTIONS[lang].short}</span>
         <ChevronDown size={14} strokeWidth={2} className={`transition-transform duration-150 ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -75,7 +75,7 @@ export default function LanguageSelect() {
           role="listbox"
           aria-label={t('header.switchLang')}
           onKeyDown={onMenuKey}
-          className="absolute top-[calc(100%+8px)] right-0 z-50 m-0 min-w-[11.25rem] list-none rounded-[0.875rem] border border-line bg-card p-[0.375rem] font-poppins shadow-[0_18px_50px_rgba(0,0,0,0.28)] motion-safe:animate-drop-in"
+          className="absolute top-[calc(100%+8px)] right-0 z-50 m-0 min-w-[11.25rem] list-none rounded-lg border border-line bg-card p-[0.375rem] font-sans shadow-float motion-safe:animate-drop-in"
         >
           {LANGS.map((code, i) => {
             const selected = code === lang
@@ -88,13 +88,13 @@ export default function LanguageSelect() {
                   type="button"
                   lang={code === 'pt' ? 'pt-BR' : code}
                   onClick={() => choose(code)}
-                  className={`flex w-full cursor-pointer items-center gap-[0.625rem] rounded-[0.5625rem] border-none bg-transparent px-3 py-[0.625rem] text-left text-[0.875rem] transition-colors hover:bg-soft focus-visible:bg-soft ${
+                  className={`flex w-full cursor-pointer items-center gap-[0.625rem] rounded-md border-none bg-transparent px-3 py-[0.625rem] text-left text-small transition-colors hover:bg-soft focus-visible:bg-soft ${
                     selected ? 'font-semibold text-fg' : 'text-fg/80'
                   }`}
                 >
-                  <LangFlag lang={code} className="h-[0.875rem] w-[1.3125rem] shrink-0 rounded-[0.125rem]" />
+                  <LangFlag lang={code} className="h-[0.875rem] w-[1.3125rem] shrink-0 rounded-sm" />
                   <span className="flex-1">{LANG_OPTIONS[code].name}</span>
-                  <span className="font-oswald text-[0.6875rem] tracking-[0.0312rem] text-muted">{LANG_OPTIONS[code].short}</span>
+                  <span className="font-oswald text-label tracking-label text-muted">{LANG_OPTIONS[code].short}</span>
                   {selected && <Check size={14} strokeWidth={2.2} className="text-accent" />}
                 </button>
               </li>

@@ -70,7 +70,23 @@ export function setLang(lang: Lang) {
   } catch {
     // Sem localStorage (modo privado etc.): a troca vale só nesta visita.
   }
-  void i18n.changeLanguage(lang)
+  if (toLang(i18n.resolvedLanguage) === lang) return
+
+  // Troca com um fade curto: o conteúdo some em ~120 ms, o idioma troca e ele
+  // volta em ~120 ms. Só opacidade, então nada no layout se mexe. Com
+  // "reduzir movimento" a troca é direta.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const root = document.getElementById('root')
+  if (reduce || !root) {
+    void i18n.changeLanguage(lang)
+    return
+  }
+  root.classList.add('lang-fading')
+  window.setTimeout(() => {
+    void i18n.changeLanguage(lang).finally(() => {
+      requestAnimationFrame(() => root.classList.remove('lang-fading'))
+    })
+  }, 120)
 }
 
 /** Idioma atual, já normalizado para um dos LANGS. */

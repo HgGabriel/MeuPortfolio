@@ -4,12 +4,20 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { socialLinks } from '../data'
 import NumberRail from '../components/NumberRail'
 import Home from '../components/sections/Home'
-import StackCloud from '../components/sections/StackCloud'
 import About from '../components/sections/About'
 import Experience from '../components/sections/Experience'
 import Projects from '../components/sections/Projects'
 import Connect from '../components/sections/Connect'
 import { useHomeNav } from '../contexts/HomeNavContext'
+import { useSectionSettle } from '../hooks/useSectionSettle'
+
+/** Scroll position that shows a section right below the fixed header. */
+const getSectionTop = (el: HTMLElement) => {
+  // Desconta o cabeçalho fixo, para o título da seção não ficar escondido atrás dele.
+  const headerH =
+    el.dataset.sec === '0' ? 0 : (document.querySelector('header')?.getBoundingClientRect().height ?? 0)
+  return el.getBoundingClientRect().top + window.scrollY - headerH
+}
 
 export default function HomePage() {
   const { t } = useTranslation()
@@ -17,13 +25,14 @@ export default function HomePage() {
   const location = useLocation()
   const navigate = useNavigate()
   const rootRef = useRef<HTMLDivElement>(null)
-  // Locks wheel/keyboard input while a snap animation is running.
+  // Pauses the scroll-spy while a nav-triggered smooth scroll is running.
   const animatingRef = useRef(false)
   // Mirrors `section` so event handlers read the current value without stale closures.
   const sectionRef = useRef(0)
   const lockTimerRef = useRef(0)
   // Guards the location.state?.sec handling against StrictMode double-invoke.
   const handledStateRef = useRef(false)
+  const cancelSettle = useSectionSettle(rootRef, getSectionTop)
 
   useEffect(() => {
     sectionRef.current = section
@@ -43,12 +52,23 @@ export default function HomePage() {
       })
       setSection(cur)
     }
+    // At most one check per frame: reading section positions on every scroll
+    // event forces extra layout work while the page is moving.
+    let queued = 0
+    const onScrollThrottled = () => {
+      if (queued) return
+      queued = requestAnimationFrame(() => {
+        queued = 0
+        onScroll()
+      })
+    }
     // Sync once after mount, when ScrollRestoration already placed the viewport.
     const raf = requestAnimationFrame(onScroll)
-    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scroll', onScrollThrottled, { passive: true })
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(queued)
+      window.removeEventListener('scroll', onScrollThrottled)
     }
   }, [setSection])
 
@@ -56,8 +76,10 @@ export default function HomePage() {
     (i: number) => {
       const el = rootRef.current?.querySelector<HTMLElement>(`[data-sec="${i}"]`)
       if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY
-        window.scrollTo({ top, behavior: 'smooth' })
+        cancelSettle()
+        const top = getSectionTop(el)
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
         sectionRef.current = i
         setSection(i)
         // Hold the lock for the duration of the smooth scroll.
@@ -68,7 +90,7 @@ export default function HomePage() {
         }, 800)
       }
     },
-    [setSection],
+    [setSection, cancelSettle],
   )
 
   // Expose scrollToSection to the Header (via context) while the home is mounted.
@@ -86,115 +108,42 @@ export default function HomePage() {
     const sec = (location.state as { sec?: number } | null)?.sec
     if (typeof sec === 'number' && sec > 0) {
       requestAnimationFrame(() => scrollToSection(sec))
-      navigate('.', { replace: true, state: null })
+      // preventScrollReset: otherwise ScrollRestoration treats this as a new page
+      // and jumps back to the top, cancelling the scroll above.
+      navigate('.', { replace: true, state: null, preventScrollReset: true })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  // Snappy section navigation: one wheel flick / arrow key = next section
-  useEffect(() => {
-    const sections = () =>
-      Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-sec]') ?? [])
-
-    const go = (dir: number) => {
-      const next = sectionRef.current + dir
-      if (next < 0 || next >= sections().length) return false
-      scrollToSection(next)
-      return true
-    }
-
-    // Timestamp of the previous wheel event, used to tell a fresh flick apart
-    // from the inertia tail of the gesture that already triggered a snap.
-    let lastWheel = 0
-
-    const onWheel = (e: WheelEvent) => {
-      // Com a janela da stack aberta, a rolagem é dela.
-      if (document.querySelector('dialog[open]')) return
-      if (Math.abs(e.deltaY) < 4) return
-      const gap = e.timeStamp - lastWheel
-      lastWheel = e.timeStamp
-
-      // During the snap animation, swallow scrolls but let the fixed-duration
-      // lock expire on its own — never renew it, or it stays stuck.
-      if (animatingRef.current) {
-        e.preventDefault()
-        return
-      }
-      // Ignore momentum/continuation events; only act on the start of a gesture.
-      if (gap < 120) return
-
-      const dir = e.deltaY > 0 ? 1 : -1
-      // If the current section is taller than the viewport, let the user scroll
-      // through it naturally before snapping to the next one.
-      const cur = sections()[sectionRef.current]
-      if (cur) {
-        const rect = cur.getBoundingClientRect()
-        if (dir > 0 && rect.bottom > window.innerHeight + 2) return
-        if (dir < 0 && rect.top < -2) return
-      }
-      if (go(dir)) e.preventDefault()
-    }
-
-    const onKey = (e: KeyboardEvent) => {
-      if (animatingRef.current) return
-      if (document.querySelector('dialog[open]')) return
-      const tag = (e.target as HTMLElement)?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return
-      // Espaço num botão ou link aciona o elemento, não troca de seção.
-      if (e.key === ' ' && (tag === 'BUTTON' || tag === 'A')) return
-      let dir = 0
-      if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) dir = 1
-      else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) dir = -1
-      else return
-      if (go(dir)) e.preventDefault()
-    }
-
-    // On touch devices there's no wheel event, but scrollToSection still runs
-    // a native smooth-scroll (from nav taps, the "go to Connect" button, etc.).
-    // A finger dragging mid-animation fights that native animation and produces
-    // a visible jerk/pull, so swallow touch scrolling for the animation's duration.
-    const onTouchMove = (e: TouchEvent) => {
-      if (animatingRef.current) e.preventDefault()
-    }
-
-    window.addEventListener('wheel', onWheel, { passive: false })
-    window.addEventListener('keydown', onKey)
-    window.addEventListener('touchmove', onTouchMove, { passive: false })
-    return () => {
-      window.removeEventListener('wheel', onWheel)
-      window.removeEventListener('keydown', onKey)
-      window.removeEventListener('touchmove', onTouchMove)
-      clearTimeout(lockTimerRef.current)
-    }
-  }, [scrollToSection])
 
   return (
     <div ref={rootRef}>
       <NumberRail section={section} onNav={scrollToSection} />
       <main>
-        <Home onGoConnect={() => scrollToSection(5)} onGoProjects={() => scrollToSection(2)} />
-        <Experience />
+        <Home onGoConnect={() => scrollToSection(4)} onGoProjects={() => scrollToSection(1)} />
         <Projects />
-        <StackCloud />
+        <Experience />
         <About />
-        <Connect />
-        <footer className="border-t border-line px-6 py-8 text-center font-oswald text-[0.8125rem] tracking-[0.0312rem] text-muted sm:p-10">
-          <div className="mb-5 flex justify-center gap-7 lg:hidden">
-            {socialLinks.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith('mailto:') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="text-muted transition-colors duration-200 hover:text-accent"
-              >
-                <Icon size={20} strokeWidth={1.6} />
-              </a>
-            ))}
-          </div>
-          {t('footer')}
-        </footer>
+        {/* The last section shares its screen with the footer. */}
+        <div className="last-screen">
+          <Connect />
+          <footer className="border-t border-line px-6 py-8 text-center font-oswald text-label tracking-label text-muted sm:p-10">
+            <div className="mb-5 flex justify-center gap-7 lg:hidden">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="text-muted transition-colors duration-200 hover:text-accent"
+                >
+                  <Icon size={20} strokeWidth={1.6} />
+                </a>
+              ))}
+            </div>
+            {t('footer')}
+          </footer>
+        </div>
       </main>
     </div>
   )

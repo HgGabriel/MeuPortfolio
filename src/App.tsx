@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
-import GridPulseBackground from './components/GridPulseBackground'
+import PageBackground from './components/PageBackground'
 import Header from './components/Header'
 import SocialRail from './components/SocialRail'
 import { HomeNavContext } from './contexts/HomeNavContext'
@@ -29,9 +29,9 @@ export default function App() {
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen overflow-x-hidden font-poppins text-fg">
+    <div className="relative min-h-screen overflow-x-hidden font-sans text-fg">
       <HomeNavContext.Provider value={{ section, setSection, scrollTo }}>
-        <GridPulseBackground />
+        <PageBackground />
         <Header
           theme={theme}
           onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}

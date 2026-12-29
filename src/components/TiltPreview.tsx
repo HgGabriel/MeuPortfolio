@@ -25,7 +25,7 @@ const RETURN_EASING = 'cubic-bezier(0.23, 1, 0.32, 1)'
 /** Tempo com o mouse em cima até o vídeo começar, em ms. */
 const HOLD_MS = 1400
 
-const cardBaseClass = 'relative aspect-[16/10] overflow-hidden rounded-[0.875rem] border border-line bg-card'
+const cardBaseClass = 'relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-card'
 /** A mídia é maior que a moldura (centralizada) para o parallax não revelar as bordas.
     O max-w-none tira o limite de 100% que o reset do Tailwind põe em img e video:
     sem ele a imagem ficava com 100% de largura, puxada 6% para a esquerda. */
@@ -77,7 +77,7 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
       <Link
         to={to}
         aria-label={linkLabel}
-        className="block rounded-[0.875rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {node}
       </Link>
@@ -89,7 +89,7 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
     // Fallback estático: mesma imagem, sem tilt/parallax/vídeo (touch, reduced-motion).
     return wrapLink(
       <div className={`${cardBaseClass} ${className}`}>
-        <img src={thumbUrl} alt={shot} className="absolute inset-0 size-full object-cover" />
+        <img src={thumbUrl} alt={shot} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
       </div>,
     )
   }
@@ -174,14 +174,14 @@ export default function TiltPreview({ slug, shot, accent, to, linkLabel, classNa
       <div
         ref={glowRef}
         aria-hidden
-        className="pointer-events-none absolute inset-[4%] -z-1 rounded-[1.5rem]"
+        className="pointer-events-none absolute inset-[4%] -z-1 rounded-lg"
         style={{ background: accent, filter: 'blur(36px)', opacity: 0, willChange: 'transform, opacity' }}
       />
       <div style={{ perspective: '800px', transformStyle: 'preserve-3d' }}>
         <div ref={cardRef} className={cardBaseClass} style={{ willChange: 'transform' }}>
           {/* Camada de parallax: thumbnail e vídeo se movem juntos. */}
           <div ref={layerRef} className="absolute inset-0" style={{ willChange: 'transform' }}>
-            <img src={thumbUrl} alt={shot} className={mediaClass} />
+            <img src={thumbUrl} alt={shot} loading="lazy" decoding="async" className={mediaClass} />
             {videoUrl && (
               <video
                 ref={videoRef}

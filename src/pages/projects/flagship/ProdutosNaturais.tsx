@@ -1,4 +1,4 @@
-import { featuredProjects, projectImage } from '../../../data'
+import { featuredProjects, projectImage, ProjectName } from '../../../data'
 import { useLang } from '../../../i18n'
 import ProjectPageShell from '../ProjectPageShell'
 import Watermark from '../../../components/Watermark'
@@ -91,37 +91,37 @@ export default function ProdutosNaturais() {
     <ProjectPageShell meta={meta}>
       <div className="relative mb-12">
         <Watermark direction="up" duration={650} distance={24} className="relative">
-          <h1 className="mb-5 max-w-[43.75rem] font-poppins text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.125rem] text-fg sm:text-[3.5rem] lg:text-[4.25rem]">
-            {meta.name}
+          <h1 className="mb-5 max-w-[43.75rem] font-oswald text-display-page font-bold tracking-display text-fg">
+            <ProjectName p={meta} />
           </h1>
-          <p className="max-w-[36rem] text-[1.125rem] leading-[1.75] text-muted">{c.tagline}</p>
+          <p className="max-w-[36rem] text-lead leading-[1.75] text-muted">{c.tagline}</p>
         </Watermark>
       </div>
 
-      <Watermark direction="up" duration={650} delay={80} distance={24}>
+      <Watermark direction="up" duration={650} delay={80} distance={24} still>
         <div className="mb-14 grid grid-cols-1 gap-4 sm:grid-cols-[1.6fr_1fr_1fr]">
-          <div className="rounded-[0.875rem] border border-(--accent-project) bg-(--accent-project-soft) p-6">
+          <div className="rounded-lg border border-(--accent-project) bg-(--accent-project-soft) p-6">
             <div className="flex items-baseline gap-3">
-              <span className="font-poppins text-[3rem] leading-none font-extrabold text-(--accent-project) sm:text-[3.75rem]">{c.highlight.value}</span>
-              <span className="font-oswald text-[0.9375rem] tracking-[0.0625rem] text-fg uppercase">{c.highlight.label}</span>
+              <span className="font-sans text-display-page leading-none font-extrabold text-(--accent-project)">{c.highlight.value}</span>
+              <span className="font-oswald text-body tracking-label text-fg uppercase">{c.highlight.label}</span>
             </div>
-            <p className="m-0 mt-3 text-[0.9375rem] leading-[1.7] text-muted">{c.highlight.detail}</p>
+            <p className="m-0 mt-3 text-body leading-[1.7] text-muted">{c.highlight.detail}</p>
           </div>
           {c.stats.map((st) => (
-            <div key={st.label} className="flex flex-col justify-center rounded-[0.875rem] border border-line p-6">
-              <div className="font-poppins text-[1.75rem] leading-none font-extrabold text-fg sm:text-[2.25rem]">{st.value}</div>
-              <div className="mt-2 font-oswald text-[0.8125rem] tracking-[0.0625rem] text-muted uppercase">{st.label}</div>
+            <div key={st.label} className="flex flex-col justify-center rounded-lg border border-line p-6">
+              <div className="font-sans text-title leading-none font-extrabold text-fg sm:text-display-section">{st.value}</div>
+              <div className="mt-2 font-oswald text-label tracking-label text-muted uppercase">{st.label}</div>
             </div>
           ))}
         </div>
       </Watermark>
 
-      <Watermark direction="up" duration={650} delay={120} distance={24}>
+      <Watermark direction="up" duration={650} delay={120} distance={24} still>
         <figure className="m-0 mb-16">
-          <div className="aspect-[16/9] overflow-hidden rounded-[0.875rem] border border-line bg-(--accent-project-soft)">
+          <div className="aspect-[16/9] overflow-hidden rounded-lg border border-line bg-(--accent-project-soft)">
             <img src={projectImage(meta.slug)} alt={lang === 'en' ? (meta.en?.shot ?? meta.shot) : meta.shot} className="size-full object-cover" />
           </div>
-          <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.coverNote}</figcaption>
+          <figcaption className="mt-3 text-small text-muted">{c.coverNote}</figcaption>
         </figure>
       </Watermark>
 
@@ -132,12 +132,12 @@ export default function ProdutosNaturais() {
             <Watermark key={num} direction="up" duration={600} delay={i * 60} distance={20}>
               <div className="grid grid-cols-1 gap-4 border-t border-line py-10 lg:grid-cols-[220px_1fr] lg:gap-12">
                 <div className="flex items-baseline gap-4">
-                  <span className="font-poppins text-[1.75rem] leading-none font-extrabold tracking-[-0.0625rem] text-(--accent-project)">
+                  <span className="font-sans text-title leading-none font-extrabold text-(--accent-project)">
                     {num}
                   </span>
-                  <h2 className="m-0 font-oswald text-[1.25rem] font-semibold tracking-[0.0312rem] text-fg">{s.title}</h2>
+                  <h2 className="m-0 font-oswald text-title font-semibold tracking-label text-fg">{s.title}</h2>
                 </div>
-                <p className="m-0 max-w-[40rem] text-[1rem] leading-[1.85] text-muted">{s.body}</p>
+                <p className="m-0 max-w-[40rem] text-lead leading-[1.85] text-muted">{s.body}</p>
               </div>
             </Watermark>
           )
@@ -145,12 +145,12 @@ export default function ProdutosNaturais() {
       </div>
 
       <div className="mt-6 border-t border-line pt-12">
-        <div className="mb-6 font-oswald text-[0.8125rem] tracking-[0.125rem] text-(--accent-project) uppercase">{c.inUse}</div>
+        <div className="mb-6 font-oswald text-label tracking-label text-(--accent-project) uppercase">{c.inUse}</div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {SCREENS.map((sc, i) => (
-            <Watermark key={sc.file} direction="up" duration={600} delay={(i % 2) * 60} distance={20}>
+            <Watermark key={sc.file} direction="up" duration={600} delay={(i % 2) * 60} distance={20} still>
               <figure className="m-0">
-                <div className="overflow-hidden rounded-[0.75rem] border border-line bg-card shadow-lg">
+                <div className="overflow-hidden rounded-md border border-line bg-card shadow-lg">
                   <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
                     <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                     <span className="size-2.5 rounded-full bg-[#febc2e]" />
@@ -163,7 +163,7 @@ export default function ProdutosNaturais() {
                     className="block w-full"
                   />
                 </div>
-                <figcaption className="mt-3 text-[0.8125rem] text-muted">{lang === 'en' ? sc.en : sc.pt}</figcaption>
+                <figcaption className="mt-3 text-small text-muted">{lang === 'en' ? sc.en : sc.pt}</figcaption>
               </figure>
             </Watermark>
           ))}

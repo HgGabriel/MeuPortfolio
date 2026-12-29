@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-const LABELS = ['00', '01', '02', '03', '04', '05']
+const LABELS = ['00', '01', '02', '03', '04']
 
 interface NumberRailProps {
   section: number
@@ -17,7 +17,7 @@ export default function NumberRail({ section, onNav }: NumberRailProps) {
         // Past sections are slightly highlighted/brighter, active is accent, future is muted/30
         let stateClasses = ''
         if (active) {
-          stateClasses = 'scale-125 font-bold text-accent'
+          stateClasses = 'scale-125 font-bold text-accent-ink'
         } else if (isPast) {
           stateClasses = 'scale-100 font-medium text-fg/80'
         } else {
@@ -28,7 +28,7 @@ export default function NumberRail({ section, onNav }: NumberRailProps) {
           <Fragment key={label}>
             <span
               onClick={() => onNav(i)}
-              className={`pointer-events-auto cursor-pointer font-poppins text-[0.9375rem] tracking-[0.0625rem] transition-all duration-[250ms] hover:text-accent ${stateClasses}`}
+              className={`pointer-events-auto cursor-pointer font-sans text-body tracking-label transition-all duration-[250ms] hover:text-accent-ink ${stateClasses}`}
             >
               {label}
             </span>

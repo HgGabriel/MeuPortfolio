@@ -16,23 +16,23 @@ export default function GenericProjectPage({ project: base }: GenericProjectPage
   return (
     <ProjectPageShell meta={project}>
       <Watermark direction="up" duration={650} distance={24}>
-        <h1 className="mb-5 font-poppins text-[2.25rem] leading-[1.05] font-extrabold tracking-[-0.0938rem] text-fg sm:text-[3rem] lg:text-[3.5rem]">
+        <h1 className="mb-5 font-oswald text-display-page font-bold tracking-display text-fg">
           {project.name}
         </h1>
-        <p className="mb-10 max-w-[40rem] text-[1.0625rem] leading-[1.8] text-muted">{project.long}</p>
+        <p className="mb-10 max-w-[40rem] text-lead leading-[1.8] text-muted">{project.long}</p>
       </Watermark>
 
-      <Watermark direction="up" duration={650} delay={120} distance={24}>
-        <div className="mb-10 aspect-[16/9] overflow-hidden rounded-[0.875rem] border border-line bg-card">
+      <Watermark direction="up" duration={650} delay={120} distance={24} still>
+        <div className="mb-10 aspect-[16/9] overflow-hidden rounded-lg border border-line bg-card">
           <img src={projectImage(project.slug)} alt={project.shot} className="size-full object-cover" />
         </div>
       </Watermark>
 
-      <Watermark direction="up" duration={650} delay={200} distance={24}>
-        <div className="mb-4 font-oswald text-[0.8125rem] tracking-[0.125rem] text-accent">{t('projectPage.highlights')}</div>
+      <Watermark direction="up" duration={650} delay={200} distance={24} still>
+        <div className="mb-4 font-oswald text-label tracking-label text-accent-ink">{t('projectPage.highlights')}</div>
         <ul className="m-0 flex list-none flex-col gap-4 p-0">
           {project.highlights.map((h) => (
-            <li key={h} className="flex items-start gap-[0.875rem] text-[0.9688rem] leading-[1.7] text-muted">
+            <li key={h} className="flex items-start gap-[0.875rem] text-body leading-[1.7] text-muted">
               <span className="mt-[0.6875rem] h-[0.125rem] w-[1.375rem] shrink-0 bg-accent" />
               {h}
             </li>

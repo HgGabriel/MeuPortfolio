@@ -10,6 +10,8 @@ interface WatermarkProps {
   duration?: number
   /** px offset the element travels in from */
   distance?: number
+  /** Sem animação: só a cabeça de cada seção entra com movimento (sistema de design). */
+  still?: boolean
 }
 
 export default function Watermark({
@@ -19,6 +21,7 @@ export default function Watermark({
   delay = 0,
   duration = 1200,
   distance = 48,
+  still = false,
 }: WatermarkProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -64,6 +67,8 @@ export default function Watermark({
         return `translateX(${distance}px)`
     }
   }
+
+  if (still) return <div className={className}>{children}</div>
 
   return (
     <div

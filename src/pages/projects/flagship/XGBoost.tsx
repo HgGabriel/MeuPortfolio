@@ -1,4 +1,4 @@
-import { featuredProjects, projectImage } from '../../../data'
+import { featuredProjects, projectImage, ProjectName } from '../../../data'
 import { useLang } from '../../../i18n'
 import ProjectPageShell from '../ProjectPageShell'
 import Watermark from '../../../components/Watermark'
@@ -238,22 +238,22 @@ export default function XGBoost() {
     <ProjectPageShell meta={meta}>
       {/* Hero */}
       <Watermark direction="up" duration={650} distance={24}>
-        <div className="mb-4 font-oswald text-[0.7812rem] tracking-[0.1562rem] text-(--accent-project)">{c.eyebrow}</div>
-        <h1 className="mb-5 max-w-[51.25rem] font-poppins text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.125rem] text-fg sm:text-[3.5rem] lg:text-[4rem]">
-          {meta.name}
+        <div className="mb-4 font-oswald text-label tracking-label text-(--accent-project)">{c.eyebrow}</div>
+        <h1 className="mb-5 max-w-[51.25rem] font-oswald text-display-page font-bold tracking-display text-fg">
+          <ProjectName p={meta} />
         </h1>
-        <p className="mb-10 max-w-[35rem] text-[1.0625rem] leading-[1.8] text-muted">{c.tagline}</p>
+        <p className="mb-10 max-w-[35rem] text-lead leading-[1.8] text-muted">{c.tagline}</p>
       </Watermark>
 
       {/* Faixa de números */}
-      <Watermark direction="up" duration={650} delay={80} distance={20}>
-        <dl className="m-0 mb-14 grid grid-cols-2 gap-px overflow-hidden rounded-[1rem] border border-line bg-line sm:grid-cols-4">
+      <Watermark direction="up" duration={650} delay={80} distance={20} still>
+        <dl className="m-0 mb-14 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
           {c.stats.map((s) => (
             <div key={s.label} className="flex flex-col gap-1.5 bg-bg p-5">
-              <dd className="m-0 font-poppins text-[1.5rem] leading-none font-extrabold tracking-[-0.0625rem] text-(--accent-project) sm:text-[1.75rem]">
+              <dd className="m-0 font-sans text-title leading-none font-extrabold text-(--accent-project)">
                 {s.value}
               </dd>
-              <dt className="text-[0.8125rem] text-muted">{s.label}</dt>
+              <dt className="text-small text-muted">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -263,9 +263,9 @@ export default function XGBoost() {
       <div className="mb-16 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
         {[c.origin, c.why].map((b, i) => (
           <Watermark key={b.label} direction="up" duration={600} delay={i * 80} distance={20}>
-            <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{b.label}</div>
-            <h2 className="mb-4 font-poppins text-[1.5rem] font-semibold tracking-[-0.0312rem] text-fg">{b.title}</h2>
-            <p className="m-0 text-[1rem] leading-[1.85] text-muted">{b.body}</p>
+            <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{b.label}</div>
+            <h2 className="mb-4 font-sans text-title font-semibold text-fg">{b.title}</h2>
+            <p className="m-0 text-lead leading-[1.85] text-muted">{b.body}</p>
           </Watermark>
         ))}
       </div>
@@ -273,11 +273,11 @@ export default function XGBoost() {
       {/* Simulador */}
       <section className="mb-16">
         <Watermark direction="up" duration={600} distance={20}>
-          <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{c.sim.label}</div>
-          <h2 className="mb-3 font-poppins text-[1.75rem] font-semibold tracking-[-0.0312rem] text-fg sm:text-[2rem]">{c.sim.title}</h2>
-          <p className="mb-6 max-w-[40rem] text-[0.9688rem] leading-[1.8] text-muted">{c.sim.intro}</p>
+          <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{c.sim.label}</div>
+          <h2 className="mb-3 font-oswald text-display-section text-title font-semibold tracking-display text-fg">{c.sim.title}</h2>
+          <p className="mb-6 max-w-[40rem] text-body leading-[1.8] text-muted">{c.sim.intro}</p>
         </Watermark>
-        <Watermark direction="up" duration={650} delay={80} distance={24}>
+        <Watermark direction="up" duration={650} delay={80} distance={24} still>
           <StockoutSimulator src={`${base}model.json`} labels={c.sim.labels} />
         </Watermark>
       </section>
@@ -285,20 +285,20 @@ export default function XGBoost() {
       {/* A correção */}
       <section className="mb-16">
         <Watermark direction="up" duration={600} distance={20}>
-          <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{c.fix.label}</div>
-          <h2 className="mb-4 font-poppins text-[1.5rem] font-semibold tracking-[-0.0312rem] text-fg">{c.fix.title}</h2>
-          <p className="mb-6 max-w-[45rem] text-[0.9688rem] leading-[1.8] text-muted">{c.fix.intro}</p>
+          <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{c.fix.label}</div>
+          <h2 className="mb-4 font-sans text-title font-semibold text-fg">{c.fix.title}</h2>
+          <p className="mb-6 max-w-[45rem] text-body leading-[1.8] text-muted">{c.fix.intro}</p>
         </Watermark>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {c.fix.steps.map((s, i) => (
-            <Watermark key={s.title} direction="up" duration={600} delay={i * 70} distance={20}>
-              <div className="h-full rounded-[1rem] border border-line bg-card p-5">
-                <div className="mb-3 font-poppins text-[0.9375rem] font-semibold text-fg">
+            <Watermark key={s.title} direction="up" duration={600} delay={i * 70} distance={20} still>
+              <div className="h-full rounded-lg border border-line bg-card p-5">
+                <div className="mb-3 font-sans text-body font-semibold text-fg">
                   <span className="mr-2 text-(--accent-project)">{i + 1}.</span>
                   {s.title}
                 </div>
-                <code className="mb-3 block rounded-[0.625rem] bg-soft px-3 py-2 font-mono text-[0.8125rem] text-fg">{s.code}</code>
-                <p className="m-0 text-[0.875rem] leading-[1.7] text-muted">{s.body}</p>
+                <code className="mb-3 block rounded-md bg-soft px-3 py-2 font-mono text-small text-fg">{s.code}</code>
+                <p className="m-0 text-small leading-[1.7] text-muted">{s.body}</p>
               </div>
             </Watermark>
           ))}
@@ -308,15 +308,15 @@ export default function XGBoost() {
       {/* Comparação */}
       <section className="mb-16">
         <Watermark direction="up" duration={600} distance={20}>
-          <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{c.results.label}</div>
-          <h2 className="mb-3 font-poppins text-[1.5rem] font-semibold tracking-[-0.0312rem] text-fg">{c.results.title}</h2>
-          <p className="mb-6 max-w-[40rem] text-[0.9375rem] leading-[1.75] text-muted">{c.results.intro}</p>
+          <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{c.results.label}</div>
+          <h2 className="mb-3 font-sans text-title font-semibold text-fg">{c.results.title}</h2>
+          <p className="mb-6 max-w-[40rem] text-body leading-[1.75] text-muted">{c.results.intro}</p>
         </Watermark>
-        <Watermark direction="up" duration={600} delay={60} distance={18}>
-          <div className="overflow-x-auto rounded-[1rem] border border-line">
-            <table className="w-full min-w-[32.5rem] border-collapse text-left text-[0.875rem]">
+        <Watermark direction="up" duration={600} delay={60} distance={18} still>
+          <div className="overflow-x-auto rounded-lg border border-line">
+            <table className="w-full min-w-[32.5rem] border-collapse text-left text-small">
               <thead>
-                <tr className="border-b border-line text-[0.7812rem] text-muted">
+                <tr className="border-b border-line text-small text-muted">
                   <th className="px-4 py-3 font-normal">{c.results.head.model}</th>
                   <th className="px-4 py-3 text-right font-normal">{c.results.head.auc}</th>
                   <th className="px-4 py-3 text-right font-normal">{c.results.head.f1}</th>
@@ -339,13 +339,13 @@ export default function XGBoost() {
             </table>
           </div>
         </Watermark>
-        <p className="mt-4 max-w-[45rem] text-[0.8125rem] leading-[1.7] text-muted">{c.results.foot}</p>
+        <p className="mt-4 max-w-[45rem] text-small leading-[1.7] text-muted">{c.results.foot}</p>
       </section>
 
       {/* Dashboard */}
       <section className="border-t border-line pt-12">
-        <div className="mb-6 font-oswald text-[0.8125rem] tracking-[0.125rem] text-(--accent-project) uppercase">{c.inUse}</div>
-        <Watermark direction="up" duration={650} distance={24}>
+        <div className="mb-6 font-oswald text-label tracking-label text-(--accent-project) uppercase">{c.inUse}</div>
+        <Watermark direction="up" duration={650} distance={24} still>
           <figure className="m-0 mb-10">
             <VideoPlayer
               src={`${base}xgboost-uso.mp4`}
@@ -354,15 +354,15 @@ export default function XGBoost() {
               ratio="1366 / 768"
               chapters={CHAPTER_TIMES.map((at, i) => ({ at, label: c.chapters[i] }))}
             />
-            <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.video.caption}</figcaption>
+            <figcaption className="mt-3 text-small text-muted">{c.video.caption}</figcaption>
           </figure>
         </Watermark>
-        <Watermark direction="up" duration={650} distance={24}>
+        <Watermark direction="up" duration={650} distance={24} still>
           <figure className="m-0">
-            <div className="aspect-[16/9] overflow-hidden rounded-[0.875rem] border border-line bg-(--accent-project-soft)">
+            <div className="aspect-[16/9] overflow-hidden rounded-lg border border-line bg-(--accent-project-soft)">
               <img src={projectImage(meta.slug)} alt={meta.shot} loading="lazy" className="size-full object-cover" />
             </div>
-            <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.coverNote}</figcaption>
+            <figcaption className="mt-3 text-small text-muted">{c.coverNote}</figcaption>
           </figure>
         </Watermark>
       </section>

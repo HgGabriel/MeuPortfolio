@@ -23,30 +23,29 @@ function RecommendedCard({ project, sharedTags }: { project: Project; sharedTags
       style={
         accent ? ({ '--accent-project': accent, '--accent-project-soft': accentSoft } as CSSProperties) : undefined
       }
-      className={`group flex flex-col gap-5 rounded-[1.25rem] border border-line bg-card p-5 transition-all duration-200 hover:-translate-y-1 sm:flex-row sm:items-center sm:p-6 ${
+      className={`group flex flex-col gap-5 rounded-lg border border-line bg-card p-5 transition-all duration-200 hover:-translate-y-1 sm:flex-row sm:items-center sm:p-6 ${
         accent ? 'hover:border-(--accent-project)' : 'hover:border-accent'
       }`}
     >
       <div
-        className={`aspect-[16/9] shrink-0 overflow-hidden rounded-[0.75rem] border border-line sm:aspect-square sm:w-[10rem] ${
+        className={`aspect-[16/9] shrink-0 overflow-hidden rounded-md border border-line sm:aspect-square sm:w-[10rem] ${
           accent ? 'bg-(--accent-project-soft)' : 'bg-line/15'
         }`}
       >
         <img src={projectImage(project.slug)} alt={project.shot} className="size-full object-cover" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="mb-2 flex items-baseline justify-between gap-3 font-oswald text-[0.7812rem] tracking-[0.0938rem]">
-          <span className={accent ? 'text-(--accent-project)' : 'text-accent'}>{project.year}</span>
+        <div className="mb-2 flex items-baseline justify-between gap-3 font-oswald text-label tracking-label">
+          <span className={accent ? 'text-(--accent-project)' : 'text-muted'}>{project.year}</span>
           <span className="text-muted uppercase">{project.role}</span>
         </div>
-        <div className="mb-2 font-poppins text-[1.125rem] font-semibold text-fg">{project.name}</div>
-        <p className="mb-4 text-[0.875rem] leading-[1.6] text-muted">{description}</p>
+        <div className="mb-2 font-sans text-lead font-semibold text-fg">{project.name}</div>
+        <p className="mb-4 text-small leading-[1.6] text-muted">{description}</p>
         <span className="mt-auto flex flex-wrap gap-2">
           {sharedTags.slice(0, 3).map((tg) => (
             <StackTag
               key={tg}
               label={tg}
-              className="rounded-[1.25rem] border border-line px-3 py-[0.25rem] font-oswald text-[0.75rem] tracking-[0.0312rem] text-muted"
             />
           ))}
         </span>
@@ -77,7 +76,7 @@ export default function ProjectPageShell({ meta: rawMeta, children }: ProjectPag
         target={href === '#' ? undefined : '_blank'}
         rel="noreferrer"
         onClick={href === '#' ? (e) => e.preventDefault() : undefined}
-        className="inline-flex items-center gap-[0.375rem] font-oswald text-[0.8438rem] tracking-[0.05rem] text-muted transition-colors hover:text-accent"
+        className="inline-flex items-center gap-[0.375rem] font-oswald text-label tracking-label text-muted transition-colors hover:text-accent-ink"
       >
         {label}
         <ArrowUpRight size={15} strokeWidth={1.8} />
@@ -91,7 +90,7 @@ export default function ProjectPageShell({ meta: rawMeta, children }: ProjectPag
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/projetos"
-              className="inline-flex items-center gap-[0.5625rem] font-oswald text-sm tracking-[0.0625rem] text-muted transition-colors hover:text-accent"
+              className="inline-flex items-center gap-[0.5625rem] font-oswald text-label tracking-label text-muted transition-colors hover:text-accent-ink"
             >
               {t('projectPage.back')}
             </Link>
@@ -102,15 +101,14 @@ export default function ProjectPageShell({ meta: rawMeta, children }: ProjectPag
             </div>
           </div>
 
-          <div className="mb-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line pb-6 font-oswald text-[0.8125rem] tracking-[0.0938rem]">
-            <span className="text-accent">{meta.year}</span>
+          <div className="mb-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line pb-6 font-oswald text-label tracking-label">
+            <span className="text-muted">{meta.year}</span>
             <span className="text-muted uppercase">{meta.role}</span>
             <span className="flex flex-wrap gap-2">
               {meta.tags.map((tg) => (
                 <StackTag
                   key={tg}
                   label={tg}
-                  className="rounded-[1.25rem] border border-line px-3 py-[0.25rem] text-[0.75rem] tracking-[0.0312rem] text-muted"
                 />
               ))}
             </span>
@@ -131,7 +129,7 @@ export default function ProjectPageShell({ meta: rawMeta, children }: ProjectPag
 
           {recommended.length > 0 && (
             <div className="mt-16">
-              <div className="mb-6 font-oswald text-xs tracking-[0.125rem] text-muted">
+              <div className="mb-6 font-oswald text-label tracking-label text-muted">
                 {t('projectPage.others')}
               </div>
               <div className="flex flex-col gap-5">

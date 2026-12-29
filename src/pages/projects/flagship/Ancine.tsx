@@ -1,4 +1,4 @@
-import { featuredProjects } from '../../../data'
+import { featuredProjects, ProjectName } from '../../../data'
 import { useLang } from '../../../i18n'
 import ProjectPageShell from '../ProjectPageShell'
 import Watermark from '../../../components/Watermark'
@@ -133,7 +133,7 @@ function RepoLink({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="mt-5 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-(--accent-project) hover:underline"
+      className="mt-5 inline-flex items-center gap-2 text-body font-semibold text-(--accent-project) hover:underline"
     >
       {label} <span aria-hidden="true">↗</span>
     </a>
@@ -149,22 +149,22 @@ export default function Ancine() {
     <ProjectPageShell meta={meta}>
       {/* Hero */}
       <Watermark direction="up" duration={650} distance={24}>
-        <div className="mb-4 font-oswald text-[0.7812rem] tracking-[0.1562rem] text-(--accent-project)">{c.eyebrow}</div>
-        <h1 className="mb-5 max-w-[51.25rem] font-poppins text-[2.5rem] leading-[1.02] font-extrabold tracking-[-0.125rem] text-fg sm:text-[3.5rem] lg:text-[4rem]">
-          {meta.name}
+        <div className="mb-4 font-oswald text-label tracking-label text-(--accent-project)">{c.eyebrow}</div>
+        <h1 className="mb-5 max-w-[51.25rem] font-oswald text-display-page font-bold tracking-display text-fg">
+          <ProjectName p={meta} />
         </h1>
-        <p className="mb-10 max-w-[35rem] text-[1.0625rem] leading-[1.8] text-muted">{c.tagline}</p>
+        <p className="mb-10 max-w-[35rem] text-lead leading-[1.8] text-muted">{c.tagline}</p>
       </Watermark>
 
       {/* Faixa de números */}
-      <Watermark direction="up" duration={650} delay={80} distance={20}>
-        <dl className="m-0 mb-14 grid grid-cols-2 gap-px overflow-hidden rounded-[1rem] border border-line bg-line sm:grid-cols-4">
+      <Watermark direction="up" duration={650} delay={80} distance={20} still>
+        <dl className="m-0 mb-14 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
           {c.stats.map((s) => (
             <div key={s.label} className="flex flex-col gap-1.5 bg-bg p-5">
-              <dd className="m-0 font-poppins text-[1.5rem] leading-none font-extrabold tracking-[-0.0625rem] text-(--accent-project) sm:text-[1.75rem]">
+              <dd className="m-0 font-sans text-title leading-none font-extrabold text-(--accent-project)">
                 {s.value}
               </dd>
-              <dt className="text-[0.8125rem] text-muted">{s.label}</dt>
+              <dt className="text-small text-muted">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -174,9 +174,9 @@ export default function Ancine() {
       <div className="mb-16 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
         {[c.context, c.goal].map((b, i) => (
           <Watermark key={b.label} direction="up" duration={600} delay={i * 80} distance={20}>
-            <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{b.label}</div>
-            <h2 className="mb-4 font-poppins text-[1.5rem] font-semibold tracking-[-0.0312rem] text-fg">{b.title}</h2>
-            <p className="m-0 text-[1rem] leading-[1.85] text-muted">{b.body}</p>
+            <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{b.label}</div>
+            <h2 className="mb-4 font-sans text-title font-semibold text-fg">{b.title}</h2>
+            <p className="m-0 text-lead leading-[1.85] text-muted">{b.body}</p>
           </Watermark>
         ))}
       </div>
@@ -184,23 +184,23 @@ export default function Ancine() {
       {/* Caminho dos dados */}
       <section className="mb-16">
         <Watermark direction="up" duration={600} distance={20}>
-          <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{c.pipeline.label}</div>
-          <h2 className="mb-6 font-poppins text-[1.75rem] font-semibold tracking-[-0.0312rem] text-fg sm:text-[2rem]">{c.pipeline.title}</h2>
+          <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{c.pipeline.label}</div>
+          <h2 className="mb-6 font-oswald text-display-section text-title font-semibold tracking-display text-fg">{c.pipeline.title}</h2>
         </Watermark>
         <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-5">
           {c.pipeline.steps.map((s, i) => (
-            <Watermark key={s.title} direction="up" duration={600} delay={i * 80} distance={20} className="relative">
-              <li className="h-full rounded-[1rem] border border-line bg-card p-5">
-                <div className="mb-3 flex size-8 items-center justify-center rounded-full bg-(--accent-project-soft) font-poppins text-[0.875rem] font-bold text-(--accent-project)">
+            <Watermark key={s.title} direction="up" duration={600} delay={i * 80} distance={20} className="relative" still>
+              <li className="h-full rounded-lg border border-line bg-card p-5">
+                <div className="mb-3 flex size-8 items-center justify-center rounded-full bg-(--accent-project-soft) font-sans text-small font-bold text-(--accent-project)">
                   {i + 1}
                 </div>
-                <div className="mb-2 font-poppins text-[1rem] font-semibold text-fg">{s.title}</div>
-                <p className="m-0 text-[0.875rem] leading-[1.7] text-muted">{s.body}</p>
+                <div className="mb-2 font-sans text-lead font-semibold text-fg">{s.title}</div>
+                <p className="m-0 text-small leading-[1.7] text-muted">{s.body}</p>
               </li>
               {i < c.pipeline.steps.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1/2 -right-3 z-1 hidden -translate-y-1/2 text-[1.125rem] text-(--accent-project) lg:block"
+                  className="absolute top-1/2 -right-3 z-1 hidden -translate-y-1/2 text-lead text-(--accent-project) lg:block"
                 >
                   →
                 </span>
@@ -213,15 +213,15 @@ export default function Ancine() {
       {/* API e painel */}
       <div className="mb-16 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
         <Watermark direction="up" duration={600} distance={20}>
-          <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{c.api.label}</div>
-          <h2 className="mb-4 font-poppins text-[1.5rem] font-semibold tracking-[-0.0312rem] text-fg">{c.api.title}</h2>
-          <p className="mb-5 text-[1rem] leading-[1.85] text-muted">{c.api.body}</p>
-          <pre className="m-0 mb-5 overflow-x-auto rounded-[0.75rem] border border-line bg-soft p-4 font-mono text-[0.8125rem] leading-[1.7] text-fg">
+          <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{c.api.label}</div>
+          <h2 className="mb-4 font-sans text-title font-semibold text-fg">{c.api.title}</h2>
+          <p className="mb-5 text-lead leading-[1.85] text-muted">{c.api.body}</p>
+          <pre className="m-0 mb-5 overflow-x-auto rounded-md border border-line bg-soft p-4 font-mono text-small leading-[1.7] text-fg">
             {REQUEST}
           </pre>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {c.api.points.map((pt) => (
-              <li key={pt.label} className="border-l-2 border-(--accent-project) pl-4 text-[0.9375rem] leading-[1.7] text-muted">
+              <li key={pt.label} className="border-l-2 border-(--accent-project) pl-4 text-body leading-[1.7] text-muted">
                 <strong className="font-semibold text-fg">{pt.label}:</strong> {pt.text}
               </li>
             ))}
@@ -229,10 +229,10 @@ export default function Ancine() {
           <RepoLink href={API_REPO} label={c.api.repo} />
         </Watermark>
         <Watermark direction="up" duration={600} delay={80} distance={20}>
-          <div className="mb-3 font-oswald text-[0.7812rem] tracking-[0.125rem] text-(--accent-project)">{c.dashboard.label}</div>
-          <h2 className="mb-4 font-poppins text-[1.5rem] font-semibold tracking-[-0.0312rem] text-fg">{c.dashboard.title}</h2>
-          <p className="mb-5 text-[1rem] leading-[1.85] text-muted">{c.dashboard.body}</p>
-          <div className="aspect-[1366/768] overflow-hidden rounded-[0.875rem] border border-line bg-(--accent-project-soft)">
+          <div className="mb-3 font-oswald text-label tracking-label text-(--accent-project)">{c.dashboard.label}</div>
+          <h2 className="mb-4 font-sans text-title font-semibold text-fg">{c.dashboard.title}</h2>
+          <p className="mb-5 text-lead leading-[1.85] text-muted">{c.dashboard.body}</p>
+          <div className="aspect-[1366/768] overflow-hidden rounded-lg border border-line bg-(--accent-project-soft)">
             <img src={`${base}ancine-uso-poster.webp`} alt={meta.shot} loading="lazy" className="size-full object-cover" />
           </div>
           <RepoLink href={DASH_REPO} label={c.dashboard.repo} />
@@ -241,8 +241,8 @@ export default function Ancine() {
 
       {/* Em uso: vídeo gravado na demo */}
       <div className="border-t border-line pt-12">
-        <div className="mb-6 font-oswald text-[0.8125rem] tracking-[0.125rem] text-(--accent-project) uppercase">{c.inUse}</div>
-        <Watermark direction="up" duration={650} distance={24}>
+        <div className="mb-6 font-oswald text-label tracking-label text-(--accent-project) uppercase">{c.inUse}</div>
+        <Watermark direction="up" duration={650} distance={24} still>
           <figure className="m-0">
             <VideoPlayer
               src={`${base}ancine-uso.mp4`}
@@ -251,7 +251,7 @@ export default function Ancine() {
               ratio="1366 / 768"
               chapters={CHAPTER_TIMES.map((at, i) => ({ at, label: c.chapters[i] }))}
             />
-            <figcaption className="mt-3 text-[0.8125rem] text-muted">{c.video.caption}</figcaption>
+            <figcaption className="mt-3 text-small text-muted">{c.video.caption}</figcaption>
           </figure>
         </Watermark>
       </div>

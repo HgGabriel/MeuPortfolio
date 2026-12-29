@@ -1,3 +1,4 @@
+import { useLang } from './i18n'
 import { Music, Dices, Footprints, Mail, Linkedin, Github, Instagram, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
@@ -15,6 +16,9 @@ export const socialLinks: { label: string; href: string; icon: LucideIcon }[] = 
 ].filter((l) => l.href)
 
 /** PDF do currículo, em public/. Vazio = botão "em breve". */
+/** Foto da página Sobre, dentro de public/ (ex: 'about/hiago.webp'). Vazio = quadro com as iniciais. */
+export const aboutPhoto = 'about/hiago.webp'
+
 export const cvUrl = `${import.meta.env.BASE_URL}cv-hiago-gabriel.pdf`
 
 /**
@@ -51,6 +55,12 @@ export function localizeProject<T extends ProjectBase>(project: T, lang: string)
   return { ...project, ...project.en }
 }
 
+/** Nome do projeto no idioma atual (para as páginas que usam o projeto cru). */
+export function ProjectName({ p }: { p: ProjectBase }) {
+  const lang = useLang()
+  return <>{localizeProject(p, lang).name}</>
+}
+
 export interface ProjectLinks {
   demo?: string
   repo?: string
@@ -60,6 +70,8 @@ export interface ProjectLinks {
 
 /** Textos traduzidos de um projeto. O que faltar cai no português. */
 export interface ProjectTranslation {
+  /** Nome em inglês, só quando o nome não é próprio. */
+  name?: string
   role?: string
   desc?: string
   shot?: string
@@ -80,6 +92,21 @@ export interface ProjectBase {
   /** Imagem de capa em public/ (ex: 'projects/app/capa.webp'). Vazio = placeholder. */
   image?: string
   en?: ProjectTranslation
+}
+
+/** Tags que mudam de nome no inglês. As outras (nomes de tecnologia) ficam iguais. */
+const TAG_EN: Record<string, string> = {
+  Autenticação: 'Authentication',
+  Testes: 'Tests',
+  Dados: 'Data',
+  IA: 'AI',
+  Acessibilidade: 'Accessibility',
+  Jogo: 'Game',
+}
+
+/** Nome da tag para exibir no idioma atual (o filtro continua usando o nome original). */
+export function tagLabel(tag: string, lang: string): string {
+  return lang === 'en' ? (TAG_EN[tag] ?? tag) : tag
 }
 
 export type TagCategory = 'stack' | 'plataforma' | 'proposito' | 'competencia'
@@ -166,8 +193,12 @@ export interface Experience {
   period: string
   role: string
   org: string
-  /** Caminho da logo da empresa (ex: '/logos/empresa.svg'). Vazio = usa o monograma. */
+  /** Caminho da logo da empresa (ex: 'logos/empresa.svg', dentro de public/). Vazio = usa o ícone de maleta. */
   logo?: string
+  /** Versão da logo para o tema escuro, se a original some no fundo escuro. */
+  logoDark?: string
+  /** A logo já é um ícone quadrado: ocupa o quadro todo, sem margem. */
+  logoFill?: boolean
   /** Tecnologias usadas na experiência. */
   stack: string[]
   /** Atividades principais: um cartão para cada, com título, o que foi feito e as tecnologias. */
@@ -227,6 +258,7 @@ export const featuredProjects: FeaturedProject[] = [
     accent: '#2563eb',
     accentSoft: 'rgba(37, 99, 235, 0.12)',
     en: {
+      name: 'Quote System',
       tagline: 'Clients, products and quotes in one place, with the PDF ready to send.',
       desc: 'An internal system for building sales quotes as PDFs, with a dashboard, an audit log and a recycle bin.',
       shot: 'The quote system dashboard in a browser next to a quote sheet in PDF',
@@ -248,6 +280,7 @@ export const featuredProjects: FeaturedProject[] = [
     accent: '#7c6cf2',
     accentSoft: 'rgba(124, 108, 242, 0.12)',
     en: {
+      name: 'AI Bot for Discord',
       tagline: 'A bot that chats with AI, understands images and finds GIFs, ready for any server.',
       desc: 'A Discord bot with Google Gemini, image understanding, Tenor GIFs and voice commands, with a configurable personality.',
       shot: 'Simulated chat in a Discord server talking to the bot',
@@ -269,6 +302,7 @@ export const featuredProjects: FeaturedProject[] = [
     accent: '#10b981',
     accentSoft: 'rgba(16, 185, 129, 0.12)',
     en: {
+      name: 'Stockout Prediction',
       tagline: 'XGBoost written from scratch, from the paper, to predict which products will run out.',
       desc: 'Gradient boosting implemented by hand in Python to predict stockouts, with a React dashboard that explains the model.',
       shot: 'XGBoost model dashboard with the ROC curve, feature importance and the training loss curve',
@@ -290,6 +324,7 @@ export const featuredProjects: FeaturedProject[] = [
     accent: '#f59e0b',
     accentSoft: 'rgba(245, 158, 11, 0.12)',
     en: {
+      name: 'Ancine Open Data',
       tagline: "An API that organizes Brazil's public film data and a dashboard that turns it into charts.",
       desc: "A Flask API that brings Ancine's public spreadsheets into a relational database, and a React dashboard with market share, national production and cinemas by state.",
       shot: 'Ancine dashboard with market indicators, box office over time and the map of cinemas by state',
@@ -330,6 +365,7 @@ export const featuredProjects: FeaturedProject[] = [
     accent: '#c026d3',
     accentSoft: 'rgba(192, 38, 211, 0.12)',
     en: {
+      name: 'Credit API',
       tagline: 'A Kotlin REST API that registers customers, takes credit requests and approves or rejects each one on the spot.',
       desc: 'A Spring Boot REST API that analyses each credit request against the customer\'s income, with validation, standard errors, 40 tests and a live Swagger demo.',
       shot: 'Swagger page of the Credit API with the customer and credit endpoints',
@@ -354,6 +390,7 @@ export const featuredProjects: FeaturedProject[] = [
     accent: '#65a30d',
     accentSoft: 'rgba(101, 163, 13, 0.12)',
     en: {
+      name: 'Natural Products Store',
       tagline: 'An online store for natural cosmetics, food and supplements, where each category dresses the store in its own colors.',
       desc: 'A React and TypeScript store with a color theme per category, search, favorites, a cart saved in the browser and Brazilian Sign Language translation with VLibras.',
       shot: 'Three store screens, one per category, each with its own color theme',
@@ -438,6 +475,7 @@ export const minorProjects: MinorProject[] = [
       'Uma rede neural para texto com TensorFlow e Keras. Os exemplos de classificação usam bases pequenas, feitas para a aula.',
     ],
     en: {
+      name: 'NLP Studies',
       role: 'Data',
       desc: 'Notebooks from a Natural Language Processing course: corpus analysis, sentiment, text classification and neural networks.',
       shot: 'Charts from the notebooks: adverbs in Machado de Assis\'s works, parts of speech and a confusion matrix',
@@ -502,29 +540,30 @@ export function getRecommendedProjects(slug: string, limit = 4): Project[] {
 export const experience: Experience[] = [
   {
     period: 'Mai 2024 — Atual',
-    role: 'Desenvolvedor Trainee',
-    org: 'Empresa de dados e tecnologia',
-    logo: '',
+    role: 'Desenvolvedor Full-Stack',
+    org: 'MATH Group',
+    logo: 'logos/math-group.webp',
+    logoFill: true,
     stack: ['React', 'TypeScript', 'C#', '.NET', 'SQL', 'Azure DevOps'],
     activities: [
       {
         title: 'Aplicação web do front ao back',
-        body: 'Desenvolvo as telas e a API de uma aplicação com módulos de ferramentas e um dashboard. No front uso React com TypeScript, e no back, .NET com C#.',
+        body: 'Desenvolvo as telas em React e a API em .NET de uma aplicação com módulos de ferramentas e dashboard.',
         tags: ['React', 'TypeScript', '.NET', 'C#'],
       },
       {
         title: 'Pipeline de CI/CD',
-        body: 'Estruturei e implementei a lógica do pipeline no Azure DevOps. Cada mudança vai sozinha para o ambiente de desenvolvimento, e a ida para produção é liberada manualmente.',
+        body: 'Estruturei o pipeline no Azure DevOps: deploy automático em desenvolvimento e liberação manual para produção.',
         tags: ['Azure DevOps', 'CI/CD'],
       },
       {
         title: 'Deploy e infraestrutura',
-        body: 'Sou o responsável pelo deploy e pela infraestrutura do serviço que desenvolvo, do ambiente de desenvolvimento até produção.',
+        body: 'Cuido do deploy e da infraestrutura do serviço, do desenvolvimento até produção.',
         tags: ['Azure DevOps', 'Deploy'],
       },
       {
         title: 'Tratamento de dados com SQL',
-        body: 'Escrevo scripts SQL para manipular e limpar os dados que a aplicação usa.',
+        body: 'Escrevo scripts SQL para manipular e limpar os dados da aplicação.',
         tags: ['SQL'],
       },
     ],
@@ -573,9 +612,9 @@ export const hobbies: Hobby[] = [
   },
   {
     title: 'Corrida',
-    tag: 'SÃO SILVESTRE',
+    tag: 'CORRIDA DE RUA',
     icon: <Footprints size={24} strokeWidth={1.7} />,
-    body: 'Estou treinando para correr a minha primeira São Silvestre este ano. Um passo — e um quilômetro — de cada vez.',
+    body: 'Treino para provas de rua, um passo — e um quilômetro — de cada vez.',
   },
 ]
 
@@ -588,27 +627,27 @@ const experienceEn: Experience[] = [
   {
     ...experience[0],
     period: 'May 2024 — Present',
-    role: 'Trainee Developer',
-    org: 'Data and technology company',
+    role: 'Full-Stack Developer',
+    org: 'MATH Group',
     activities: [
       {
         title: 'Web app, front to back',
-        body: 'I build the screens and the API of an app with tool modules and a dashboard. The front end uses React with TypeScript, and the back end uses .NET with C#.',
+        body: 'I build the React screens and the .NET API of an app with tool modules and a dashboard.',
         tags: ['React', 'TypeScript', '.NET', 'C#'],
       },
       {
         title: 'CI/CD pipeline',
-        body: 'I designed and implemented the pipeline logic in Azure DevOps. Every change goes to the development environment automatically, and releases to production are approved manually.',
+        body: 'I built the Azure DevOps pipeline: automatic deploys to development, manual release to production.',
         tags: ['Azure DevOps', 'CI/CD'],
       },
       {
         title: 'Deploys and infrastructure',
-        body: "I'm responsible for deploys and infrastructure for the service I build, from the development environment to production.",
+        body: 'I own deploys and infrastructure for the service, from development to production.',
         tags: ['Azure DevOps', 'Deploy'],
       },
       {
         title: 'Data work with SQL',
-        body: 'I write SQL scripts to manipulate and clean the data the app uses.',
+        body: 'I write SQL scripts to shape and clean the app\'s data.',
         tags: ['SQL'],
       },
     ],
@@ -618,7 +657,7 @@ const experienceEn: Experience[] = [
 const educationEn: Education[] = [
   {
     period: '2026',
-    degree: 'Technologist degree (Tecnólogo) in Multiplatform Software Development',
+    degree: 'Undergraduate Degree (Tecnólogo) in Multiplatform Software Development',
     institution: 'Fatec',
     desc: 'Completed in June 2026.',
   },
@@ -644,7 +683,8 @@ const hobbiesEn: Hobby[] = [
   {
     ...hobbies[2],
     title: 'Running',
-    body: "I'm training to run my first São Silvestre this year. One step, and one kilometer, at a time.",
+    tag: 'STREET RACES',
+    body: 'I train for street races, one step, and one kilometer, at a time.',
   },
 ]
 
