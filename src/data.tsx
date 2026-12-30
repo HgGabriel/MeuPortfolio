@@ -289,7 +289,7 @@ export const featuredProjects: FeaturedProject[] = [
   {
     slug: 'xgboost',
     name: 'Previsão de Ruptura de Estoque',
-    tagline: 'XGBoost escrito do zero, a partir do paper, para prever quais produtos vão faltar.',
+    tagline: 'A matemática do XGBoost escrita à mão a partir do paper, com árvores do scikit-learn, para prever quais produtos vão faltar.',
     year: '2025',
     role: 'Machine Learning',
     tags: ['Python', 'Machine Learning', 'React', 'Dashboard', 'Dados'],
@@ -303,7 +303,7 @@ export const featuredProjects: FeaturedProject[] = [
     accentSoft: 'rgba(16, 185, 129, 0.12)',
     en: {
       name: 'Stockout Prediction',
-      tagline: 'XGBoost written from scratch, from the paper, to predict which products will run out.',
+      tagline: "XGBoost's boosting math written by hand from the paper, on scikit-learn trees, to predict which products will run out.",
       desc: 'Gradient boosting implemented by hand in Python to predict stockouts, with a React dashboard that explains the model.',
       shot: 'XGBoost model dashboard with the ROC curve, feature importance and the training loss curve',
     },
