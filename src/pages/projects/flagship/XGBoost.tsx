@@ -83,13 +83,13 @@ interface Copy {
 
 const copy: Record<'pt' | 'en', Copy> = {
   pt: {
-    eyebrow: 'MACHINE LEARNING · DO ZERO',
+    eyebrow: 'MACHINE LEARNING · BOOSTING À MÃO',
     tagline: meta.tagline,
     stats: [
       { value: '1,6 mi', label: 'registros de estoque' },
       { value: '1 → 90', label: 'rupturas pegas no teste' },
       { value: '0,89 → 0,93', label: 'AUC-ROC antes e depois' },
-      { value: '300', label: 'árvores escritas à mão' },
+      { value: '300', label: 'árvores no modelo final' },
     ],
     origin: {
       label: 'ORIGEM',
@@ -137,8 +137,8 @@ const copy: Record<'pt' | 'en', Copy> = {
       intro: 'Mesmo recorte do notebook, mesmo teste. A acurácia ficou de fora porque engana: dizer que nada vai faltar já acerta 99%.',
       head: { model: 'Modelo', auc: 'AUC-ROC', f1: 'F1 da ruptura', caught: 'Pegas (de 226)' },
       names: {
-        notebook: 'Do zero, primeira versão',
-        fixed: 'Do zero, corrigido',
+        notebook: 'Boosting à mão, primeira versão',
+        fixed: 'Boosting à mão, corrigido',
         xgboost: 'XGBoost (biblioteca)',
         lightgbm: 'LightGBM',
         rf: 'Random Forest',
@@ -154,13 +154,13 @@ const copy: Record<'pt' | 'en', Copy> = {
     coverNote: 'Aba de resultados do dashboard e a curva de erro do treino.',
   },
   en: {
-    eyebrow: 'MACHINE LEARNING · FROM SCRATCH',
+    eyebrow: 'MACHINE LEARNING · HAND-WRITTEN BOOSTING',
     tagline: meta.en?.tagline ?? meta.tagline,
     stats: [
       { value: '1.6M', label: 'inventory records' },
       { value: '1 → 90', label: 'stockouts caught in the test set' },
       { value: '0.89 → 0.93', label: 'AUC-ROC before and after' },
-      { value: '300', label: 'trees written by hand' },
+      { value: '300', label: 'trees in the final model' },
     ],
     origin: {
       label: 'ORIGIN',
@@ -208,8 +208,8 @@ const copy: Record<'pt' | 'en', Copy> = {
       intro: 'Same sample as the notebook, same test set. Accuracy is left out because it misleads: saying nothing will run out already scores 99%.',
       head: { model: 'Model', auc: 'AUC-ROC', f1: 'Stockout F1', caught: 'Caught (of 226)' },
       names: {
-        notebook: 'From scratch, first version',
-        fixed: 'From scratch, fixed',
+        notebook: 'Hand-written boosting, first version',
+        fixed: 'Hand-written boosting, fixed',
         xgboost: 'XGBoost (library)',
         lightgbm: 'LightGBM',
         rf: 'Random Forest',
